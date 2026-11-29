@@ -1,0 +1,107 @@
+{
+ "executado_em": "2026-11-29T13:51:38.440114+00:00",
+ "camadas": {
+  "bairros": {
+   "ok": true,
+   "n": 165,
+   "fonte": "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Censo/Limites_administrativos_Censo_2022/MapServer/2",
+   "descricao": "Limites oficiais de bairros com população do Censo 2022 (IBGE/IPP)"
+  },
+  "metro": {
+   "ok": true,
+   "n": 29,
+   "fonte": "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Transporte_Trafego/Transporte_publico/MapServer/19",
+   "descricao": "Estações de metrô"
+  },
+  "vlt": {
+   "ok": true,
+   "n": 31,
+   "fonte": "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Transporte_Trafego/Transporte_publico/MapServer/9",
+   "descricao": "Paradas do VLT"
+  },
+  "trem": {
+   "ok": true,
+   "n": 18,
+   "fonte": "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Transporte_Trafego/Transporte_publico/MapServer/16",
+   "descricao": "Estações da SuperVia"
+  },
+  "brt": {
+   "ok": true,
+   "n": 5,
+   "fonte": "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Basicos/Mapa_Básico_Híbrido_2024/MapServer/6",
+   "descricao": "Estações de BRT"
+  },
+  "saude": {
+   "ok": true,
+   "n": 95,
+   "fonte": "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Basicos/Mapa_Básico_Híbrido_2024/MapServer/2",
+   "descricao": "Unidades de Saúde Municipais"
+  },
+  "saude_estfed": {
+   "ok": true,
+   "n": 67,
+   "fonte": "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Saude/Unidades_de_Saude_Estaduais_Federais/MapServer/0",
+   "descricao": "Unidades de saúde estaduais e federais"
+  },
+  "escolas": {
+   "ok": true,
+   "n": 333,
+   "fonte": "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Basicos/Mapa_Básico_Híbrido_2024/MapServer/1",
+   "descricao": "Escolas municipais"
+  },
+  "vias_principais": {
+   "ok": true,
+   "n": 265,
+   "fonte": "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Basicos/Mapa_Básico_Híbrido_2024/MapServer/22",
+   "descricao": "Principais logradouros (usado como indicador aproximado de ruído de tráfego)"
+  },
+  "cultura": {
+   "ok": true,
+   "n": 34,
+   "fonte": "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Cultura/Equipamentos_SMC/MapServer/0",
+   "descricao": "Equipamentos culturais da Secretaria Municipal de Cultura"
+  },
+  "pracas": {
+   "ok": true,
+   "n": 790,
+   "fonte": "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Meio_Ambiente/Praças/MapServer/0",
+   "descricao": "Praças e espaços livres (Fundação Parques e Jardins)"
+  },
+  "ciclovias": {
+   "ok": true,
+   "n": 288,
+   "fonte": "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Hosted/Rede_Cicloviária_do_Rio/FeatureServer/0",
+   "descricao": "Rede cicloviária"
+  },
+  "inundacao": {
+   "ok": true,
+   "n": 347,
+   "fonte": "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Hosted/Suscetibilidade_à_Inundação___CPRM/FeatureServer/0",
+   "descricao": "Suscetibilidade a inundação (CPRM/SGB)"
+  },
+  "favelas": {
+   "ok": true,
+   "n": 215,
+   "fonte": "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Hosted/Limites_de_Favelas/FeatureServer/0",
+   "descricao": "Limites de favelas (IPP/SABREN) — apenas informativo, NÃO é indicador de criminalidade"
+  },
+  "ids_bairro": {
+   "ok": true,
+   "n": 164,
+   "fonte": "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Hosted/IDS_2022_mapa_bairro_versão_quantis_V5_SIURB/FeatureServer/0",
+   "descricao": "Índice de Desenvolvimento Social 2022 por bairro (IPP)"
+  },
+  "verde_bairro": {
+   "ok": true,
+   "n": 164,
+   "fonte": "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Hosted/Áreas_verdes_por_bairros/FeatureServer/0",
+   "descricao": "Áreas verdes e NDVI por bairro"
+  },
+  "alienacao": {
+   "ok": true,
+   "n": 205,
+   "fonte": "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Hosted/SMDE_Alienação_de_Imóveis_NOVO/FeatureServer/0",
+   "descricao": "Imóveis municipais em processo de alienação (venda/leilão) — SMDE"
+  }
+ }
+}

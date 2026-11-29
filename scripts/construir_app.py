@@ -1,0 +1,176 @@
+"""Gera app/dados.json (compacto) a partir de data/*.geojson para o app de swipe."""
+import json
+import math
+import pathlib
+import sys
+
+RAIZ = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RAIZ))
+from garimpo import config  # noqa: E402
+from garimpo.fontes_rio import BBOX  # noqa: E402
+
+DATA, APP = RAIZ / "data", RAIZ / "app"
+
+
+def L(k):
+    return json.loads((DATA / f"{k}.geojson").read_text())["features"]
+
+
+def dentro_bbox(lon, lat, folga=0.0):
+    return BBOX[0] - folga <= lon <= BBOX[2] + folga and BBOX[1] - folga <= lat <= BBOX[3] + folga
+
+
+def r5(c):
+    return [round(c[0], 5), round(c[1], 5)]
+
+
+def dp(pts, tol):
+    """Douglas-Peucker simples (graus)."""
+    if len(pts) < 3:
+        return pts
+    (x1, y1), (x2, y2) = pts[0], pts[-1]
+    dx, dy = x2 - x1, y2 - y1
+    n = math.hypot(dx, dy) or 1e-12
+    dmax, idx = 0, 0
+    for i in range(1, len(pts) - 1):
+        d = abs(dy * pts[i][0] - dx * pts[i][1] + x2 * y1 - y2 * x1) / n
+        if d > dmax:
+            dmax, idx = d, i
+    if dmax > tol:
+        return dp(pts[: idx + 1], tol)[:-1] + dp(pts[idx:], tol)
+    return [pts[0], pts[-1]]
+
+
+def aneis(geom, tol):
+    polys = geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
+    out = []
+    for p in polys:
+        for a in p:
+            # anel fechado: divide no vértice mais distante do primeiro antes do Douglas-Peucker
+            k = max(range(len(a)), key=lambda i: (a[i][0] - a[0][0]) ** 2 + (a[i][1] - a[0][1]) ** 2)
+            s = [r5(c) for c in (dp(a[: k + 1], tol)[:-1] + dp(a[k:], tol))] if tol else [r5(c) for c in a]
+            if len(s) >= 4:
+                out.append(s)
+    return out
+
+
+def linhas(geom, tol):
+    ls = geom["coordinates"] if geom["type"] == "MultiLineString" else [geom["coordinates"]]
+    return [[r5(c) for c in dp(l, tol)] for l in ls if l]
+
+
+def area_km2(rings):
+    """Área esférica aproximada (anel externo menos buracos por paridade não tratada → usa soma assinada)."""
+    tot = 0
+    for ring in rings:
+        s = 0
+        for (x1, y1), (x2, y2) in zip(ring, ring[1:]):
+            s += math.radians(x2 - x1) * (2 + math.sin(math.radians(y1)) + math.sin(math.radians(y2)))
+        tot += s * 6371.0 ** 2 / 2
+    return abs(tot)
+
+
+def ponto(f):
+    g = f["geometry"]
+    if not g:
+        return None
+    c = g["coordinates"]
+    if g["type"] == "MultiPoint":
+        c = c[0]
+    return r5(c)
+
+
+def pontos(k, nome_campo, extra=None):
+    out = []
+    for f in L(k):
+        p = ponto(f)
+        if p and dentro_bbox(*p, 0.01):
+            pr = f["properties"]
+            item = {"c": p, "n": (pr.get(nome_campo) or "").strip()}
+            if extra:
+                item.update({k2: pr.get(k2) for k2 in extra})
+            out.append(item)
+    return out
+
+
+def main():
+    ids = {f["properties"]["nome"]: f["properties"]["ids"] for f in L("ids_bairro")}
+    verde = {f["properties"]["nome"]: f["properties"] for f in L("verde_bairro")}
+    bairros = []
+    for f in L("bairros"):
+        pr = f["properties"]
+        rings_full = aneis(f["geometry"], 0)
+        if not any(dentro_bbox(*c, 0.005) for r in rings_full for c in r[::10]):
+            continue
+        a = area_km2(rings_full)
+        v = verde.get(pr["nome"], {})
+        bairros.append({
+            "nome": pr["nome"],
+            "aut": pr["nome"] in config.AUTORIZADOS, "ra": pr.get("regiao_adm"),
+            "regiao": "zona_sul" if pr["nome"] in config.ZONA_SUL else ("meier" if pr["nome"] in config.MEIER else None),
+            "pop22": pr["Total_de_pessoas_2022"], "pop10": pr["Total_de_pessoas_2010"],
+            "dom22": pr["Total_de_domicilios_2022"], "km2": round(a, 3),
+            "dens": round(pr["Total_de_pessoas_2022"] / a) if a else None,
+            "ids": ids.get(pr["nome"]), "ndvi": v.get("ndvi_bairr"),
+            "verde_pct": round(100 * v["area_verde"] / v["area_bairr"], 1) if v.get("area_bairr") else None,
+            "r": aneis(f["geometry"], 0.00008),
+        })
+
+    pracas = []
+    for f in L("pracas"):
+        rs = aneis(f["geometry"], 0)
+        if not rs:
+            continue
+        xs = [c[0] for c in rs[0]]
+        ys = [c[1] for c in rs[0]]
+        c = [round(sum(xs) / len(xs), 5), round(sum(ys) / len(ys), 5)]
+        if dentro_bbox(*c, 0.01):
+            pracas.append({"c": c, "n": (f["properties"].get("nome") or "").strip(),
+                           "m2": round(area_km2(rs) * 1e6)})
+
+    alien = []
+    for f in L("alienacao"):
+        p = ponto(f)
+        if not p:
+            continue
+        pr = f["properties"]
+        alien.append({"c": p, "end": (pr.get("logradouro") or "").strip(), "bairro": pr.get("bairro"),
+                      "area": pr.get("area"), "dest": pr.get("destinacao"), "ocup": pr.get("ocupacao"),
+                      "cod": pr.get("cod")})
+
+    dados = {
+        "bbox": BBOX,
+        "bairros": bairros,
+        "pts": {
+            "metro": pontos("metro", "nome"),
+            "trem": pontos("trem", "nome"),
+            "vlt": pontos("vlt", "nome"),
+            "brt": pontos("brt", "nome"),
+            "saude": pontos("saude", "nome") + pontos("saude_estfed", "nome_fanta"),
+            "escolas": pontos("escolas", "nome_escola"),
+            "cultura": pontos("cultura", "equipamento", ["tipologia"]),
+            "pracas": pracas,
+        },
+        "linhas": {
+            "ciclovias": [l for f in L("ciclovias") for l in linhas(f["geometry"], 0.00005)],
+            "vias": [l for f in L("vias_principais") for l in linhas(f["geometry"], 0.00005)],
+        },
+        "poli": {
+            "inund_alta": [r for f in L("inundacao") if f["properties"]["classe"] == "Alta" for r in aneis(f["geometry"], 0.00005)],
+            "inund_media": [r for f in L("inundacao") if f["properties"]["classe"] == "Média" for r in aneis(f["geometry"], 0.00005)],
+            "favelas": [r for f in L("favelas") for r in aneis(f["geometry"], 0.00005)],
+        },
+        "alienacao": alien,
+        "limites": {f"{k[0]}|{k[1]}": v for k, v in config.LIMITES.items()},
+        "excluidos": config.EXCLUIDOS_EXPLICITOS,
+        "flip": config.PREMISSAS_FLIP,
+        "manifesto": json.loads((DATA / "manifesto.json").read_text()),
+    }
+    APP.mkdir(exist_ok=True)
+    out = APP / "dados.json"
+    out.write_text(json.dumps(dados, ensure_ascii=False, separators=(",", ":")))
+    print(f"{out} {out.stat().st_size/1024:.0f} KB; bairros={len(bairros)} pracas={len(pracas)} alienacao={len(alien)}")
+
+
+if __name__ == "__main__":
+    main()

@@ -14,8 +14,10 @@ API = "https://www.googleapis.com/youtube/v3"
 
 
 def _get(path, **p):
-    p["key"] = os.environ.get("YOUTUBE_API_KEY", "x")  # o proxy do ambiente injeta a chave real
-    with urllib.request.urlopen(f"{API}/{path}?{urllib.parse.urlencode(p)}", timeout=30) as r:
+    # chave local (YOUTUBE_API_KEY) ou cabeçalho que o proxy do ambiente substitui pela chave salva
+    h = {"X-Goog-Api-Key": os.environ.get("YOUTUBE_API_KEY", "substituida-pelo-proxy")}
+    req = urllib.request.Request(f"{API}/{path}?{urllib.parse.urlencode(p)}", headers=h)
+    with urllib.request.urlopen(req, timeout=30) as r:
         return json.loads(r.read())
 
 

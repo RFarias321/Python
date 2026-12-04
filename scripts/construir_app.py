@@ -140,14 +140,20 @@ def imoveis():
     if not arq.exists():
         return [], {}
     d = json.loads(arq.read_text())
-    out = []
+    out, vistos = [], set()
     for i in d["imoveis"]:
-        if i.get("lon") is None:
+        if i.get("lon") is None and not i.get("no_alvo"):
             continue
+        chave = (i.get("titulo"), i.get("preco"), i.get("area"))
+        if i["fonte"] == "YouTube" and chave in vistos:
+            continue  # mesmo anúncio repostado em outro vídeo
+        vistos.add(chave)
         out.append({k: i.get(k) for k in ("codigo", "fonte", "modalidade", "tipo", "residencial", "titulo", "logradouro", "numero",
                                            "bairro_anunciado", "bairro_validado", "no_alvo", "preco", "area", "quartos", "vagas",
-                                           "data_leilao", "ocupacao", "url", "contato", "regras", "eventos", "avaliacao", "desconto")}
-                   | {"c": r5([i["lon"], i["lat"]]), "geo_exato": (i.get("geocod") or {}).get("exato")})
+                                           "data_leilao", "ocupacao", "url", "contato", "regras", "eventos", "avaliacao", "desconto",
+                                           "canal", "publicado")}
+                   | {"c": r5([i["lon"], i["lat"]]) if i.get("lon") is not None else None,
+                      "geo_exato": (i.get("geocod") or {}).get("exato")})
     return out, d.get("execucao", {})
 
 

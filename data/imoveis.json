@@ -1,6 +1,6 @@
 {
  "execucao": {
-  "inicio": "2026-12-04T04:34:50+00:00",
+  "inicio": "2026-12-04T14:37:21+00:00",
   "fontes": {
    "Portal Zuk": {
     "consultada": true,
@@ -15,13 +15,13 @@
     "obs": "coloque a planilha baixada em data/caixa/"
    },
    "YouTube": {
-    "consultada": false,
-    "erro": "HTTP Error 400: Bad Request"
+    "consultada": true,
+    "anuncios": 122
    }
   },
   "erros": [],
-  "fim": "2026-12-04T04:35:36+00:00",
-  "total": 7
+  "fim": "2026-12-04T14:38:55+00:00",
+  "total": 125
  },
  "imoveis": [
   {
@@ -67,9 +67,7 @@
     "motivos": [],
     "pendencias": []
    },
-   "eventos": [
-    "novo_imovel"
-   ]
+   "eventos": []
   },
   {
    "url": "https://www.portalzuk.com.br/imovel/rj/rio-de-janeiro/copacabana/avenida-nossa-senhora-de-copacabana-748/38365-239981",
@@ -114,9 +112,7 @@
     "motivos": [],
     "pendencias": []
    },
-   "eventos": [
-    "novo_imovel"
-   ]
+   "eventos": []
   },
   {
    "url": "https://www.portalzuk.com.br/imovel/rj/rio-de-janeiro/meier/rua-silva-rabelo-57/38428-240581",
@@ -161,9 +157,7 @@
     "motivos": [],
     "pendencias": []
    },
-   "eventos": [
-    "novo_imovel"
-   ]
+   "eventos": []
   },
   {
    "fonte": "Prefeitura do Rio (SMDE)",
@@ -267,6 +261,3728 @@
    },
    "modalidade": "alienacao",
    "bairro_validado": "Jardim Botânico",
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=B9y74Hqk5s8",
+   "titulo": "Apartamento à venda - Rio de Janeiro - Flamengo, 4 quartos, 231 m²",
+   "canal": "MaisVeloz Imóveis",
+   "publicado": "2026-11-26T19:48:55Z",
+   "bairro_anunciado": "Flamengo",
+   "logradouro": null,
+   "numero": null,
+   "preco": 2100000.0,
+   "area": 231.0,
+   "quartos": 4,
+   "contato": {
+    "canal": "MaisVeloz Imóveis",
+    "telefone": "(21) 96872-4142"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 2,100,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=or4zsSosOYs",
+   "titulo": "Apartamento à venda - Rio de Janeiro - Flamengo, 3 quartos, 170 m²",
+   "canal": "MaisVeloz Imóveis",
+   "publicado": "2026-12-01T18:40:57Z",
+   "bairro_anunciado": "Flamengo",
+   "logradouro": null,
+   "numero": null,
+   "preco": 1400000.0,
+   "area": 170.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "MaisVeloz Imóveis",
+    "telefone": "(21) 96872-4142"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 1,400,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=9uErU9RIH_8",
+   "titulo": "Apartamento à venda - Rio de Janeiro - Flamengo, 3 quartos",
+   "canal": "MaisVeloz Imóveis",
+   "publicado": "2026-11-09T20:16:06Z",
+   "bairro_anunciado": "Flamengo",
+   "logradouro": null,
+   "numero": null,
+   "preco": 1400000.0,
+   "area": 170.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "MaisVeloz Imóveis",
+    "telefone": "(21) 96872-4142"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 1,400,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=gQBmqj5bEQI",
+   "titulo": "Apartamento à venda - Rio de Janeiro - Flamengo, 3 quartos",
+   "canal": "MaisVeloz Imóveis",
+   "publicado": "2026-11-23T21:11:15Z",
+   "bairro_anunciado": "Flamengo",
+   "logradouro": null,
+   "numero": null,
+   "preco": 930000.0,
+   "area": 140.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "MaisVeloz Imóveis",
+    "telefone": "(21) 96872-4142"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 930,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=Kv5_XSky1aU",
+   "titulo": "Apartamento à venda - Rio de Janeiro - Flamengo, 2 quartos",
+   "canal": "MaisVeloz Imóveis",
+   "publicado": "2026-11-05T21:26:10Z",
+   "bairro_anunciado": "Flamengo",
+   "logradouro": null,
+   "numero": null,
+   "preco": 865000.0,
+   "area": null,
+   "quartos": 2,
+   "contato": {
+    "canal": "MaisVeloz Imóveis",
+    "telefone": "(21) 96872-4142"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "flex10",
+    "motivos": [
+     "acima do orçamento ideal sem justificativa concreta (vista, terraço, metragem, preço abaixo do mercado…)"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=vslsC7TtaGc",
+   "titulo": "Cobertura Symphony Flamengo - EXCLUSIVIDADE",
+   "canal": "Suzanna Paiva",
+   "publicado": "2026-11-16T21:19:20Z",
+   "bairro_anunciado": "Flamengo",
+   "logradouro": "Rua Marquês de Abrantes",
+   "numero": 55,
+   "preco": 4230000.0,
+   "area": 194.0,
+   "quartos": 4,
+   "contato": {
+    "canal": "Suzanna Paiva",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "lon": -43.177392,
+   "lat": -22.934552,
+   "geocod": {
+    "lon": -43.177392,
+    "lat": -22.934552,
+    "logradouro": "RUA MARQUES DE ABRANTES",
+    "numero": 44,
+    "cep": 22230061,
+    "localidade": "FLAMENGO",
+    "exato": false,
+    "fonte": "IBGE CNEFE 2022"
+   },
+   "bairro_validado": "Flamengo",
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 4,230,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": []
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=daEzmqM1_gc",
+   "titulo": "Apartamento à venda - Rio de Janeiro - Flamengo, 2 quartos",
+   "canal": "MaisVeloz Imóveis",
+   "publicado": "2026-11-05T21:27:52Z",
+   "bairro_anunciado": "Flamengo",
+   "logradouro": null,
+   "numero": null,
+   "preco": 865000.0,
+   "area": null,
+   "quartos": 2,
+   "contato": {
+    "canal": "MaisVeloz Imóveis",
+    "telefone": "(21) 96872-4142"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "flex10",
+    "motivos": [
+     "acima do orçamento ideal sem justificativa concreta (vista, terraço, metragem, preço abaixo do mercado…)"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=6QHQqn_vSOQ",
+   "titulo": "Apto Almirante Tamandaré - Flamengo",
+   "canal": "Mood Imobiliaria",
+   "publicado": "2026-11-11T12:28:23Z",
+   "bairro_anunciado": "Flamengo",
+   "logradouro": null,
+   "numero": null,
+   "preco": 2100000.0,
+   "area": 361.0,
+   "quartos": 4,
+   "contato": {
+    "canal": "Mood Imobiliaria",
+    "telefone": "(21) 97318-4452"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 2,100,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=NH16JfyKM3Y",
+   "titulo": "Apartamento CONJUGADO À VENDA | OPORTUNIDADE NO FLAMENGO -RIO DE JANEIRO",
+   "canal": "InvestiRio Imoveis",
+   "publicado": "2026-11-07T00:14:52Z",
+   "bairro_anunciado": "Flamengo",
+   "logradouro": null,
+   "numero": null,
+   "preco": 295000.0,
+   "area": 16.0,
+   "quartos": null,
+   "contato": {
+    "canal": "InvestiRio Imoveis",
+    "telefone": "21 98225 3887"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": true,
+    "faixa": "ideal",
+    "motivos": [],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=CfYrPHJKpuM",
+   "titulo": "Apartamento Praia do Flamengo",
+   "canal": "TEFE IMOVEIS RIO",
+   "publicado": "2026-12-02T18:03:30Z",
+   "bairro_anunciado": "Flamengo",
+   "logradouro": null,
+   "numero": null,
+   "preco": 990000.0,
+   "area": null,
+   "quartos": null,
+   "contato": {
+    "canal": "TEFE IMOVEIS RIO",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 990,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=JazHbUXMh-o",
+   "titulo": "A Cobertura do Edifício Chopin, vizinho do Hotel Copacabana Palace, um clássico do Rio de Janeiro",
+   "canal": "Morabilidade",
+   "publicado": "2026-11-08T00:37:22Z",
+   "bairro_anunciado": "Copacabana",
+   "logradouro": null,
+   "numero": null,
+   "preco": 35000000.0,
+   "area": 900.0,
+   "quartos": null,
+   "contato": {
+    "canal": "Morabilidade",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 35,000,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=3qQugQPlW_0",
+   "titulo": "AptoReformado à Venda no Flamengo | 1 Quarto, Vaga, Sol da Manhã | 5 min do Metrô | Aceita FGTS",
+   "canal": "MW Imoveis",
+   "publicado": "2026-11-25T22:01:46Z",
+   "bairro_anunciado": "Flamengo",
+   "logradouro": null,
+   "numero": null,
+   "preco": 700000.0,
+   "area": 38.0,
+   "quartos": null,
+   "contato": {
+    "canal": "MW Imoveis",
+    "telefone": "(21) 98694-6351"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": true,
+    "faixa": "ideal",
+    "motivos": [],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=c1z23XQBmBo",
+   "titulo": "APARTAMENTO DE 225 M² COM VISTA PANORÂMICA PARA A LAGOA | R$ 5,25 MILHÕES",
+   "canal": "Quintal Carioca",
+   "publicado": "2026-11-18T15:01:26Z",
+   "bairro_anunciado": "Lagoa",
+   "logradouro": null,
+   "numero": null,
+   "preco": 5250000.0,
+   "area": 225.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "Quintal Carioca",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 5,250,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=m754vug3FIk",
+   "titulo": "Apartamento à venda - Rio de Janeiro - Catete, 3 quartos",
+   "canal": "MaisVeloz Imóveis",
+   "publicado": "2026-11-09T20:17:48Z",
+   "bairro_anunciado": "Catete",
+   "logradouro": null,
+   "numero": null,
+   "preco": 1400000.0,
+   "area": 84.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "MaisVeloz Imóveis",
+    "telefone": "(21) 96872-4142"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 1,400,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=cmvJAtjOG4A",
+   "titulo": "Apartamento para venda com 2 quartos, 86m² - Catete - Rio de Janeiro/RJ",
+   "canal": "Corcovado Real Estate",
+   "publicado": "2026-11-26T15:00:18Z",
+   "bairro_anunciado": "Catete",
+   "logradouro": null,
+   "numero": null,
+   "preco": null,
+   "area": 86.0,
+   "quartos": 2,
+   "contato": {
+    "canal": "Corcovado Real Estate",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=zNegqh8Sq1s",
+   "titulo": "APARTAMENTO MOBILIADO NO CATETE! 🌊 PORTEIRA FECHADA | R$ 829.900 | ACEITA AIRBNB",
+   "canal": "Alexandre Firmino Imóveis ",
+   "publicado": "2026-11-09T22:00:03Z",
+   "bairro_anunciado": "Catete",
+   "logradouro": null,
+   "numero": null,
+   "preco": 829900.0,
+   "area": null,
+   "quartos": null,
+   "contato": {
+    "canal": "Alexandre Firmino Imóveis ",
+    "telefone": "21 99893-9543, 5521998939"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "flex10",
+    "motivos": [
+     "acima do orçamento ideal sem justificativa concreta (vista, terraço, metragem, preço abaixo do mercado…)"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=GxGK_BEP00Q",
+   "titulo": "🔥 COMPRE E LEVE TUDO! Apartamento reformado no Catete!",
+   "canal": "Alexandre Firmino Imóveis ",
+   "publicado": "2026-11-12T22:00:12Z",
+   "bairro_anunciado": "Catete",
+   "logradouro": null,
+   "numero": null,
+   "preco": 829900.0,
+   "area": null,
+   "quartos": null,
+   "contato": {
+    "canal": "Alexandre Firmino Imóveis ",
+    "telefone": "21 99893-9543, 5521998939"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "flex10",
+    "motivos": [
+     "acima do orçamento ideal sem justificativa concreta (vista, terraço, metragem, preço abaixo do mercado…)"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=jryJ8Gy0r3c",
+   "titulo": "Casa & Lazer Inauguração no Catete!  #casa #lazer #pets #b2b #novidades",
+   "canal": "TT Brasil",
+   "publicado": "2026-11-12T16:28:48Z",
+   "bairro_anunciado": "Catete",
+   "logradouro": null,
+   "numero": null,
+   "preco": null,
+   "area": null,
+   "quartos": null,
+   "contato": {
+    "canal": "TT Brasil",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=lDo8yPA6iRo",
+   "titulo": "Apartamento em Laranjeiras na Rua Professor Ortiz Monteiro",
+   "canal": "Ingrid Ibrahim",
+   "publicado": "2026-11-13T15:27:36Z",
+   "bairro_anunciado": "Laranjeiras",
+   "logradouro": null,
+   "numero": null,
+   "preco": null,
+   "area": null,
+   "quartos": 2,
+   "contato": {
+    "canal": "Ingrid Ibrahim",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=A4VAXFwB6Ts",
+   "titulo": "COPACABANA PRAÇA EUGÊNIO JARDIM Luxo 230m² reformadíssimo premium lindas vistas 3 suítes p.24h vaga",
+   "canal": "Villa Ipanema Imobiliária",
+   "publicado": "2026-11-08T11:00:32Z",
+   "bairro_anunciado": "Copacabana",
+   "logradouro": null,
+   "numero": null,
+   "preco": 3100000.0,
+   "area": 230.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "Villa Ipanema Imobiliária",
+    "telefone": "21 3802 5607, 21 96418-5172, 21 96448 2218, 219721-0002"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 3,100,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=R8GCbu5D9_I",
+   "titulo": "Cobertura Duplex à Venda em Botafogo – 3 suítes | 243 m² | Terraço com Piscina e Vista para o Verde",
+   "canal": "Chaves Imobiliária",
+   "publicado": "2026-11-16T20:33:04Z",
+   "bairro_anunciado": "Botafogo",
+   "logradouro": null,
+   "numero": null,
+   "preco": 3450000.0,
+   "area": 243.0,
+   "quartos": null,
+   "contato": {
+    "canal": "Chaves Imobiliária",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 3,450,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=mDozIdnYHqE",
+   "titulo": "BOTAFOGO | COBERTURA | 304 M² | 3 SUÍTES | 2 VAGAS",
+   "canal": "Orla Rio Imóveis",
+   "publicado": "2026-11-17T20:45:35Z",
+   "bairro_anunciado": "Botafogo",
+   "logradouro": null,
+   "numero": null,
+   "preco": 6200000.0,
+   "area": 304.0,
+   "quartos": null,
+   "contato": {
+    "canal": "Orla Rio Imóveis",
+    "telefone": "(21) 3873-0044, (21) 99195-3498"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 6,200,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=hsur9v1toFk",
+   "titulo": "Apartamento à venda - Rio de Janeiro - Botafogo, 4 quartos",
+   "canal": "MaisVeloz Imóveis",
+   "publicado": "2026-11-12T18:58:34Z",
+   "bairro_anunciado": "Botafogo",
+   "logradouro": null,
+   "numero": null,
+   "preco": 2250000.0,
+   "area": 242.0,
+   "quartos": 4,
+   "contato": {
+    "canal": "MaisVeloz Imóveis",
+    "telefone": "(21) 97106-3522"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 2,250,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=AP4HOAfu87A",
+   "titulo": "Apartamento à venda - Rio de Janeiro - Botafogo, 3 quartos",
+   "canal": "MaisVeloz Imóveis",
+   "publicado": "2026-11-06T18:36:47Z",
+   "bairro_anunciado": "Botafogo",
+   "logradouro": null,
+   "numero": null,
+   "preco": 1249000.0,
+   "area": 81.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "MaisVeloz Imóveis",
+    "telefone": "(21) 97106-3522"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 1,249,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=OglC7QcRdVE",
+   "titulo": "Apartamento à venda - Rio de Janeiro - Botafogo, 2 quartos",
+   "canal": "MaisVeloz Imóveis",
+   "publicado": "2026-11-12T18:31:33Z",
+   "bairro_anunciado": "Botafogo",
+   "logradouro": null,
+   "numero": null,
+   "preco": 1250000.0,
+   "area": 130.0,
+   "quartos": 2,
+   "contato": {
+    "canal": "MaisVeloz Imóveis",
+    "telefone": "(21) 97106-3522"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 1,250,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=R3uMgjTSkHM",
+   "titulo": "Apartamento à venda - Rio de Janeiro - Botafogo, 2 quartos, 130 m²",
+   "canal": "MaisVeloz Imóveis",
+   "publicado": "2026-11-27T19:22:52Z",
+   "bairro_anunciado": "Botafogo",
+   "logradouro": null,
+   "numero": null,
+   "preco": 1250000.0,
+   "area": 130.0,
+   "quartos": 2,
+   "contato": {
+    "canal": "MaisVeloz Imóveis",
+    "telefone": "(21) 97106-3522"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 1,250,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=9TJa734FSR0",
+   "titulo": "Apartamento à venda - Rio de Janeiro - Botafogo, 2 quartos, 80 m²",
+   "canal": "MaisVeloz Imóveis",
+   "publicado": "2026-12-02T20:51:26Z",
+   "bairro_anunciado": "Botafogo",
+   "logradouro": null,
+   "numero": null,
+   "preco": 750000.0,
+   "area": 80.0,
+   "quartos": 2,
+   "contato": {
+    "canal": "MaisVeloz Imóveis",
+    "telefone": "(21) 97106-3522"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": true,
+    "faixa": "ideal",
+    "motivos": [],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=_KvoZ_NEZak",
+   "titulo": "Apartamento à venda - Rio de Janeiro - Botafogo, 3 quartos, 106 m²",
+   "canal": "MaisVeloz Imóveis",
+   "publicado": "2026-11-26T19:46:02Z",
+   "bairro_anunciado": "Botafogo",
+   "logradouro": null,
+   "numero": null,
+   "preco": 2400000.0,
+   "area": 106.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "MaisVeloz Imóveis",
+    "telefone": "(21) 97106-3522"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 2,400,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=rDNg-jXx81o",
+   "titulo": "🏡 Botafogo  - VENDO - Apt 2 quartos, 1 suíte, 1 vaga, amplo, ótima localização. Oportunidade!",
+   "canal": "Rafael Luiz Brito",
+   "publicado": "2026-11-17T05:32:33Z",
+   "bairro_anunciado": "Botafogo",
+   "logradouro": null,
+   "numero": null,
+   "preco": 990000.0,
+   "area": 90.0,
+   "quartos": 2,
+   "contato": {
+    "canal": "Rafael Luiz Brito",
+    "telefone": "(21)97032-6743, 5521970326"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 990,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=mffRT33z8Rs",
+   "titulo": "Video Tour Cob  Botafogo 19 de Fevereiro",
+   "canal": "Mood Imobiliaria",
+   "publicado": "2026-11-26T01:27:44Z",
+   "bairro_anunciado": "Botafogo",
+   "logradouro": "Rua Dezenove de Fevereiro",
+   "numero": 123,
+   "preco": 3250000.0,
+   "area": 239.0,
+   "quartos": 4,
+   "contato": {
+    "canal": "Mood Imobiliaria",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "lon": -43.186491,
+   "lat": -22.953308,
+   "geocod": {
+    "lon": -43.186491,
+    "lat": -22.953308,
+    "logradouro": "RUA DEZENOVE DE FEVEREIRO",
+    "numero": 123,
+    "cep": 22280030,
+    "localidade": "BOTAFOGO",
+    "exato": true,
+    "fonte": "IBGE CNEFE 2022"
+   },
+   "bairro_validado": "Botafogo",
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 3,250,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": []
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=n1eNFM-vAis",
+   "titulo": "Apartamento à venda - Rio de Janeiro - Botafogo, 2 quartos, 80 m²",
+   "canal": "MaisVeloz Imóveis",
+   "publicado": "2026-11-19T19:46:38Z",
+   "bairro_anunciado": "Botafogo",
+   "logradouro": null,
+   "numero": null,
+   "preco": 750000.0,
+   "area": 80.0,
+   "quartos": 2,
+   "contato": {
+    "canal": "MaisVeloz Imóveis",
+    "telefone": "(21) 97106-3522"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": true,
+    "faixa": "ideal",
+    "motivos": [],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=njATkhFz1fM",
+   "titulo": "Apartamento de 2 quartos para venda em Botafogo, Rio de Janeiro",
+   "canal": "RAFAEL RODRIGUES",
+   "publicado": "2026-11-27T15:03:06Z",
+   "bairro_anunciado": "Botafogo",
+   "logradouro": null,
+   "numero": null,
+   "preco": null,
+   "area": null,
+   "quartos": 2,
+   "contato": {
+    "canal": "RAFAEL RODRIGUES",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=4Hww4kMhmVM",
+   "titulo": "Apartamento à venda - Rio de Janeiro - Botafogo, 3 quartos",
+   "canal": "MaisVeloz Imóveis",
+   "publicado": "2026-11-06T18:36:08Z",
+   "bairro_anunciado": "Botafogo",
+   "logradouro": null,
+   "numero": null,
+   "preco": 1100000.0,
+   "area": 90.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "MaisVeloz Imóveis",
+    "telefone": "(21) 97106-3522"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 1,100,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=hg8Xxr2VvIY",
+   "titulo": "Apartamento à venda - Rio de Janeiro - Ipanema, 4 quartos",
+   "canal": "MaisVeloz Imóveis",
+   "publicado": "2026-11-11T19:57:49Z",
+   "bairro_anunciado": "Ipanema",
+   "logradouro": null,
+   "numero": null,
+   "preco": 3950000.0,
+   "area": 180.0,
+   "quartos": 4,
+   "contato": {
+    "canal": "MaisVeloz Imóveis",
+    "telefone": "(21) 99158-7596"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 3,950,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=pG2-oRa4kyE",
+   "titulo": "APARTAMENTO COM 4 QUARTOS PARA VENDA, 430M² - COPACABANA, RIO DE JANEIRO - RJ",
+   "canal": "Sérgio Castro Imóveis",
+   "publicado": "2026-11-14T01:00:06Z",
+   "bairro_anunciado": "Copacabana",
+   "logradouro": null,
+   "numero": null,
+   "preco": null,
+   "area": null,
+   "quartos": 4,
+   "contato": {
+    "canal": "Sérgio Castro Imóveis",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=RumCiAUvyxY",
+   "titulo": "Apartamento à venda - Rio de Janeiro - Laranjeiras, 4 quartos",
+   "canal": "MaisVeloz Imóveis",
+   "publicado": "2026-11-23T22:47:50Z",
+   "bairro_anunciado": "Laranjeiras",
+   "logradouro": null,
+   "numero": null,
+   "preco": 2750000.0,
+   "area": 283.0,
+   "quartos": 4,
+   "contato": {
+    "canal": "MaisVeloz Imóveis",
+    "telefone": "(21) 96872-4142"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 2,750,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=LQxeWgiLNJk",
+   "titulo": "Apartamento à venda - Rio de Janeiro - Laranjeiras, 3 quartos",
+   "canal": "MaisVeloz Imóveis",
+   "publicado": "2026-11-11T19:56:39Z",
+   "bairro_anunciado": "Laranjeiras",
+   "logradouro": null,
+   "numero": null,
+   "preco": 1650000.0,
+   "area": 185.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "MaisVeloz Imóveis",
+    "telefone": "(21) 96872-4142"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 1,650,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=5X0chZUYLVI",
+   "titulo": "SEU NOVO LAR EM LARANJEIRAS #shorts #zonasul",
+   "canal": "agirimobiliaria",
+   "publicado": "2026-11-18T22:16:09Z",
+   "bairro_anunciado": "Laranjeiras",
+   "logradouro": null,
+   "numero": null,
+   "preco": null,
+   "area": 80.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "agirimobiliaria",
+    "telefone": "(21) 99939-0729, 2923063553"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=sdMm5XGhx60",
+   "titulo": "MBAP36323. Apartamento à venda na Rua Soares Cabral, Laranjeiras, Rio de Janeiro 3 quartos 120m²",
+   "canal": "RJC IMOBILIARIA",
+   "publicado": "2026-11-19T19:43:22Z",
+   "bairro_anunciado": "Laranjeiras",
+   "logradouro": null,
+   "numero": null,
+   "preco": null,
+   "area": 120.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "RJC IMOBILIARIA",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=7wKFoq_ojog",
+   "titulo": "Leme | Apartamento de Luxo Vista Mar Totalmente Reformado | Rio de Janeiro RJ | Tour Guiado",
+   "canal": "Sua Casa Digital",
+   "publicado": "2026-11-11T21:00:07Z",
+   "bairro_anunciado": "Leme",
+   "logradouro": null,
+   "numero": null,
+   "preco": 12000000.0,
+   "area": 465.0,
+   "quartos": null,
+   "contato": {
+    "canal": "Sua Casa Digital",
+    "telefone": "(21) 96732-0404"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 12,000,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=WVMWBq-LYCk",
+   "titulo": "A Caixa Está Vendendo Esse Apartamento no Rio de Janeiro… E Parece Golpe",
+   "canal": "Leilão Revelado",
+   "publicado": "2026-11-19T21:00:06Z",
+   "bairro_anunciado": "Copacabana",
+   "logradouro": null,
+   "numero": null,
+   "preco": null,
+   "area": 205.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "Leilão Revelado",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=Zr_mM2KvUxk",
+   "titulo": "VENDE-SE: Casa de Vila no Humaitá",
+   "canal": "Juliana Araujo",
+   "publicado": "2026-11-23T19:45:09Z",
+   "bairro_anunciado": "Humaitá",
+   "logradouro": null,
+   "numero": null,
+   "preco": 1000000.0,
+   "area": 96.0,
+   "quartos": 2,
+   "contato": {
+    "canal": "Juliana Araujo",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 1,000,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=pBzuzFjbh5Y",
+   "titulo": "Copacabana | Apartamento de 192 m² com Varandas, Vista Livre e 2 Vagas | Rio de Janeiro RJ",
+   "canal": "Sua Casa Digital",
+   "publicado": "2026-11-14T21:00:13Z",
+   "bairro_anunciado": "Copacabana",
+   "logradouro": null,
+   "numero": null,
+   "preco": 2600000.0,
+   "area": 192.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "Sua Casa Digital",
+    "telefone": "(21) 96732-0404"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 2,600,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=pjLyfGSKE04",
+   "titulo": "Apareceu Um Apartamento de R$ 12 Mil no Rio de Janeiro… E Parece Golpe",
+   "canal": "Leilão Revelado",
+   "publicado": "2026-11-21T21:00:09Z",
+   "bairro_anunciado": "Leblon",
+   "logradouro": null,
+   "numero": null,
+   "preco": null,
+   "area": 148.0,
+   "quartos": 2,
+   "contato": {
+    "canal": "Leilão Revelado",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=R1ai2Wl7ETQ",
+   "titulo": "Jardim Botânico | Casa assinada por André Piva com vista para a Lagoa",
+   "canal": "Vizu Imobiliária Boutique",
+   "publicado": "2026-11-12T22:00:31Z",
+   "bairro_anunciado": "Jardim Botânico",
+   "logradouro": null,
+   "numero": null,
+   "preco": 20000000.0,
+   "area": 692.0,
+   "quartos": 5,
+   "contato": {
+    "canal": "Vizu Imobiliária Boutique",
+    "telefone": "(21) 97476-6866"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 20,000,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=KuwvA4mSae0",
+   "titulo": "CASA DE VILA NO MÉIER COM 201m² E TERRAÇO! BAIXOU PARA R$ 360 MIL!",
+   "canal": "Thiago Sampaio Imóveis",
+   "publicado": "2026-11-06T19:21:15Z",
+   "bairro_anunciado": "Méier",
+   "logradouro": null,
+   "numero": null,
+   "preco": 360000.0,
+   "area": 201.0,
+   "quartos": 2,
+   "contato": {
+    "canal": "Thiago Sampaio Imóveis",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": true,
+    "faixa": "ideal",
+    "motivos": [],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=tkjFeZOibVA",
+   "titulo": "Vendo apartamento de 179m2 com varanda, 3 quartos, suíte, 2 vagas na Lagoa por R$ 2.470.000",
+   "canal": "Cintia Isidro",
+   "publicado": "2026-11-10T20:34:36Z",
+   "bairro_anunciado": "Lagoa",
+   "logradouro": null,
+   "numero": null,
+   "preco": 2470000.0,
+   "area": 179.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "Cintia Isidro",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 2,470,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=5Ltg1XigXBA",
+   "titulo": "Lagoa | Apartamento Reformado com Vista Panorâmica e 3 Suítes | Rio de Janeiro RJ",
+   "canal": "Sua Casa Digital",
+   "publicado": "2026-11-29T19:00:26Z",
+   "bairro_anunciado": "Lagoa",
+   "logradouro": null,
+   "numero": null,
+   "preco": 3300000.0,
+   "area": 164.0,
+   "quartos": null,
+   "contato": {
+    "canal": "Sua Casa Digital",
+    "telefone": "(21) 96732-0404, 5521967320"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 3,300,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=59EBNA3TH0Q",
+   "titulo": "APARTAMENTO DE LUXO À VENDA NA LAGOA | 228M² | 4 QUARTOS | 2 SUÍTES | 3 VAGAS",
+   "canal": "Lopes Enjoy Luxury",
+   "publicado": "2026-11-18T13:28:02Z",
+   "bairro_anunciado": "Lagoa",
+   "logradouro": null,
+   "numero": null,
+   "preco": 4980000.0,
+   "area": 228.0,
+   "quartos": 4,
+   "contato": {
+    "canal": "Lopes Enjoy Luxury",
+    "telefone": "(21) 3434-9010"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 4,980,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=K6R9TBpbw8k",
+   "titulo": "Apartamento para venda com 2 quartos, 87m² - Lagoa - Rio de Janeiro/RJ #12026697",
+   "canal": "Judice & Araujo | Forbes Global Properties",
+   "publicado": "2026-11-23T16:56:57Z",
+   "bairro_anunciado": "Lagoa",
+   "logradouro": null,
+   "numero": null,
+   "preco": null,
+   "area": 87.0,
+   "quartos": 2,
+   "contato": {
+    "canal": "Judice & Araujo | Forbes Global Properties",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=bjZWpAssiUo",
+   "titulo": "Cobertura para venda com 2 quartos, 141m² - Lagoa - Rio de Janeiro/RJ #12027197",
+   "canal": "Judice & Araujo | Forbes Global Properties",
+   "publicado": "2026-11-23T17:24:03Z",
+   "bairro_anunciado": "Lagoa",
+   "logradouro": null,
+   "numero": null,
+   "preco": null,
+   "area": 141.0,
+   "quartos": 2,
+   "contato": {
+    "canal": "Judice & Araujo | Forbes Global Properties",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=EMAUAc273xU",
+   "titulo": "Apartamento com 4 quartos na Lagoa",
+   "canal": "Likidez Real Estate",
+   "publicado": "2026-12-03T19:26:55Z",
+   "bairro_anunciado": "Lagoa",
+   "logradouro": null,
+   "numero": null,
+   "preco": null,
+   "area": 241.0,
+   "quartos": 4,
+   "contato": {
+    "canal": "Likidez Real Estate",
+    "telefone": "(21) 96932-1408"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=cKL8usdcmF0",
+   "titulo": "Apartamento à venda na LAGOA RODRIGO DE FREITAS  por R$ 929.000,00- 79m², 3 Quartos(sendo 1 suíte)",
+   "canal": "Fácil Imóvel Assessoria Imobiliária",
+   "publicado": "2026-11-09T22:18:25Z",
+   "bairro_anunciado": "Lagoa",
+   "logradouro": null,
+   "numero": null,
+   "preco": 929000.0,
+   "area": 79.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "Fácil Imóvel Assessoria Imobiliária",
+    "telefone": "(21) 98225-3564"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 929,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=jLvXvDXN6Yc",
+   "titulo": "Kaselle - Venda // Lagoa // R$ 4.800.000,00 • CÓD: K-115",
+   "canal": "Kaselle",
+   "publicado": "2026-11-13T18:00:21Z",
+   "bairro_anunciado": "Lagoa",
+   "logradouro": null,
+   "numero": null,
+   "preco": 4800000.0,
+   "area": 220.0,
+   "quartos": 4,
+   "contato": {
+    "canal": "Kaselle",
+    "telefone": "5521999603"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 4,800,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=AYJ2z5M-c4g",
+   "titulo": "VENDA | LAGOA | 124m²",
+   "canal": "Rio Couto Imóveis",
+   "publicado": "2026-12-01T14:31:27Z",
+   "bairro_anunciado": "Lagoa",
+   "logradouro": null,
+   "numero": null,
+   "preco": 2200000.0,
+   "area": 124.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "Rio Couto Imóveis",
+    "telefone": "21 98157-3651"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 2,200,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=Bix_1sZlVuw",
+   "titulo": "OPORTUNIDADE | VENDA E LOCAÇÃO | LAGOA | 55m²",
+   "canal": "Rio Couto Imóveis",
+   "publicado": "2026-11-14T19:20:50Z",
+   "bairro_anunciado": "Lagoa",
+   "logradouro": null,
+   "numero": null,
+   "preco": 845000.0,
+   "area": 55.0,
+   "quartos": null,
+   "contato": {
+    "canal": "Rio Couto Imóveis",
+    "telefone": "21 98157-3651"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "flex10",
+    "motivos": [
+     "acima do orçamento ideal sem justificativa concreta (vista, terraço, metragem, preço abaixo do mercado…)"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=hLP9l-7Wk7o",
+   "titulo": "CASA COLONIAL COM TERRENO DE 525M² A POUCOS METROS DA LAGOA! 🏖 TOUR RÁPIDO ",
+   "canal": "Tagliatti Imóveis",
+   "publicado": "2026-11-05T22:00:11Z",
+   "bairro_anunciado": "Lagoa",
+   "logradouro": null,
+   "numero": null,
+   "preco": 450000.0,
+   "area": 154.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "Tagliatti Imóveis",
+    "telefone": "(22) 99904-7197, (22)99904-7197"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": true,
+    "faixa": "ideal",
+    "motivos": [],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=6VZVDqlpCcc",
+   "titulo": "VENDA | LAGOA | 302m²",
+   "canal": "Rio Couto Imóveis",
+   "publicado": "2026-11-22T13:01:30Z",
+   "bairro_anunciado": "Lagoa",
+   "logradouro": null,
+   "numero": null,
+   "preco": 1800000.0,
+   "area": 302.0,
+   "quartos": 5,
+   "contato": {
+    "canal": "Rio Couto Imóveis",
+    "telefone": "21 97125-4444"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 1,800,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=Q1b_jToL0sY",
+   "titulo": "Leblon | Apartamento de Luxo Recém-Reformado e Porteira Fechada | Rio de Janeiro RJ",
+   "canal": "Sua Casa Digital",
+   "publicado": "2026-12-03T21:00:39Z",
+   "bairro_anunciado": "Leblon",
+   "logradouro": null,
+   "numero": null,
+   "preco": 5000000.0,
+   "area": 139.0,
+   "quartos": 0,
+   "contato": {
+    "canal": "Sua Casa Digital",
+    "telefone": "5521967320"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 5,000,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=5dIWeIBskhA",
+   "titulo": "Leblon | Apartamento de Luxo com 180 m² totalmente reformado | Rio de Janeiro",
+   "canal": "Sua Casa Digital",
+   "publicado": "2026-11-27T22:49:40Z",
+   "bairro_anunciado": "Leblon",
+   "logradouro": null,
+   "numero": null,
+   "preco": null,
+   "area": 180.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "Sua Casa Digital",
+    "telefone": "(21) 96732-0404"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=EhzdAM-I8NM",
+   "titulo": "Leblon | Apartamento de 191 m² com Vista Livre e 2 Vagas | Rio de Janeiro RJ",
+   "canal": "Sua Casa Digital",
+   "publicado": "2026-11-19T21:00:02Z",
+   "bairro_anunciado": "Leblon",
+   "logradouro": null,
+   "numero": null,
+   "preco": 4900000.0,
+   "area": 191.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "Sua Casa Digital",
+    "telefone": "(21) 96732-0404"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 4,900,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=x8j5Lr2CqB0",
+   "titulo": "Cobertura para venda com 4 quartos, 224m² - Leblon - Rio de Janeiro/RJ #12027061",
+   "canal": "Judice & Araujo | Forbes Global Properties",
+   "publicado": "2026-11-23T17:20:24Z",
+   "bairro_anunciado": "Leblon",
+   "logradouro": null,
+   "numero": null,
+   "preco": null,
+   "area": 224.0,
+   "quartos": 4,
+   "contato": {
+    "canal": "Judice & Araujo | Forbes Global Properties",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=Etj2fEJSRvk",
+   "titulo": "Leblon | Apartamento Reformado com 4 Quartos na Quadra da Praia Rio de Janeiro RJ",
+   "canal": "Sua Casa Digital",
+   "publicado": "2026-11-04T21:00:30Z",
+   "bairro_anunciado": "Leblon",
+   "logradouro": null,
+   "numero": null,
+   "preco": 6600000.0,
+   "area": 180.0,
+   "quartos": 4,
+   "contato": {
+    "canal": "Sua Casa Digital",
+    "telefone": "(21) 96732-0404"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 6,600,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=db79QAJ_Z4Q",
+   "titulo": "Apartamento para venda com 2 quartos, 160m² - Leblon - Rio de Janeiro/RJ #12027157",
+   "canal": "Judice & Araujo | Forbes Global Properties",
+   "publicado": "2026-11-23T17:08:08Z",
+   "bairro_anunciado": "Leblon",
+   "logradouro": null,
+   "numero": null,
+   "preco": null,
+   "area": 160.0,
+   "quartos": 2,
+   "contato": {
+    "canal": "Judice & Araujo | Forbes Global Properties",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=luYX4sEAroo",
+   "titulo": "APARTAMENTO COM 4 QUARTOS PARA VENDA, 180M² - LEBLON, RIO DE JANEIRO - RJ",
+   "canal": "Sérgio Castro Imóveis",
+   "publicado": "2026-11-17T15:00:19Z",
+   "bairro_anunciado": "Leblon",
+   "logradouro": null,
+   "numero": null,
+   "preco": null,
+   "area": null,
+   "quartos": 4,
+   "contato": {
+    "canal": "Sérgio Castro Imóveis",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=tIg1KqZ5RYE",
+   "titulo": "Leblon | Cobertura de frente para o mar na Av. Delfim Moreira.",
+   "canal": "Vizu Imobiliária Boutique",
+   "publicado": "2026-11-21T22:45:36Z",
+   "bairro_anunciado": "Leblon",
+   "logradouro": null,
+   "numero": null,
+   "preco": 80000000.0,
+   "area": 655.0,
+   "quartos": 5,
+   "contato": {
+    "canal": "Vizu Imobiliária Boutique",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 80,000,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=YE63S2TUoL0",
+   "titulo": "APARTAMENTO COM 3 QUARTOS PARA VENDA, 111M² - LEBLON, RIO DE JANEIRO - RJ",
+   "canal": "Sérgio Castro Imóveis",
+   "publicado": "2026-11-10T19:30:10Z",
+   "bairro_anunciado": "Leblon",
+   "logradouro": null,
+   "numero": null,
+   "preco": null,
+   "area": null,
+   "quartos": 3,
+   "contato": {
+    "canal": "Sérgio Castro Imóveis",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=hQd2sipe2qE",
+   "titulo": "Leblon | Cobertura Duplex 139m² | 2 Suítes | Rua Adalberto Ferreira | JTavares",
+   "canal": "Grupo JTavares",
+   "publicado": "2026-11-26T20:34:17Z",
+   "bairro_anunciado": "Leblon",
+   "logradouro": "Rua Visconde de Pirajá",
+   "numero": 608,
+   "preco": 4500000.0,
+   "area": 139.0,
+   "quartos": 2,
+   "contato": {
+    "canal": "Grupo JTavares",
+    "telefone": "(21) 3261-4200"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "lon": -43.213875,
+   "lat": -22.983796,
+   "geocod": {
+    "lon": -43.213875,
+    "lat": -22.983796,
+    "logradouro": "RUA VISCONDE DE PIRAJA",
+    "numero": 621,
+    "cep": 22410003,
+    "localidade": "IPANEMA",
+    "exato": false,
+    "fonte": "IBGE CNEFE 2022"
+   },
+   "bairro_validado": "Ipanema",
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "anunciado como Leblon, mas o ponto fica em Ipanema (limite oficial)",
+     "preço R$ 4,500,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": []
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=FFYQ-4TujF8",
+   "titulo": "Cobertura ar venda no Leblon com 309m2, com vista mar",
+   "canal": "Corretor Deivid Azevedo",
+   "publicado": "2026-11-14T11:30:30Z",
+   "bairro_anunciado": "Leblon",
+   "logradouro": null,
+   "numero": null,
+   "preco": 7000000.0,
+   "area": 309.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "Corretor Deivid Azevedo",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 7,000,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=fNKTPPUyv_k",
+   "titulo": "Casa para venda com 3 quartos, 900m² - Leblon - Rio de Janeiro/RJ #12026696",
+   "canal": "Judice & Araujo | Forbes Global Properties",
+   "publicado": "2026-11-23T16:54:20Z",
+   "bairro_anunciado": "Leblon",
+   "logradouro": null,
+   "numero": null,
+   "preco": null,
+   "area": 900.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "Judice & Araujo | Forbes Global Properties",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=9ZlT0rd4YAI",
+   "titulo": "Leblon | Cobertura com terraço, hidromassagem e vista para o Cristo Redentor.",
+   "canal": "Vizu Imobiliária Boutique",
+   "publicado": "2026-11-16T21:00:36Z",
+   "bairro_anunciado": "Leblon",
+   "logradouro": null,
+   "numero": null,
+   "preco": 8500000.0,
+   "area": 240.0,
+   "quartos": 4,
+   "contato": {
+    "canal": "Vizu Imobiliária Boutique",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 8,500,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=yGfToLVjnf8",
+   "titulo": "Apartamento no Leblon | 120 m², 3 Quartos, 1 Suíte e 1 Vaga | Quintal Carioca",
+   "canal": "Quintal Carioca",
+   "publicado": "2026-11-30T00:15:45Z",
+   "bairro_anunciado": "Leblon",
+   "logradouro": null,
+   "numero": null,
+   "preco": 2000000.0,
+   "area": 120.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "Quintal Carioca",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 2,000,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=y2ZlaRRoAhc",
+   "titulo": "Apartamento à venda - Rio de Janeiro - Leblon, 115 m²",
+   "canal": "MaisVeloz Imóveis",
+   "publicado": "2026-11-16T20:38:45Z",
+   "bairro_anunciado": "Leblon",
+   "logradouro": null,
+   "numero": null,
+   "preco": 5980000.0,
+   "area": 115.0,
+   "quartos": null,
+   "contato": {
+    "canal": "MaisVeloz Imóveis",
+    "telefone": "(21) 99158-7596"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 5,980,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=e7fq2_X28M8",
+   "titulo": "COBERTURA À VENDA EM IPANEMA #shorts #imoveis #zonasulrj",
+   "canal": "agirimobiliaria",
+   "publicado": "2026-11-17T11:45:33Z",
+   "bairro_anunciado": "Ipanema",
+   "logradouro": null,
+   "numero": null,
+   "preco": null,
+   "area": 160.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "agirimobiliaria",
+    "telefone": "5521999390"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=zEsst3FkW9Y",
+   "titulo": "Cobertura para venda com 4 suítes, 376m² - Ipanema - Rio de Janeiro/RJ #10522910",
+   "canal": "Judice & Araujo | Forbes Global Properties",
+   "publicado": "2026-12-03T18:26:46Z",
+   "bairro_anunciado": "Ipanema",
+   "logradouro": null,
+   "numero": null,
+   "preco": null,
+   "area": 376.0,
+   "quartos": null,
+   "contato": {
+    "canal": "Judice & Araujo | Forbes Global Properties",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=1fxAipGHw_o",
+   "titulo": "COBERTURA COM 2 QUARTOS PARA VENDA, 120M² - IPANEMA, RIO DE JANEIRO - RJ",
+   "canal": "Sérgio Castro Imóveis",
+   "publicado": "2026-11-17T17:00:11Z",
+   "bairro_anunciado": "Ipanema",
+   "logradouro": null,
+   "numero": null,
+   "preco": null,
+   "area": null,
+   "quartos": 2,
+   "contato": {
+    "canal": "Sérgio Castro Imóveis",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=fKydeEe3XfY",
+   "titulo": "Cobertura em Ipanema | 144 m², 3 Quartos, Suíte e Terraço | Quintal Carioca",
+   "canal": "Quintal Carioca",
+   "publicado": "2026-11-30T00:43:08Z",
+   "bairro_anunciado": "Ipanema",
+   "logradouro": null,
+   "numero": null,
+   "preco": 3600000.0,
+   "area": 144.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "Quintal Carioca",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 3,600,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=2LTa_SSoEHg",
+   "titulo": "Ipanema | Oportunidade na Quadra da Praia à Espera de um Projeto de Luxo | Rio de Janeiro",
+   "canal": "Sua Casa Digital",
+   "publicado": "2026-11-15T19:00:08Z",
+   "bairro_anunciado": "Ipanema",
+   "logradouro": null,
+   "numero": null,
+   "preco": 3100000.0,
+   "area": 180.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "Sua Casa Digital",
+    "telefone": "(21) 96732-0404"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 3,100,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=rPmZHxT-FF4",
+   "titulo": "Ipanema | Cobertura Linear Reformada na Quadra da Praia | Rio de Janeiro RJ",
+   "canal": "Sua Casa Digital",
+   "publicado": "2026-11-20T21:00:11Z",
+   "bairro_anunciado": "Ipanema",
+   "logradouro": null,
+   "numero": null,
+   "preco": 7000000.0,
+   "area": 226.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "Sua Casa Digital",
+    "telefone": "(21) 96732-0404"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 7,000,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=giZzFtxAwxY",
+   "titulo": "Cobertura duplex à venda em Ipanema | Quadrilátero do Charme",
+   "canal": "Francisco Dias Leite Drone",
+   "publicado": "2026-11-19T01:18:28Z",
+   "bairro_anunciado": "Ipanema",
+   "logradouro": null,
+   "numero": null,
+   "preco": 5890000.0,
+   "area": 303.0,
+   "quartos": 4,
+   "contato": {
+    "canal": "Francisco Dias Leite Drone",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 5,890,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=OWnKCx711Uc",
+   "titulo": "Belíssimo apartamento com vista mar à venda em Ipanema - 9078",
+   "canal": "Walker TV - tudo sobre imóveis",
+   "publicado": "2026-12-02T18:42:12Z",
+   "bairro_anunciado": "Ipanema",
+   "logradouro": null,
+   "numero": null,
+   "preco": null,
+   "area": 322.0,
+   "quartos": 4,
+   "contato": {
+    "canal": "Walker TV - tudo sobre imóveis",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=rIcm0Y_YUiE",
+   "titulo": "W05.499 - Apartamento Incrível pronto para morar no coração de Ipanema",
+   "canal": "WhereInRio Imobiliária",
+   "publicado": "2026-11-09T18:52:42Z",
+   "bairro_anunciado": "Ipanema",
+   "logradouro": null,
+   "numero": null,
+   "preco": 2200000.0,
+   "area": null,
+   "quartos": null,
+   "contato": {
+    "canal": "WhereInRio Imobiliária",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 2,200,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=RChpq_rlV84",
+   "titulo": "Apartamento à venda - Rio de Janeiro - Ipanema, 3 quartos, 92 m²",
+   "canal": "MaisVeloz Imóveis",
+   "publicado": "2026-12-01T18:21:58Z",
+   "bairro_anunciado": "Ipanema",
+   "logradouro": null,
+   "numero": null,
+   "preco": 2100000.0,
+   "area": 92.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "MaisVeloz Imóveis",
+    "telefone": "(21) 99158-7596"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 2,100,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=8RNuLQUvs6o",
+   "titulo": "Apartamento Av. Vieira Souto - Ipanema | 320 m² | Valor - R$ 14.500.000,00",
+   "canal": "Marcelo Andrande Imóveis",
+   "publicado": "2026-11-07T00:18:50Z",
+   "bairro_anunciado": "Ipanema",
+   "logradouro": "Av. Ataulfo de Paiva",
+   "numero": 566,
+   "preco": 14500000.0,
+   "area": 320.0,
+   "quartos": 4,
+   "contato": {
+    "canal": "Marcelo Andrande Imóveis",
+    "telefone": "(21) 3449-2719, (21) 99948-2719"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "lon": -43.221561,
+   "lat": -22.983873,
+   "geocod": {
+    "lon": -43.221561,
+    "lat": -22.983873,
+    "logradouro": "AVENIDA ATAULFO DE PAIVA",
+    "numero": 566,
+    "cep": 22440033,
+    "localidade": "LEBLON",
+    "exato": true,
+    "fonte": "IBGE CNEFE 2022"
+   },
+   "bairro_validado": "Leblon",
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "anunciado como Ipanema, mas o ponto fica em Leblon (limite oficial)",
+     "preço R$ 14,500,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": []
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=lc7q1IWrxSc",
+   "titulo": "Cobertura à venda na Urca, Rio de Janeiro - RJ",
+   "canal": "Remax Quartier",
+   "publicado": "2026-12-02T22:26:21Z",
+   "bairro_anunciado": "Urca",
+   "logradouro": null,
+   "numero": null,
+   "preco": null,
+   "area": null,
+   "quartos": null,
+   "contato": {
+    "canal": "Remax Quartier",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=xM6t5M2KZwQ",
+   "titulo": "CASA À VENDA NA URCA | 302M² | 5 QUARTOS | PISCINA | TERRAÇO",
+   "canal": "Enjoy Imóveis",
+   "publicado": "2026-11-12T18:11:47Z",
+   "bairro_anunciado": "Urca",
+   "logradouro": null,
+   "numero": null,
+   "preco": 3500000.0,
+   "area": 302.0,
+   "quartos": 5,
+   "contato": {
+    "canal": "Enjoy Imóveis",
+    "telefone": "(21) 3434-9000"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 3,500,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=XXDtjy8mFes",
+   "titulo": "Sobrado de 4 quartos com vista na Urca",
+   "canal": "Amanda Faraco",
+   "publicado": "2026-11-13T00:11:26Z",
+   "bairro_anunciado": "Urca",
+   "logradouro": null,
+   "numero": null,
+   "preco": 2900000.0,
+   "area": 270.0,
+   "quartos": 4,
+   "contato": {
+    "canal": "Amanda Faraco",
+    "telefone": "(21)97432-7162"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 2,900,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=P8ey2utdaE0",
+   "titulo": "Clássico, atemporal e sofisticado. Tudo isso e uma vista de cartão-postal no Rio de Janeiro.",
+   "canal": "Morabilidade",
+   "publicado": "2026-11-11T00:56:22Z",
+   "bairro_anunciado": "Botafogo",
+   "logradouro": null,
+   "numero": null,
+   "preco": 3900000.0,
+   "area": 400.0,
+   "quartos": null,
+   "contato": {
+    "canal": "Morabilidade",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 3,900,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=vvcW2WAq0Mg",
+   "titulo": "Casa para venda com 4 quartos, 426m² - Jardim Botânico - Rio de Janeiro/RJ #12026682",
+   "canal": "Judice & Araujo | Forbes Global Properties",
+   "publicado": "2026-11-23T17:01:24Z",
+   "bairro_anunciado": "Jardim Botânico",
+   "logradouro": null,
+   "numero": null,
+   "preco": null,
+   "area": 426.0,
+   "quartos": 4,
+   "contato": {
+    "canal": "Judice & Araujo | Forbes Global Properties",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=1OsQnZCCzRQ",
+   "titulo": "Vizu Imobiliária Boutique | Alto Padrão na Zona Sul do Rio de Janeiro",
+   "canal": "Vizu Imobiliária Boutique",
+   "publicado": "2026-11-19T19:57:01Z",
+   "bairro_anunciado": "Jardim Botânico",
+   "logradouro": null,
+   "numero": null,
+   "preco": null,
+   "area": null,
+   "quartos": null,
+   "contato": {
+    "canal": "Vizu Imobiliária Boutique",
+    "telefone": "(21) 97476-6866"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=RPYCuHjB1yQ",
+   "titulo": "GÁVEA (parte baixa) - R$ 1.300.00062 m² | 2 quartos (2 suítes) | 1 vaga - apartamento à venda",
+   "canal": "Vert Imóveis",
+   "publicado": "2026-11-18T19:34:56Z",
+   "bairro_anunciado": "Gávea",
+   "logradouro": null,
+   "numero": null,
+   "preco": null,
+   "area": 62.0,
+   "quartos": 2,
+   "contato": {
+    "canal": "Vert Imóveis",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=ayXS6Ci4O0Y",
+   "titulo": "Casa à venda na Gávea com 5 quartos e 450m² - IP5CS128938",
+   "canal": "Francisco Dias Leite Drone",
+   "publicado": "2026-11-25T00:03:46Z",
+   "bairro_anunciado": "Gávea",
+   "logradouro": null,
+   "numero": null,
+   "preco": 7400000.0,
+   "area": 450.0,
+   "quartos": 5,
+   "contato": {
+    "canal": "Francisco Dias Leite Drone",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 7,400,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=0HdNbyReIvM",
+   "titulo": "VENDA | GÁVEA | 132m²",
+   "canal": "Rio Couto Imóveis",
+   "publicado": "2026-12-03T18:01:15Z",
+   "bairro_anunciado": "Gávea",
+   "logradouro": null,
+   "numero": null,
+   "preco": 2490000.0,
+   "area": 132.0,
+   "quartos": 2,
+   "contato": {
+    "canal": "Rio Couto Imóveis",
+    "telefone": "21 98157-3651"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 2,490,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=L5mDXJ9y9lg",
+   "titulo": "Apartamento 04 quartos (01 suíte) 108 m²  à venda em Copacabana - Rio de Janeiro RJ",
+   "canal": "Mais Imobiliárias",
+   "publicado": "2026-11-27T19:44:21Z",
+   "bairro_anunciado": "Copacabana",
+   "logradouro": null,
+   "numero": null,
+   "preco": 1250000.0,
+   "area": 108.0,
+   "quartos": 4,
+   "contato": {
+    "canal": "Mais Imobiliárias",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 1,250,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=dSzrCpCgpts",
+   "titulo": "🏡 APARTAMENTO À VENDA EM COPACABANA – R$ 700 MIL!",
+   "canal": "Gustavo Marques",
+   "publicado": "2026-11-26T13:12:42Z",
+   "bairro_anunciado": "Copacabana",
+   "logradouro": null,
+   "numero": null,
+   "preco": 700000.0,
+   "area": null,
+   "quartos": 2,
+   "contato": {
+    "canal": "Gustavo Marques",
+    "telefone": "(21) 99759-6458"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": true,
+    "faixa": "ideal",
+    "motivos": [],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=QjnL457cifw",
+   "titulo": "RARIDADE EM COPACABANA! 140m², 3 QUARTOS E SUÍTE MASTER COM CLOSET | APARTAMENTO À VENDA",
+   "canal": "Alexandre Firmino Imóveis ",
+   "publicado": "2026-11-24T21:30:29Z",
+   "bairro_anunciado": "Copacabana",
+   "logradouro": null,
+   "numero": null,
+   "preco": 1799000.0,
+   "area": 140.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "Alexandre Firmino Imóveis ",
+    "telefone": "(21) 99893-9543, 5521998939"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 1,799,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=uPZP1ExEtVM",
+   "titulo": "🏡 APARTAMENTO À VENDA EM COPACABANA – R$ 700 MIL!",
+   "canal": "Gustavo Marques",
+   "publicado": "2026-11-26T15:04:58Z",
+   "bairro_anunciado": "Copacabana",
+   "logradouro": null,
+   "numero": null,
+   "preco": 700000.0,
+   "area": null,
+   "quartos": 2,
+   "contato": {
+    "canal": "Gustavo Marques",
+    "telefone": "(21) 99759-6458"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": true,
+    "faixa": "ideal",
+    "motivos": [],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=iFmYge3fGV0",
+   "titulo": "Copacabana | Apartamento 500m² | 4 Quartos | Andar Inteiro | Vista para a Praia | JTavares",
+   "canal": "Grupo JTavares",
+   "publicado": "2026-11-25T20:19:32Z",
+   "bairro_anunciado": "Copacabana",
+   "logradouro": "Rua Visconde de Pirajá",
+   "numero": 608,
+   "preco": 10000000.0,
+   "area": 500.0,
+   "quartos": 4,
+   "contato": {
+    "canal": "Grupo JTavares",
+    "telefone": "(21) 3261-4200"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "lon": -43.213875,
+   "lat": -22.983796,
+   "geocod": {
+    "lon": -43.213875,
+    "lat": -22.983796,
+    "logradouro": "RUA VISCONDE DE PIRAJA",
+    "numero": 621,
+    "cep": 22410003,
+    "localidade": "IPANEMA",
+    "exato": false,
+    "fonte": "IBGE CNEFE 2022"
+   },
+   "bairro_validado": "Ipanema",
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "anunciado como Copacabana, mas o ponto fica em Ipanema (limite oficial)",
+     "preço R$ 10,000,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": []
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=G197_l9IDBQ",
+   "titulo": "Cobertura Duplex com Piscina Privativa em Copacabana",
+   "canal": "Likidez Real Estate",
+   "publicado": "2026-11-12T18:18:12Z",
+   "bairro_anunciado": "Copacabana",
+   "logradouro": null,
+   "numero": null,
+   "preco": null,
+   "area": 180.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "Likidez Real Estate",
+    "telefone": "(21) 96932-1408"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=fEvtBoX8rsc",
+   "titulo": "Reformado, mobiliado e com piscina no prédio, no Posto 5 de Copacabana.",
+   "canal": "Okre Imóveis",
+   "publicado": "2026-11-13T19:43:43Z",
+   "bairro_anunciado": "Copacabana",
+   "logradouro": null,
+   "numero": null,
+   "preco": 1299000.0,
+   "area": 52.0,
+   "quartos": null,
+   "contato": {
+    "canal": "Okre Imóveis",
+    "telefone": "(21) 99116-7127"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 1,299,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=QZmuZ7Unx_I",
+   "titulo": "Cobertura Duplex em Copacabana com Vista para o Mar | 3 Quartos | 223 m² | R$ 2,3 mi",
+   "canal": "Gustavo Marques",
+   "publicado": "2026-11-28T15:00:09Z",
+   "bairro_anunciado": "Copacabana",
+   "logradouro": null,
+   "numero": null,
+   "preco": 2300000.0,
+   "area": 223.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "Gustavo Marques",
+    "telefone": "(21) 99759-6458"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 2,300,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=Ex8t9EyugII",
+   "titulo": "Apartamento 3 quartos , 1 suite no coração de Copacabana-RJ",
+   "canal": "Recreio por dentro | Laerte Santos",
+   "publicado": "2026-12-01T10:28:03Z",
+   "bairro_anunciado": "Copacabana",
+   "logradouro": null,
+   "numero": null,
+   "preco": null,
+   "area": 120.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "Recreio por dentro | Laerte Santos",
+    "telefone": "(21) 96945-0592"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=-2f-XsH5al4",
+   "titulo": "✨ Stunning Beachfront Apartment for Sale in Copacabana",
+   "canal": "Horizon Rio Real Estate Boutique - Rio de Janeiro",
+   "publicado": "2026-11-25T20:00:01Z",
+   "bairro_anunciado": "Copacabana",
+   "logradouro": null,
+   "numero": null,
+   "preco": 7400000.0,
+   "area": 315.0,
+   "quartos": 4,
+   "contato": {
+    "canal": "Horizon Rio Real Estate Boutique - Rio de Janeiro",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 7,400,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=eXltUeq0efg",
+   "titulo": "✨ Duplex Penthouse with Private Pool for Sale in Copacabana",
+   "canal": "Horizon Rio Real Estate Boutique - Rio de Janeiro",
+   "publicado": "2026-12-02T20:00:15Z",
+   "bairro_anunciado": "Copacabana",
+   "logradouro": null,
+   "numero": null,
+   "preco": 1200000.0,
+   "area": 91.0,
+   "quartos": null,
+   "contato": {
+    "canal": "Horizon Rio Real Estate Boutique - Rio de Janeiro",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 1,200,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=GOL0qc6lK7w",
+   "titulo": "Apartamento à Venda em Copacabana | 80m², 2 Quartos, 1 Vaga na Escritura | Próximo à Praia",
+   "canal": "Remax Axxia",
+   "publicado": "2026-11-10T18:39:28Z",
+   "bairro_anunciado": "Copacabana",
+   "logradouro": null,
+   "numero": null,
+   "preco": null,
+   "area": 80.0,
+   "quartos": 2,
+   "contato": {
+    "canal": "Remax Axxia",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=Li1H_UZaJrc",
+   "titulo": "Andar inteiro de frente para o mar no Leme RJ! 270 m², 4 Qts. e vista de 270 graus",
+   "canal": "Vizinhos do Leme",
+   "publicado": "2026-11-12T20:46:09Z",
+   "bairro_anunciado": "Leme",
+   "logradouro": null,
+   "numero": null,
+   "preco": 7500000.0,
+   "area": 270.0,
+   "quartos": 4,
+   "contato": {
+    "canal": "Vizinhos do Leme",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 7,500,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=xB2VFpiT4uQ",
+   "titulo": "Andar inteiro no Leme RJ! 3 Qts. com suíte, 160 m2, reformado e com vaga",
+   "canal": "Vizinhos do Leme",
+   "publicado": "2026-11-05T20:41:32Z",
+   "bairro_anunciado": "Leme",
+   "logradouro": null,
+   "numero": null,
+   "preco": 1980000.0,
+   "area": 160.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "Vizinhos do Leme",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 1,980,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=sTZwf2ZpRiw",
+   "titulo": "2 quartos na quadra da praia do Leme | Apartamento à venda, ideal pra temporada",
+   "canal": "Gustavo Stankiewicz",
+   "publicado": "2026-12-03T22:00:24Z",
+   "bairro_anunciado": "Leme",
+   "logradouro": null,
+   "numero": null,
+   "preco": 850000.0,
+   "area": null,
+   "quartos": 2,
+   "contato": {
+    "canal": "Gustavo Stankiewicz",
+    "telefone": "(21) 99942-3125"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "flex10",
+    "motivos": [
+     "acima do orçamento ideal sem justificativa concreta (vista, terraço, metragem, preço abaixo do mercado…)"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=vZ5_aA9gzvE",
+   "titulo": "Pronto para morar no Leme RJ! 3 Qts. reformado, sol da tarde e aceita Airbnb",
+   "canal": "Vizinhos do Leme",
+   "publicado": "2026-11-10T22:11:42Z",
+   "bairro_anunciado": "Leme",
+   "logradouro": null,
+   "numero": null,
+   "preco": 1050000.0,
+   "area": 96.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "Vizinhos do Leme",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 1,050,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=zzedJcUqy54",
+   "titulo": "2 Qts. + dependência no Leme RJ, andar alto com vista verde e reformado",
+   "canal": "Vizinhos do Leme",
+   "publicado": "2026-11-06T18:41:41Z",
+   "bairro_anunciado": "Leme",
+   "logradouro": null,
+   "numero": null,
+   "preco": 995000.0,
+   "area": 93.0,
+   "quartos": 2,
+   "contato": {
+    "canal": "Vizinhos do Leme",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 995,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=-XTqDRKIhcg",
+   "titulo": "Preço reduzido! 3 quartos + dependência na Av. Atlântica, no Leme, 113 m²",
+   "canal": "Vizinhos do Leme",
+   "publicado": "2026-12-01T01:12:55Z",
+   "bairro_anunciado": "Leme",
+   "logradouro": null,
+   "numero": null,
+   "preco": 1300000.0,
+   "area": 113.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "Vizinhos do Leme",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 1,300,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=tzXoYFbWlxU",
+   "titulo": "Frente mar no Leme RJ: 3 quartos e dependência, 115 m², reformado | Av. Atlântica",
+   "canal": "Vizinhos do Leme",
+   "publicado": "2026-11-24T21:38:53Z",
+   "bairro_anunciado": "Leme",
+   "logradouro": null,
+   "numero": null,
+   "preco": 2900000.0,
+   "area": 115.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "Vizinhos do Leme",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": false,
+    "faixa": "acima",
+    "motivos": [
+     "preço R$ 2,900,000 acima do limite máximo R$ 920,000"
+    ],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=AUZCUkPXcug",
+   "titulo": "Quarto e sala no Leme RJ com vista pro verde e silêncio absoluto, para reformar",
+   "canal": "Vizinhos do Leme",
+   "publicado": "2026-11-04T22:29:34Z",
+   "bairro_anunciado": "Leme",
+   "logradouro": null,
+   "numero": null,
+   "preco": 590000.0,
+   "area": 38.0,
+   "quartos": null,
+   "contato": {
+    "canal": "Vizinhos do Leme",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": true,
+    "faixa": "ideal",
+    "motivos": [],
+    "pendencias": [
+     "sem coordenadas: bairro não validado pelo limite oficial"
+    ]
+   },
+   "eventos": [
+    "novo_imovel"
+   ]
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=oKroA8LzRR4",
+   "titulo": "Cobertura 3 Quartos A Venda No Méier, RJ. ",
+   "canal": "Hathus Corretor",
+   "publicado": "2026-11-25T13:14:48Z",
+   "bairro_anunciado": "Méier",
+   "logradouro": null,
+   "numero": null,
+   "preco": null,
+   "area": 160.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "Hathus Corretor",
+    "telefone": "2914967756"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=UaE5MKlIwOA",
+   "titulo": "Apartamento 3 Quartos A Venda No Méier, RJ.",
+   "canal": "Hathus Corretor",
+   "publicado": "2026-11-24T18:24:39Z",
+   "bairro_anunciado": "Méier",
+   "logradouro": null,
+   "numero": null,
+   "preco": null,
+   "area": 96.0,
+   "quartos": 3,
+   "contato": {
+    "canal": "Hathus Corretor",
+    "telefone": "2920720065"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=rzS3kCzr4Gk",
+   "titulo": "APARTAMENTO DE 60M² COM VARANDA, SUÍTE E PISCINA NO MÉIER | ACEITA FINANCIAMENTO",
+   "canal": "Thiago Sampaio Imóveis",
+   "publicado": "2026-12-04T01:40:27Z",
+   "bairro_anunciado": "Méier",
+   "logradouro": "Rua Carolina Santos",
+   "numero": 170,
+   "preco": 420000.0,
+   "area": 60.0,
+   "quartos": 2,
+   "contato": {
+    "canal": "Thiago Sampaio Imóveis",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "lon": -43.286223,
+   "lat": -22.905743,
+   "geocod": {
+    "lon": -43.286223,
+    "lat": -22.905743,
+    "logradouro": "RUA CAROLINA SANTOS",
+    "numero": 170,
+    "cep": 20720298,
+    "localidade": "MEIER",
+    "exato": true,
+    "fonte": "IBGE CNEFE 2022"
+   },
+   "bairro_validado": "Méier",
+   "no_alvo": true,
+   "regras": {
+    "aceito": true,
+    "faixa": "ideal",
+    "motivos": [],
+    "pendencias": []
+   },
+   "eventos": []
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=A27TyfKiVeA",
+   "titulo": "MEAP21436 Apartamento : Padrão  Residencial Méier",
+   "canal": "Família Bacellar",
+   "publicado": "2026-11-06T20:04:58Z",
+   "bairro_anunciado": "Méier",
+   "logradouro": null,
+   "numero": null,
+   "preco": null,
+   "area": 73.0,
+   "quartos": 2,
+   "contato": {
+    "canal": "Família Bacellar",
+    "telefone": null
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "YouTube",
+   "url": "https://www.youtube.com/watch?v=4aqndneeG1o",
+   "titulo": "Locação|Venda,Apartamento, 2 quartos, Méier,Rio de Janeiro.Entre em contato 21 3281-7740 @Amaisjusta",
+   "canal": "F.PINHEIRO Imóveis | AMais Justa - CreciRJ 5168J",
+   "publicado": "2026-11-10T23:13:49Z",
+   "bairro_anunciado": "Méier",
+   "logradouro": null,
+   "numero": null,
+   "preco": null,
+   "area": null,
+   "quartos": 2,
+   "contato": {
+    "canal": "F.PINHEIRO Imóveis | AMais Justa - CreciRJ 5168J",
+    "telefone": "(21) 3281-7740, 21 3281-7740"
+   },
+   "modalidade": "compra",
+   "pendente": "dados extraídos da descrição; confirmar com o anunciante",
+   "bairro_validado": null,
    "no_alvo": true,
    "regras": {
     "aceito": null,

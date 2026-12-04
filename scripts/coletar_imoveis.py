@@ -59,9 +59,13 @@ log["fontes"]["Caixa (planilha)"] = {"consultada": n_caixa > 0, "anuncios": n_ca
 
 # 4) YouTube (API oficial) — só com chave configurada
 try:
-    yt = []
+    yt, vistos = [], set()
+    todos = [f["properties"]["nome"] for f in json.loads((DATA / "bairros.geojson").read_text())["features"]]
     for b in config.AUTORIZADOS:
-        yt += youtube.buscar(b)
+        for v in youtube.buscar(b, autorizados=config.AUTORIZADOS, todos_bairros=todos):
+            if v["url"] not in vistos:
+                vistos.add(v["url"])
+                yt.append(v)
     imoveis += yt
     log["fontes"]["YouTube"] = {"consultada": True, "anuncios": len(yt)}
 except Exception as e:  # noqa: BLE001
@@ -82,7 +86,7 @@ for im in imoveis:
     im["bairro_validado"] = bairro_oficial(im["lon"], im["lat"]) if im.get("lon") is not None else None
     b = im["bairro_validado"] or im.get("bairro_anunciado") or ""
     im["no_alvo"] = normalizar(b) in {normalizar(x) for x in config.AUTORIZADOS}
-    if not im["no_alvo"] and im["fonte"] == "Prefeitura do Rio (SMDE)":
+    if not im["no_alvo"] and im["fonte"] in ("Prefeitura do Rio (SMDE)", "YouTube"):
         continue  # imóveis municipais fora da região de interesse ficam de fora
     if im.get("preco"):
         r = avaliar(Anuncio("compra", im.get("bairro_anunciado") or b, im["preco"], lon=im.get("lon"), lat=im.get("lat"),

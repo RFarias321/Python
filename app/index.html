@@ -319,7 +319,7 @@ function imoveis(){
     const smde=i.fonte&&i.fonte.includes("SMDE");
     out.push({id:"i:"+(i.codigo||i.url),fonte:i.fonte,leilao:i.modalidade==="leilao",smde,tipo:i.tipo||(smde?"Imóvel municipal":"Imóvel"),residencial:i.residencial,
       end:[tit(i.logradouro),i.numero].filter(Boolean).join(", "),bairro:i.bairro_anunciado,c:i.c,geoExato:i.geo_exato,
-      preco:i.preco,area:i.area,quartos:i.quartos,vagas:i.vagas,data:i.data_leilao,ocup:i.ocupacao,link:i.url,contato:i.contato,
+      preco:i.preco,area:i.area,yt:i.fonte==="YouTube",pub:i.publicado,quartos:i.quartos,vagas:i.vagas,data:i.data_leilao,ocup:i.ocupacao,link:i.url,contato:i.contato,
       avaliacao:i.avaliacao,desconto:i.desconto,eventos:i.eventos||[]});
   }
   for(const a of meus)out.push({id:"u:"+a.id,fonte:"Seu anúncio"+(a.origem?" · "+a.origem:""),leilao:a.mod==="leilao",tipo:a.tipoImovel||"Imóvel",residencial:a.residencial!=="n",
@@ -330,6 +330,7 @@ function imoveis(){
 function baralho(){
   const cs=[];
   for(const im of imoveis()){
+    if(im.preco==null&&!im.c&&!im.smde)continue; // sem preço e sem endereço: nada a avaliar
     const r=avaliar(im);if(!r.ok)continue;
     if(modo==="morar"&&im.residencial===false)continue;
     const m=im.c?medir(im.c):null,ns=m?notas(m):{};
@@ -411,15 +412,17 @@ function blocoInvestir(c){
 }
 function htmlCartao(c){
   const m=c.m,r=c.r;
-  const kind=[c.leilao?"Leilão":c.smde?"Venda pela Prefeitura":"À venda",c.fonte,c.data].filter(Boolean).join(" · ");
+  const kind=[c.leilao?"Leilão":c.smde?"Venda pela Prefeitura":"À venda",c.fonte,c.data,c.pub&&"vídeo de "+new Date(c.pub).toLocaleDateString("pt-BR")].filter(Boolean).join(" · ");
   const bairro=r.val||c.bairro;
   let sub=esc(bairro||"Bairro não validado");if(c.bairro&&r.val&&norm(c.bairro)!==norm(r.val))sub+=` (anunciado como ${esc(c.bairro)})`;
   if(c.geoExato===false)sub+=" · local aproximado pelo número mais próximo";
+  if(!c.c)sub+=" · sem endereço no anúncio: bairro lido no texto, não validado";
   const preco=c.preco!=null?`<b>${brl(c.preco)}</b>`:`<b style="font-size:1.05rem">Preço: ver edital</b>`;
   const det=[c.area?fmt(c.area)+" m²":null,c.m2?brl(c.m2)+"/m²":null,c.quartos?c.quartos+" qto":null,c.vagas?c.vagas+" vaga":null,c.ocup].filter(Boolean).join(" · ");
   let h=`<div class="mm">${c.c?svgMapa(c.c,1100,{destaque:m&&m.b}):""}<div class="stamp yes">VISITAR</div><div class="stamp no">NÃO</div></div>
   <div class="cbody"><div class="ttl"><div><div class="kind">${esc(kind)}</div><h2>${esc(c.tipo)}${c.end?" · "+esc(c.end):""}</h2><p>${sub}</p></div>${anel(c.total,modo==="morar"?"qualidade":"potencial")}</div>
   <div class="price">${preco}<span>${esc(det)}</span></div>`;
+  if(c.yt)h+=`<div class="note">Dados lidos da descrição do vídeo. Confirme preço, área e endereço com o anunciante.</div>`;
   if(c.desconto!=null)h+=`<div class="flag">Desconto sobre a avaliação: ${pct(c.desconto,0)} (avaliação ${brl(c.avaliacao)}).</div>`;
   if(r.faixa&&r.faixa.startsWith("flex"))h+=`<div class="flag">Acima do orçamento ideal (${r.faixa==="flex10"?"até +10%":"até +15%"}). ${esc(r.motivos.join(". "))}</div>`;
   else if(r.motivos.length)h+=`<div class="note">${esc(r.motivos.join(". "))}</div>`;
@@ -432,7 +435,7 @@ function htmlCartao(c){
     if(m.b)h+=`<div class="note">Bairro (limite oficial): ${esc(m.b.nome)} · ${fmt(m.b.dens)} hab/km² · população ${m.b.pop22>=m.b.pop10?"+":""}${Math.round(100*(m.b.pop22-m.b.pop10)/m.b.pop10)}% desde 2010 · IDS ${m.b.ids?m.b.ids.toFixed(3):"—"} · verde ${m.b.verde_pct??"—"}%</div>`;
     if(m.favela!==Infinity)h+=`<div class="note">Limite de comunidade (IPP) mais próximo: ${m.favela===0?"o ponto está dentro":mt(m.favela)}. Informativo; não entra em nenhuma nota.</div>`;
   }
-  const ct=c.contato||{};const ctTxt=ct.texto||[ct.leiloeiro,ct.telefone].filter(Boolean).join(" · ");
+  const ct=c.contato||{};const ctTxt=ct.texto||[ct.leiloeiro,ct.canal&&"canal "+ct.canal,ct.telefone].filter(Boolean).join(" · ");
   h+=`<div class="note">Contato: ${esc(ctTxt||"não informado no anúncio")}${c.link?` · <a href="${esc(c.link)}" target="_blank" rel="noopener">abrir anúncio</a>`:""}</div></div>`;
   return h;
 }

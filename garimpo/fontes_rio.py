@@ -17,6 +17,9 @@ UA = "GarimpoImobiliario/0.1 (pesquisa pessoal; dados abertos)"
 # Caixa que envolve Zona Sul + Méier com folga (lon_min, lat_min, lon_max, lat_max)
 BBOX = (-43.31, -23.02, -43.15, -22.88)
 
+CNEFE = "Censo/CNEFE_2022/FeatureServer/0"
+CNEFE_CAMPOS = "dsc_estabelecimento,nom_completo_logr,num_endereco,dsc_localidade,cod_especie"
+
 
 @dataclass
 class Camada:
@@ -62,6 +65,29 @@ CAMADAS: list[Camada] = [
     Camada("alienacao", "Hosted/SMDE_Alienação_de_Imóveis_NOVO/FeatureServer/0",
            "cod,logradouro,bairro,area,destinacao,ocupacao,ocupacaotp",
            "Imóveis municipais em processo de alienação (venda/leilão) — SMDE", usar_bbox=False),
+    # --- Patrimônio (consolida tombamentos federais/IPHAN, estaduais/INEPAC e municipais/IRPH) ---
+    Camada("tombados", "Hosted/Patrimônio_Cultural_Carioca_visualização/FeatureServer/1",
+           "nome,ano_do_tombamento,bairro,esfera_de_tombamento,endereço",
+           "Bens tombados (federal/IPHAN, estadual/INEPAC, municipal)"),
+    Camada("preservados", "Hosted/Patrimônio_Cultural_Carioca_visualização/FeatureServer/0",
+           "logradouro,complemento,área_de_proteção,grau_de_pr", "Bens preservados (dentro de APAC)"),
+    Camada("apac", "Hosted/Patrimônio_Cultural_Carioca_visualização/FeatureServer/3", "nome,decreto,subarea",
+           "Áreas de Proteção do Ambiente Cultural (APAC)", simplificar=0.0001),
+    Camada("patrimonio_mundial", "Hosted/Patrimônio_Cultural_Carioca_visualização/FeatureServer/4", "nome,categoria",
+           "Rio Paisagem Cultural — Patrimônio Mundial (UNESCO)", simplificar=0.0001),
+    # --- IBGE CNEFE 2022 (endereços com coordenadas; estabelecimentos com nome) ---
+    Camada("cnefe_policia", CNEFE, CNEFE_CAMPOS, "Delegacias e batalhões (IBGE CNEFE 2022)",
+           onde="dsc_estabelecimento LIKE '%DELEGACIA%' OR dsc_estabelecimento LIKE '%BATALHAO%' "
+                "OR dsc_estabelecimento LIKE '%POLICIA MILITAR%' OR dsc_estabelecimento LIKE '%UPP %'"),
+    Camada("cnefe_bombeiros", CNEFE, CNEFE_CAMPOS, "Quartéis de bombeiros (IBGE CNEFE 2022)",
+           onde="dsc_estabelecimento LIKE '%BOMBEIRO%' OR dsc_estabelecimento LIKE '%GBM%'"),
+    Camada("cnefe_hoteis", CNEFE, CNEFE_CAMPOS, "Hotéis, pousadas e hostels (IBGE CNEFE 2022)",
+           onde="dsc_estabelecimento LIKE '%HOTEL%' OR dsc_estabelecimento LIKE '%POUSADA%' OR dsc_estabelecimento LIKE '%HOSTEL%'"),
+    Camada("cnefe_restaurantes", CNEFE, CNEFE_CAMPOS, "Restaurantes, bares e lanchonetes (IBGE CNEFE 2022)",
+           onde="dsc_estabelecimento LIKE '%RESTAURANTE%' OR dsc_estabelecimento LIKE '%BAR %' "
+                "OR dsc_estabelecimento LIKE 'BAR%' OR dsc_estabelecimento LIKE '%PIZZARIA%' OR dsc_estabelecimento LIKE '%BOTEQUIM%'"),
+    Camada("cnefe_mercados", CNEFE, CNEFE_CAMPOS, "Supermercados e hortifrútis (IBGE CNEFE 2022)",
+           onde="dsc_estabelecimento LIKE '%SUPERMERCADO%' OR dsc_estabelecimento LIKE '%HORTIFRUTI%' OR dsc_estabelecimento LIKE '%MERCADO%'"),
 ]
 
 

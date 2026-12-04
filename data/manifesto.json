@@ -1,5 +1,5 @@
 {
- "executado_em": "2026-11-29T13:51:38.440114+00:00",
+ "executado_em": "2026-12-04T04:29:01.201658+00:00",
  "camadas": {
   "bairros": {
    "ok": true,
@@ -102,6 +102,90 @@
    "n": 205,
    "fonte": "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Hosted/SMDE_Alienação_de_Imóveis_NOVO/FeatureServer/0",
    "descricao": "Imóveis municipais em processo de alienação (venda/leilão) — SMDE"
+  },
+  "tombados": {
+   "ok": true,
+   "n": 2261,
+   "fonte": "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Hosted/Patrimônio_Cultural_Carioca_visualização/FeatureServer/1",
+   "descricao": "Bens tombados (federal/IPHAN, estadual/INEPAC, municipal)"
+  },
+  "preservados": {
+   "ok": true,
+   "n": 9520,
+   "fonte": "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Hosted/Patrimônio_Cultural_Carioca_visualização/FeatureServer/0",
+   "descricao": "Bens preservados (dentro de APAC)"
+  },
+  "apac": {
+   "ok": true,
+   "n": 95,
+   "fonte": "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Hosted/Patrimônio_Cultural_Carioca_visualização/FeatureServer/3",
+   "descricao": "Áreas de Proteção do Ambiente Cultural (APAC)"
+  },
+  "patrimonio_mundial": {
+   "ok": true,
+   "n": 11,
+   "fonte": "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Hosted/Patrimônio_Cultural_Carioca_visualização/FeatureServer/4",
+   "descricao": "Rio Paisagem Cultural — Patrimônio Mundial (UNESCO)"
+  },
+  "cnefe_policia": {
+   "ok": true,
+   "n": 65,
+   "fonte": "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Censo/CNEFE_2022/FeatureServer/0",
+   "descricao": "Delegacias e batalhões (IBGE CNEFE 2022)"
+  },
+  "cnefe_bombeiros": {
+   "ok": true,
+   "n": 38,
+   "fonte": "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Censo/CNEFE_2022/FeatureServer/0",
+   "descricao": "Quartéis de bombeiros (IBGE CNEFE 2022)"
+  },
+  "cnefe_hoteis": {
+   "ok": true,
+   "n": 402,
+   "fonte": "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Censo/CNEFE_2022/FeatureServer/0",
+   "descricao": "Hotéis, pousadas e hostels (IBGE CNEFE 2022)"
+  },
+  "cnefe_restaurantes": {
+   "ok": true,
+   "n": 7701,
+   "fonte": "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Censo/CNEFE_2022/FeatureServer/0",
+   "descricao": "Restaurantes, bares e lanchonetes (IBGE CNEFE 2022)"
+  },
+  "cnefe_mercados": {
+   "ok": true,
+   "n": 652,
+   "fonte": "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Censo/CNEFE_2022/FeatureServer/0",
+   "descricao": "Supermercados e hortifrútis (IBGE CNEFE 2022)"
+  },
+  "cisp": {
+   "ok": true,
+   "n": 25,
+   "fonte": "https://www.ispdados.rj.gov.br/Arquivos/CISPshp.rar",
+   "descricao": "Áreas de delegacia (CISP) — ISP-RJ"
+  },
+  "cisp_indicadores": {
+   "ok": true,
+   "n": 42,
+   "fonte": "https://www.ispdados.rj.gov.br/Arquivos/BaseDPEvolucaoMensalCisp.csv",
+   "descricao": "Registros de ocorrência mensais por delegacia desde 2003 — ISP-RJ"
+  },
+  "airbnb": {
+   "ok": true,
+   "n": 21831,
+   "fonte": "https://insideairbnb.com/get-the-data/",
+   "descricao": "Anúncios ativos do Airbnb (casa/apto inteiro) — Inside Airbnb"
+  },
+  "fii": {
+   "ok": true,
+   "n": 127,
+   "fonte": "dados.cvm.gov.br",
+   "descricao": "Imóveis de fundos imobiliários nos bairros-alvo — CVM"
+  },
+  "ivgr": {
+   "ok": true,
+   "n": 307,
+   "fonte": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.21340/dados?formato=json",
+   "descricao": "IVG-R: índice de valores de avaliação de imóveis — Banco Central"
   }
  }
 }

@@ -83,6 +83,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 .tabs button{flex:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;font:500 .82rem var(--f-body);cursor:pointer}
 .tabs button[aria-selected="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .pbody{overflow:auto;padding:14px 16px 24px;display:flex;flex-direction:column;gap:14px;min-height:0}
+.pbody>*{flex:none}
 .pbody h4{margin:6px 0 0;font:700 1rem var(--f-disp)}
 .pbody p{margin:0;max-width:65ch}
 .q{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -119,6 +120,17 @@ form.add input,form.add select,form.add textarea,.inp{font:inherit;font-size:.9r
 .src li{margin-bottom:6px;font-size:.84rem}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--surface);padding:8px 14px;border-radius:10px;font-size:.85rem;z-index:40}
 @media (prefers-reduced-motion:reduce){.card{transition:none}}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price b{font:700 1.5rem var(--f-num);letter-spacing:-.02em}
+.price span{font-size:.8rem;color:var(--muted)}
+.sec{font:600 .7rem var(--f-body);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:4px}
+.kv{display:flex;flex-direction:column;gap:4px;font-size:.82rem}
+.kv div{display:flex;justify-content:space-between;gap:10px}
+.kv div span:first-child{color:var(--muted)}
+.kv div span:last-child{font-family:var(--f-num);font-size:.78rem;text-align:right}
+.inl{display:flex;gap:6px;align-items:center;font-size:.8rem}
+.inl input{width:130px;font:inherit;background:var(--sunk);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+.up{color:var(--bad)} .down{color:var(--good)}
 @media (max-width:520px){.fab{width:56px;padding:0;justify-content:center}.fab .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.actions{padding-right:64px}}
 @media (max-width:380px){.grid{grid-template-columns:1fr}form.add{grid-template-columns:1fr}}
 </style>
@@ -126,31 +138,32 @@ form.add input,form.add select,form.add textarea,.inp{font:inherit;font-size:.9r
 <div class="app">
   <header>
     <div class="brand">Garimpo <b>Match</b></div>
-    <div class="seg" role="group" aria-label="Objetivo">
+    <div class="seg" role="group" aria-label="Objetivo da compra">
       <button id="mMorar" aria-pressed="true">Morar</button>
-      <button id="mRevender" aria-pressed="false">Revender</button>
+      <button id="mInvestir" aria-pressed="false">Investir</button>
     </div>
   </header>
-  <div class="sub" id="sub">Carregando dados oficiais…</div>
+  <div class="sub" id="sub">Carregando imóveis…</div>
   <div class="deck" id="deck"></div>
   <div class="actions">
-    <button class="act" id="bNo" aria-label="Não gostei"><svg viewBox="0 0 24 24" fill="none" stroke="var(--bad)" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="act" id="bNo" aria-label="Descartar"><svg viewBox="0 0 24 24" fill="none" stroke="var(--bad)" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <button class="act" id="bFav" aria-label="Favorito"><svg viewBox="0 0 24 24" fill="var(--gold)"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></button>
-    <button class="act" id="bYes" aria-label="Gostei"><svg viewBox="0 0 24 24" fill="var(--good)"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3.2 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 2.9 1.5-1.8 3-2.9 5.1-2.9 3.7 0 6 3.7 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg></button>
+    <button class="act" id="bYes" aria-label="Quero visitar"><svg viewBox="0 0 24 24" fill="var(--good)"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3.2 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 2.9 1.5-1.8 3-2.9 5.1-2.9 3.7 0 6 3.7 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg></button>
   </div>
 </div>
 
-<button class="fab" id="fab" aria-haspopup="dialog" aria-label="Ferramentas: endereço ideal, mapa, adicionar imóvel, matches e fontes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h10M4 17h6M18 7h2M14 17h6"/><circle cx="16" cy="7" r="2.2"/><circle cx="12" cy="17" r="2.2"/></svg><span class="lbl">Ferramentas</span></button>
+<button class="fab" id="fab" aria-haspopup="dialog" aria-label="Ferramentas: endereço ideal, mapa, adicionar imóvel, matches, mercado e fontes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h10M4 17h6M18 7h2M14 17h6"/><circle cx="16" cy="7" r="2.2"/><circle cx="12" cy="17" r="2.2"/></svg><span class="lbl">Ferramentas</span></button>
 
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetT">
   <div class="panel">
     <div class="ptop"><h3 id="sheetT">Ferramentas</h3><button class="x" id="close" aria-label="Fechar">✕</button></div>
     <div class="tabs" role="tablist" id="tabs">
       <button role="tab" data-t="perfil" aria-selected="true">Meu endereço ideal</button>
-      <button role="tab" data-t="mapa">Testar endereço</button>
+      <button role="tab" data-t="mapa">Mapa</button>
       <button role="tab" data-t="add">Adicionar imóvel</button>
       <button role="tab" data-t="matches">Meus matches</button>
-      <button role="tab" data-t="fontes">Fontes e estudos</button>
+      <button role="tab" data-t="mercado">Mercado</button>
+      <button role="tab" data-t="fontes">Fontes</button>
     </div>
     <div class="pbody" id="pbody"></div>
   </div>
@@ -164,39 +177,49 @@ const store={get(k,d){try{const v=localStorage.getItem("gm:"+k);return v?JSON.pa
   set(k,v){try{localStorage.setItem("gm:"+k,JSON.stringify(v))}catch(e){}}};
 const fmt=n=>n==null||isNaN(n)?"—":Math.round(n).toLocaleString("pt-BR");
 const brl=n=>n==null||isNaN(n)?"—":"R$ "+Math.round(n).toLocaleString("pt-BR");
+const pct=(n,d=1)=>n==null||isNaN(n)||!isFinite(n)?"—":(100*n).toLocaleString("pt-BR",{maximumFractionDigits:d})+"%";
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const norm=s=>String(s||"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().trim();
+const tit=s=>String(s||"").toLowerCase().replace(/(^|\s)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).replace(/\b(De|Da|Do|Das|Dos|E)\b/g,w=>w.toLowerCase());
+const mt=x=>x==null||x===Infinity?"—":x<1000?fmt(x)+" m":(x/1000).toLocaleString("pt-BR",{maximumFractionDigits:1})+" km";
 function toast(t){const e=$("#toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2400)}
 
-/* ---------- Itens de qualidade de vida (raios vêm da revisão de estudos, ver aba Fontes) ---------- */
+/* ---------- O que torna um endereço bom (raios: ver aba Fontes) ----------
+   Tudo é medido a partir do ponto do imóvel. O bairro é só mais uma informação do local. */
 const ITENS=[
- {id:"transporte",label:"Metrô, trem, VLT ou BRT",tipo:"perto",R:800,w:4,why:"800 m ≈ 10 min a pé; base do conceito de cidade de 15 minutos."},
+ {id:"transporte",label:"Metrô, trem, VLT ou BRT",tipo:"perto",R:800,w:4,why:"800 m ≈ 10 min a pé; base da cidade de 15 minutos."},
  {id:"silencio",label:"Silêncio (longe de via principal)",tipo:"longe",R:200,w:4,why:"Ruído de tráfego piora o sono. Indicador aproximado: distância até a via principal mais próxima."},
+ {id:"bares",label:"Poucos bares colados no prédio",tipo:"poucos",R:100,alvo:4,w:2,why:"Bares a menos de 100 m costumam significar barulho à noite (CNEFE/IBGE)."},
  {id:"verde",label:"Praça ou área verde a pé",tipo:"perto",R:300,w:3,why:"Estudos usam 300 m como referência de verde perto de casa."},
- {id:"inundacao",label:"Fora de área de inundação",tipo:"risco",w:4,why:"Mapa de suscetibilidade a inundação do Serviço Geológico do Brasil (CPRM), publicado pela Prefeitura."},
+ {id:"inundacao",label:"Fora de área de inundação",tipo:"risco",w:4,why:"Suscetibilidade a inundação (Serviço Geológico do Brasil), publicada pela Prefeitura."},
+ {id:"mercado",label:"Mercado ou hortifruti",tipo:"perto",R:500,w:3,why:"Compra do dia a dia a pé (endereços do Censo 2022, IBGE)."},
  {id:"saude",label:"Unidade de saúde",tipo:"perto",R:1000,w:3,why:"Unidades municipais, estaduais e federais."},
+ {id:"restaurantes",label:"Restaurantes e cafés",tipo:"conta",R:1000,alvo:30,w:1,why:"Quantidade no raio (CNEFE 2022, IBGE)."},
  {id:"cultura",label:"Equipamentos culturais",tipo:"conta",R:1000,alvo:3,w:2,why:"Teatros, centros culturais, bibliotecas e museus municipais no raio."},
  {id:"escolas",label:"Escola municipal",tipo:"perto",R:800,w:1,why:"Útil para família e para revenda."},
  {id:"ciclovia",label:"Ciclovia",tipo:"perto",R:500,w:2,why:"Rede cicloviária oficial."},
- {id:"densidade",label:"Bairro menos adensado",tipo:"bairro",w:2,why:"Pessoas por km² (Censo 2022). A área oficial inclui morros, lagoas e ilhas."},
- {id:"ids",label:"Desenvolvimento social do bairro",tipo:"bairro",w:2,why:"Índice de Desenvolvimento Social 2022 (IPP)."},
- {id:"verdeb",label:"Bairro com mais área verde",tipo:"bairro",w:1,why:"% de área verde do bairro (IPP)."},
+ {id:"policia",label:"Delegacia ou batalhão",tipo:"perto",R:3000,w:1,why:"Viatura não depende de caminhada: raio de 3 km (CNEFE 2022)."},
+ {id:"bombeiros",label:"Corpo de Bombeiros",tipo:"perto",R:3000,w:1,why:"Tempo de resposta: raio de 3 a 5 km (CNEFE 2022)."},
+ {id:"roubos",label:"Menos roubos de rua na delegacia da área",tipo:"crime",w:2,why:"Registros dos últimos 12 meses na área da delegacia (ISP-RJ), comparados com as outras da capital. É área de delegacia, não do quarteirão."},
+ {id:"densidade",label:"Bairro menos adensado",tipo:"bairro",w:1,why:"Pessoas por km² (Censo 2022)."},
+ {id:"ids",label:"Desenvolvimento social do bairro",tipo:"bairro",w:1,why:"Índice de Desenvolvimento Social 2022 (IPP)."},
 ];
 const PENDENTES=[
- ["Polícia e bombeiros","OpenStreetMap (Overpass) recusou a conexão neste ambiente. Sugestão de raio: 3 a 5 km, porque viatura não depende de caminhada."],
- ["Restaurantes, bares e hotéis","Mesma fonte (OpenStreetMap). Sugestão: 1 km para restaurantes; bares a menos de 100 m contam como ruído."],
- ["Atrativos turísticos","OpenStreetMap ou Riotur. Sugestão: 1 km. Muito perto de ponto turístico pode significar movimento e barulho."],
- ["Bloqueios de Carnaval e grandes eventos","A Riotur divulga a lista de blocos todo ano (jan–fev), sem mapa em dados abertos. Entra como importação anual. Sugestão: penalizar trajetos a menos de 300 m."],
- ["Idade do bairro e dos prédios","Ainda sem fonte oficial em dados abertos. As camadas de IPTU e ITBI da Prefeitura existem, mas estão vazias para consulta pública."],
- ["Preço do m² e vendas dos últimos 20 anos","Não há base aberta com 20 anos de vendas por imóvel no Rio. A camada de ITBI da Prefeitura está vazia. O banco do app já guarda histórico e passa a acumular a partir de agora. Índices como o FipeZAP (Rio desde 2008) servem para tendência do bairro, não para preço de um imóvel."],
- ["Leilões da Caixa","O site da Caixa bloqueia acesso automatizado (anti-robô) e esse bloqueio não é contornado. Leilões entram pela aba Adicionar imóvel."],
+ ["Bloqueios de Carnaval e grandes eventos","A Riotur publica a lista de blocos todo ano (jan–fev), sem mapa em dados abertos. Entra como importação anual."],
+ ["Idade dos prédios","Sem fonte aberta. As camadas de IPTU da Prefeitura existem, mas estão vazias para consulta pública."],
+ ["Vendas dos últimos 20 anos por imóvel","O ITBI do Rio não é aberto. Caminho: pedido pela Lei de Acesso à Informação (1746). Enquanto isso: IVG-R do Banco Central (20+ anos, nacional) e o banco do app, que acumula preços a partir de agora."],
+ ["Caixa","O site bloqueia robôs e isso não é contornado. Baixe a planilha 'Lista de imóveis' do RJ no site da Caixa e coloque em data/caixa/. O coletor lê."],
+ ["Facebook, Instagram, OLX","Sem acesso automatizado permitido. Cole o anúncio em Adicionar imóvel: o app valida bairro e orçamento."],
+ ["YouTube","Coletor pronto (API oficial). Falta a chave da API."],
 ];
 const DEF_PERFIL=Object.fromEntries(ITENS.map(i=>[i.id,{w:i.w,R:i.R}]));
 let perfil=Object.assign({},DEF_PERFIL,store.get("perfil",{}));
-let modo=store.get("modo","morar");
-let votos=store.get("votos",{});      // id -> {v:"yes"|"no"|"fav", feats, t, nome}
-let meus=store.get("meus",[]);        // anúncios adicionados pelo usuário
-let D=null, AUT=[], RANK={};
+for(const it of ITENS)if(!perfil[it.id])perfil[it.id]={w:it.w,R:it.R};
+let modo=store.get("modo2","morar");
+let votos=store.get("votos2",{});     // id -> {v, feats, t, nome, tipo, total, preco, link}
+let meus=store.get("meus2",[]);       // anúncios colados pelo usuário (compra ou leilão)
+let vendas=store.get("vendas",{});    // id -> venda estimada (revenda)
+let D=null, AUT=[], RANK={}, TRANS=[];
 
 /* ---------- Geometria (metros locais) ---------- */
 const LAT0=-22.95, KX=111320*Math.cos(LAT0*Math.PI/180), KY=110540;
@@ -209,174 +232,225 @@ function dLinhas(p,ls){let m=Infinity;for(const l of ls){for(let i=1;i<l.length;
 function noAnel(p,r){let s=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const[xi,yi]=r[i],[xj,yj]=r[j];
   if((yi>p[1])!==(yj>p[1])&&p[0]<(xj-xi)*(p[1]-yi)/(yj-yi)+xi)s=!s}return s}
 const noPoli=(p,rs)=>rs.reduce((s,r)=>noAnel(p,r)?!s:s,false);
+function noPoliAny(p,rs){for(const r of rs){if(Math.abs(r[0][1]-p[1])>.05)continue;if(noAnel(p,r))return true}return false}
 function maisPerto(p,arr){let m=Infinity,n=null;for(const o of arr){const d=d2(p,o.c);if(d<m){m=d;n=o}}return[m,n]}
+const noRaio=(p,arr,R)=>arr.filter(o=>Math.abs(o.c[1]-p[1])<R/90000&&d2(p,o.c)<=R);
 function bairroDe(p){for(const b of D.bairros)if(noPoli(p,b.r))return b;return null}
 
-/* ---------- Indicadores e pontuação ---------- */
-function medir(p,b){
-  b=b||bairroDe(p);
-  const trans=[...D.pts.metro,...D.pts.trem,...D.pts.vlt,...D.pts.brt];
-  const [dt,nt]=maisPerto(p,trans),[dv,nv]=maisPerto(p,D.pts.pracas),[ds,ns]=maisPerto(p,D.pts.saude),[de]=maisPerto(p,D.pts.escolas);
-  const Rc=perfil.cultura.R,cult=D.pts.cultura.filter(o=>d2(p,o.c)<=Rc);
+/* ---------- Sub-serviços: tudo calculado a partir do ponto do imóvel ---------- */
+function medir(p){
+  const b=bairroDe(p);
+  const [dt,nt]=maisPerto(p,TRANS),[dv,nv]=maisPerto(p,D.pts.pracas),[ds,ns]=maisPerto(p,D.pts.saude),[de]=maisPerto(p,D.pts.escolas);
+  const [dm,nm]=maisPerto(p,D.pts.mercados),[dp,np]=maisPerto(p,D.pts.policia),[db,nb]=maisPerto(p,D.pts.bombeiros);
+  const cult=noRaio(p,D.pts.cultura,perfil.cultura.R),rest=noRaio(p,D.pts.restaurantes,perfil.restaurantes.R);
+  const bares=noRaio(p,D.pts.restaurantes,perfil.bares.R).filter(o=>/^(Bar|Barzinho|Botequim|Boteco)\b/.test(o.n));
+  const hoteis=noRaio(p,D.pts.hoteis,1000);
   const inund=noPoliAny(p,D.poli.inund_alta)?"alta":(noPoliAny(p,D.poli.inund_media)?"média":"fora");
   let dfav=Infinity;for(const r of D.poli.favelas){if(Math.abs(r[0][1]-p[1])>.03)continue;for(const c of r){const d=d2(p,c);if(d<dfav)dfav=d}}
-  return {bairro:b?b.nome:null,b,transporte:dt,transNome:nt&&nt.n,verde:dv,verdeNome:nv&&nv.n,saude:ds,saudeNome:ns&&ns.n,escolas:de,
-    cultura:cult.length,cultNomes:cult.map(o=>o.n),ciclovia:dLinhas(p,D.linhas.ciclovias),silencio:dLinhas(p,D.linhas.vias),
-    inundacao:inund,favela:noPoliAny(p,D.poli.favelas)?0:dfav};
+  // segurança: área da delegacia (ISP-RJ)
+  let cisp=null;for(const c of D.cisp)if(noPoli(p,c.r)){cisp=c.id;break}
+  const crime=cisp!=null?D.crime.cisp[String(cisp)]:null;
+  // patrimônio cultural
+  const apac=D.apac.filter(a=>noPoli(p,a.r)).map(a=>a.n),mundial=D.mundial.filter(a=>noPoli(p,a.r)).map(a=>a.n);
+  const tomb=noRaio(p,D.pts.tombados,100).sort((x,y)=>d2(p,x.c)-d2(p,y.c));
+  const pres=noRaio(p,D.pts.preservados,25);
+  // Airbnb no raio de 1 km (Inside Airbnb, células de ~300 m)
+  let an=0,ad=0,ao=0;for(const[x,y,n,dia,oc]of D.airbnb){if(Math.abs(y-p[1])>.012)continue;if(d2(p,[x,y])>1000)continue;an+=n;if(dia){ad+=dia*n}ao+=oc*n}
+  const air=an?{n:an,diaria:ad/an,ocup:ao/an}:null;
+  const fii=noRaio(p,D.fii,1000).sort((x,y)=>d2(p,x.c)-d2(p,y.c));
+  return {b,bairro:b?b.nome:null,transporte:dt,transNome:nt&&nt.n,verde:dv,verdeNome:nv&&nv.n,saude:ds,saudeNome:ns&&ns.n,escolas:de,
+    mercado:dm,mercNome:nm&&nm.n,policia:dp,polNome:np&&np.n,bombeiros:db,bombNome:nb&&nb.n,
+    cultura:cult.length,cultNomes:cult.map(o=>o.n),restaurantes:rest.length,bares:bares.length,hoteis:hoteis.length,
+    ciclovia:dLinhas(p,D.linhas.ciclovias),silencio:dLinhas(p,D.linhas.vias),inundacao:inund,favela:noPoliAny(p,D.poli.favelas)?0:dfav,
+    cisp,crime,apac,mundial,tomb,pres,air,fii};
 }
-function noPoliAny(p,rs){for(const r of rs){if(Math.abs(r[0][1]-p[1])>.05)continue;if(noAnel(p,r))return true}return false}
 function notaItem(it,m){
   const R=perfil[it.id].R;
   switch(it.tipo){
-    case"perto":{const d=m[it.id];return d<=R?100-50*d/R:Math.max(0,50*(1-(d-R)/R))}
+    case"perto":{const d=m[it.id];if(d==null||d===Infinity)return null;return d<=R?100-50*d/R:Math.max(0,50*(1-(d-R)/R))}
     case"longe":{const d=m[it.id];return Math.min(100,100*d/R)}
-    case"conta":return Math.min(100,100*m.cultura/it.alvo);
+    case"conta":return Math.min(100,100*m[it.id]/it.alvo);
+    case"poucos":return Math.max(0,100-100*m[it.id]/it.alvo);
     case"risco":return m.inundacao==="alta"?0:m.inundacao==="média"?50:100;
+    case"crime":return m.crime?100-m.crime.p.roubo_rua:null;
     case"bairro":{const b=m.b;if(!b||!b.aut)return null;return RANK[it.id][b.nome]??null}
   }
 }
 function notas(m){const o={};for(const it of ITENS)o[it.id]=notaItem(it,m);return o}
 function total(ns){let s=0,w=0;for(const it of ITENS){const v=ns[it.id],k=perfil[it.id].w;if(v==null||!k)continue;s+=v*k;w+=k}return w?Math.round(s/w):null}
-
 function rankBairro(){
   const rel=(f,inv)=>{const v=AUT.map(b=>f(b)).filter(x=>x!=null),mn=Math.min(...v),mx=Math.max(...v);
     return Object.fromEntries(AUT.map(b=>{const x=f(b);if(x==null)return[b.nome,null];const t=(x-mn)/((mx-mn)||1);return[b.nome,Math.round(100*(inv?1-t:t))]}))};
-  RANK={densidade:rel(b=>b.dens,true),ids:rel(b=>b.ids),verdeb:rel(b=>b.verde_pct)};
-}
-function areaAnel(r){let a=0;for(let i=1;i<r.length;i++)a+=(r[i-1][0]*r[i][1]-r[i][0]*r[i-1][1]);return Math.abs(a/2)}
-function amostras(b){
-  // amostra dentro do anel principal (ignora ilhas, como as Cagarras em Ipanema)
-  const prin=b.r.reduce((m,r)=>areaAnel(r)>areaAnel(m)?r:m,b.r[0]);
-  const xs=prin.map(c=>c[0]),ys=prin.map(c=>c[1]);
-  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),out=[];
-  for(let i=1;i<8;i++)for(let j=1;j<8;j++){const p=[x0+(x1-x0)*i/8,y0+(y1-y0)*j/8];if(noPoli(p,b.r))out.push(p)}
-  return out.length?out:[[(x0+x1)/2,(y0+y1)/2]];
-}
-function cartaoBairro(b){
-  const ps=b._amostras||(b._amostras=amostras(b));
-  const ms=b._ms||(b._ms=ps.map(p=>medir(p,b)));
-  const media={};for(const it of ITENS){const v=ms.map(m=>notaItem(it,m)).filter(x=>x!=null);media[it.id]=v.length?Math.round(v.reduce((a,c)=>a+c,0)/v.length):null}
-  const mid=k=>{const v=ms.map(m=>m[k]).sort((a,c)=>a-c);return v[Math.floor(v.length/2)]};
-  return {id:"b:"+b.nome,tipo:"Bairro",titulo:b.nome,sub:(b.regiao==="meier"?"Zona Norte":"Zona Sul")+" · mediana de "+ps.length+" pontos do bairro",
-    b,notas:media,
-    m:{transporte:mid("transporte"),silencio:mid("silencio"),verde:mid("verde"),saude:mid("saude"),escolas:mid("escolas"),ciclovia:mid("ciclovia"),
-       cultura:mid("cultura"),inundacao:ms.filter(m=>m.inundacao!=="fora").length+" de "+ms.length+" pontos em área suscetível",b},
-    extra:[["População 2022",fmt(b.pop22)],["Desde 2010",(b.pop22>=b.pop10?"+":"")+Math.round(100*(b.pop22-b.pop10)/b.pop10)+"%"],
-      ["Hab/km²",fmt(b.dens)],["IDS 2022",b.ids?b.ids.toFixed(3):"—"],["Área verde",b.verde_pct!=null?b.verde_pct+"%":"—"]]};
+  RANK={densidade:rel(b=>b.dens,true),ids:rel(b=>b.ids)};
 }
 
-/* ---------- Regras de orçamento (espelham garimpo/regras.py) ---------- */
+/* ---------- Regras de compra (espelham garimpo/regras.py) ---------- */
 const ZS=["Flamengo","Glória","Catete","Botafogo","Laranjeiras","Humaitá","Lagoa","Leblon","Ipanema","Urca","Jardim Botânico","Gávea","Copacabana","Leme"];
 function avaliar(a){
   const motivos=[],pend=[];let val=null;
-  if(a.c){const b=bairroDe(a.c);val=b&&b.nome;if(val&&norm(val)!==norm(a.bairro))motivos.push(`Anunciado como ${a.bairro}, mas o ponto fica em ${val} (limite oficial)`)}
-  else pend.push("Sem coordenadas: bairro não validado pelo limite oficial");
+  if(a.c){const b=bairroDe(a.c);val=b&&b.nome;if(val&&a.bairro&&norm(val)!==norm(a.bairro))motivos.push(`Anunciado como ${a.bairro}, mas o ponto fica em ${val} (limite oficial)`)}
+  else pend.push("Sem localização: bairro não validado pelo limite oficial");
   const bairro=val||a.bairro;
   if(D.excluidos.map(norm).includes(norm(bairro)))return{ok:false,motivos:[...motivos,bairro+" é bairro excluído"],val,pend};
   const reg=ZS.map(norm).includes(norm(bairro))?"zona_sul":norm(bairro)==="meier"?"meier":null;
-  if(a.mod==="leilao")return{ok:true,faixa:"revenda",motivos:reg?motivos:[...motivos,bairro+" fica fora dos bairros para morar; avaliado só para revenda"],val,pend,reg};
-  if(!reg)return{ok:false,motivos:[...motivos,bairro+" fora das regiões autorizadas"],val,pend};
-  let v=a.preco;if(a.mod==="aluguel"){if(a.cond==null)pend.push("Condomínio não informado");if(a.iptu==null)pend.push("IPTU não informado");v=a.preco+(a.cond||0)+(a.iptu||0)}
-  const [ideal,f10,f15]=D.limites[reg+"|"+a.mod];
-  let faixa=v<=ideal?"ideal":v<=f10?"flex10":v<=f15?"flex15":"acima";
-  if(faixa==="acima")return{ok:false,faixa,motivos:[...motivos,`${a.mod==="aluguel"?"Custo mensal total":"Preço"} ${brl(v)} acima do limite máximo ${brl(f15)}`],val,pend,custo:v};
-  if(faixa!=="ideal"&&!a.just)return{ok:false,faixa,motivos:[...motivos,"Acima do orçamento ideal sem justificativa concreta"],val,pend,custo:v};
+  if(!reg)return{ok:false,motivos:[...motivos,(bairro||"Local")+" fora das regiões autorizadas"],val,pend};
+  if(a.preco==null){pend.push("Preço não informado (consultar edital ou anúncio)");return{ok:true,faixa:"sem preço",motivos,val,pend,reg}}
+  const [ideal,f10,f15]=D.limites[reg+"|compra"];
+  const faixa=a.preco<=ideal?"ideal":a.preco<=f10?"flex10":a.preco<=f15?"flex15":"acima";
+  if(faixa==="acima")return{ok:false,faixa,motivos:[...motivos,`Preço ${brl(a.preco)} acima do limite máximo ${brl(f15)}`],val,pend,reg};
+  if(faixa!=="ideal"&&!a.just)return{ok:false,faixa,motivos:[...motivos,"Acima do orçamento ideal sem justificativa concreta"],val,pend,reg};
   if(faixa!=="ideal")motivos.push("Flexibilização justificada: "+a.just);
-  return{ok:true,faixa,motivos,val,pend,custo:v,reg};
+  return{ok:true,faixa,motivos,val,pend,reg};
 }
-function flip(a){
-  const p=D.flip;if(!a.preco||!a.venda)return null;
-  const aq=a.preco*(1+p.comissao_leiloeiro+p.itbi_rio+p.registro_escritura),ref=(a.reforma||0)*(a.area||0);
-  const man=(a.custoMes||0)*p.meses_ate_vender,inv=aq+ref+(a.dividas||0)+(a.desocup||0)+man;
-  const corr=a.venda*p.corretagem_venda,g=a.venda-corr-inv,ir=Math.max(0,g)*p.ir_ganho_capital,l=g-ir;
-  return{inv,lucro:l,roi:l/inv};
+function flip(preco,venda,area,x={}){
+  const p=D.flip;if(!preco||!venda)return null;
+  const aq=preco*(1+(x.leilao?p.comissao_leiloeiro:0)+p.itbi_rio+p.registro_escritura),ref=(x.reforma??0)*(area||0);
+  const man=(x.custoMes||0)*p.meses_ate_vender,inv=aq+ref+(x.dividas||0)+(x.desocup||0)+man;
+  const corr=venda*p.corretagem_venda,g=venda-corr-inv,ir=Math.max(0,g)*p.ir_ganho_capital,l=g-ir;
+  // maior preço de compra que ainda dá 20% líquido
+  let lo=0,hi=venda;for(let i=0;i<40;i++){const mid=(lo+hi)/2,aq2=mid*(1+(x.leilao?p.comissao_leiloeiro:0)+p.itbi_rio+p.registro_escritura),inv2=aq2+ref+(x.dividas||0)+(x.desocup||0)+man,g2=venda-corr-inv2,l2=g2-Math.max(0,g2)*p.ir_ganho_capital;if(l2/inv2>=.2)lo=mid;else hi=mid}
+  return{inv,lucro:l,roi:l/inv,max20:lo};
 }
 
-/* ---------- Mini mapas em SVG (sem mosaico externo) ---------- */
+/* ---------- Imóveis do baralho ---------- */
+function imoveis(){
+  const out=[];
+  for(const i of D.imoveis){
+    const smde=i.fonte&&i.fonte.includes("SMDE");
+    out.push({id:"i:"+(i.codigo||i.url),fonte:i.fonte,leilao:i.modalidade==="leilao",smde,tipo:i.tipo||(smde?"Imóvel municipal":"Imóvel"),residencial:i.residencial,
+      end:[tit(i.logradouro),i.numero].filter(Boolean).join(", "),bairro:i.bairro_anunciado,c:i.c,geoExato:i.geo_exato,
+      preco:i.preco,area:i.area,quartos:i.quartos,vagas:i.vagas,data:i.data_leilao,ocup:i.ocupacao,link:i.url,contato:i.contato,
+      avaliacao:i.avaliacao,desconto:i.desconto,eventos:i.eventos||[]});
+  }
+  for(const a of meus)out.push({id:"u:"+a.id,fonte:"Seu anúncio"+(a.origem?" · "+a.origem:""),leilao:a.mod==="leilao",tipo:a.tipoImovel||"Imóvel",residencial:a.residencial!=="n",
+    end:a.titulo,bairro:a.bairro,c:a.c,preco:a.preco,area:a.area,quartos:a.quartos,data:a.data,link:a.link,contato:a.contato?{texto:a.contato}:null,
+    just:a.just,cond:a.cond,iptu:a.iptu,avaliacao:a.avaliacao,desconto:a.avaliacao&&a.preco?1-a.preco/a.avaliacao:null,meu:a,eventos:[]});
+  return out;
+}
+function baralho(){
+  const cs=[];
+  for(const im of imoveis()){
+    const r=avaliar(im);if(!r.ok)continue;
+    if(modo==="morar"&&im.residencial===false)continue;
+    const m=im.c?medir(im.c):null,ns=m?notas(m):{};
+    const c={...im,r,m,notas:ns,qual:m?total(ns):null};
+    c.m2=im.preco&&im.area?im.preco/im.area:null;
+    if(m&&m.air&&im.preco){c.bruto=m.air.diaria*m.air.ocup*365/im.preco}
+    cs.push(c);
+  }
+  // Investir: potencial = qualidade do local + desconto conhecido + rendimento bruto de temporada + preço/m² relativo
+  const m2s=cs.map(c=>c.m2).filter(Boolean).sort((a,b)=>a-b),med=m2s[Math.floor(m2s.length/2)];
+  for(const c of cs){
+    const parts=[[c.qual,2]];
+    if(c.desconto!=null)parts.push([Math.min(100,Math.max(0,c.desconto/.5*100)),2]);
+    if(c.bruto!=null)parts.push([Math.min(100,c.bruto/.12*100),1]);
+    if(c.m2&&med&&m2s.length>2)parts.push([Math.max(0,Math.min(100,50+50*(med-c.m2)/med)),1]);
+    const v=parts.filter(([x])=>x!=null);c.pot=v.length?Math.round(v.reduce((s,[x,w])=>s+x*w,0)/v.reduce((s,[,w])=>s+w,0)):null;
+    c.total=modo==="morar"?c.qual:c.pot;
+  }
+  return cs.filter(c=>!votos[c.id]).sort((x,y)=>(y.total??-1)-(x.total??-1));
+}
+
+/* ---------- Mini mapa em SVG (sem mosaico externo) ---------- */
 function svgMapa(centro,raioM,opts={}){
   const [cx,cy]=P(centro),R=raioM*1.25,vb=`${cx-R} ${cy-R*.62} ${2*R} ${R*1.24}`;
   const path=rs=>rs.map(r=>"M"+r.map(c=>P(c).map(v=>v.toFixed(0)).join(",")).join("L")+"Z").join("");
   const lin=ls=>ls.filter(l=>Math.abs(l[0][1]-centro[1])<.04).map(l=>"M"+l.map(c=>P(c).map(v=>v.toFixed(0)).join(",")).join("L")).join("");
   const near=(arr,k=R*1.3)=>arr.filter(o=>{const[x,y]=P(o.c);return Math.abs(x-cx)<k&&Math.abs(y-cy)<k});
-  const sw=R/180;let s=`<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa do entorno">`;
+  const sw=R/180;let s=`<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa do entorno do imóvel">`;
   for(const b of D.bairros)s+=`<path d="${path(b.r)}" fill="${b===opts.destaque?"var(--map-aut)":"var(--map-land)"}" stroke="var(--line)" stroke-width="${sw}" fill-rule="evenodd"/>`;
+  for(const a of D.apac)if(a.r.some(r=>Math.abs(r[0][1]-centro[1])<.03))s+=`<path d="${path(a.r)}" fill="none" stroke="var(--gold)" stroke-width="${sw*1.2}" stroke-dasharray="${sw*2} ${sw*2}" opacity=".8"/>`;
   s+=`<path d="${path(D.poli.inund_alta.filter(r=>Math.abs(r[0][1]-centro[1])<.05))}" fill="var(--bad)" opacity=".18"/>`;
   s+=`<path d="${lin(D.linhas.vias)}" fill="none" stroke="var(--warn)" stroke-width="${sw*2.2}" opacity=".55"/>`;
   s+=`<path d="${lin(D.linhas.ciclovias)}" fill="none" stroke="var(--teal)" stroke-width="${sw*1.4}" stroke-dasharray="${sw*4} ${sw*3}"/>`;
   for(const o of near(D.pts.pracas)){const[x,y]=P(o.c);s+=`<circle cx="${x}" cy="${y}" r="${sw*3}" fill="var(--good)" opacity=".75"/>`}
-  for(const o of near([...D.pts.metro,...D.pts.trem,...D.pts.vlt,...D.pts.brt])){const[x,y]=P(o.c);s+=`<rect x="${x-sw*5}" y="${y-sw*5}" width="${sw*10}" height="${sw*10}" rx="${sw*2}" fill="var(--ink)"/>`}
+  for(const o of near(TRANS)){const[x,y]=P(o.c);s+=`<rect x="${x-sw*5}" y="${y-sw*5}" width="${sw*10}" height="${sw*10}" rx="${sw*2}" fill="var(--ink)"/>`}
   for(const o of near(D.pts.cultura)){const[x,y]=P(o.c);s+=`<circle cx="${x}" cy="${y}" r="${sw*4}" fill="var(--gold)" stroke="var(--surface)" stroke-width="${sw}"/>`}
-  if(opts.pino){s+=`<circle cx="${cx}" cy="${cy}" r="${perfil.cultura.R}" fill="none" stroke="var(--ink)" stroke-width="${sw}" stroke-dasharray="${sw*5} ${sw*4}" opacity=".6"/>`;
-    s+=`<circle cx="${cx}" cy="${cy}" r="${sw*8}" fill="var(--bad)" stroke="#fff" stroke-width="${sw*2.5}"/>`}
+  s+=`<circle cx="${cx}" cy="${cy}" r="1000" fill="none" stroke="var(--ink)" stroke-width="${sw}" stroke-dasharray="${sw*5} ${sw*4}" opacity=".5"/>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="${sw*8}" fill="var(--bad)" stroke="#fff" stroke-width="${sw*2.5}"/>`;
   return s+"</svg>";
 }
 const corNota=v=>v==null?"n":v>=70?"g":v>=40?"w":"b";
-function anel(v){const c=2*Math.PI*26,f=v==null?0:v/100;
-  return `<div class="ring" title="Qualidade de vida segundo seus pesos"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--sunk)" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="var(--${v>=70?"good":v>=40?"gold":"bad"})" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c*f} ${c}"/></svg><span>${v??"—"}</span><small>qualidade</small></div>`}
+function anel(v,rot){const c=2*Math.PI*26,f=v==null?0:v/100;
+  return `<div class="ring" title="${rot}"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--sunk)" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="var(--${v>=70?"good":v>=40?"gold":"bad"})" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c*f} ${c}"/></svg><span>${v??"—"}</span><small>${rot}</small></div>`}
 
-/* ---------- Baralho ---------- */
-function cartaoPonto(o){
-  const m=medir(o.c),ns=notas(m);return{...o,m,notas:ns,b:m.b}
+/* ---------- Cartão do imóvel ---------- */
+function linhasArredores(m,ns){
+  const v=(k,a,b)=>`<div class="m"><span><i class="dot ${corNota(ns[k])}"></i>${a}</span><span>${b}</span></div>`;
+  return v("transporte","Transporte",mt(m.transporte))+v("silencio","Via principal",mt(m.silencio))+v("bares","Bares ≤ "+perfil.bares.R+" m",m.bares)
+   +v("verde","Praça",mt(m.verde))+v("mercado","Mercado",mt(m.mercado))+v("saude","Saúde",mt(m.saude))
+   +v("restaurantes","Restaurantes",m.restaurantes)+v("cultura","Cultura",m.cultura)
+   +v("escolas","Escola",mt(m.escolas))+v("ciclovia","Ciclovia",mt(m.ciclovia))
+   +v("policia","Polícia",mt(m.policia))+v("bombeiros","Bombeiros",mt(m.bombeiros))
+   +v("inundacao","Inundação",m.inundacao)+`<div class="m"><span>Hotéis 1 km</span><span>${m.hoteis}</span></div>`;
 }
-function baralho(){
-  const cs=[];
-  if(modo==="morar"){
-    for(const b of AUT)cs.push(cartaoBairro(b));
-    for(const a of meus.filter(a=>a.mod!=="leilao")){const r=avaliar(a);if(!r.ok)continue;
-      cs.push(cartaoPonto({id:"u:"+a.id,tipo:a.mod==="aluguel"?"Seu anúncio · aluguel":"Seu anúncio · compra",titulo:a.titulo||a.bairro,sub:(r.val||a.bairro)+" · "+brl(a.preco)+(a.mod==="aluguel"?"/mês":""),c:a.c,a,r}))}
-  }else{
-    const RAS=new Set(AUT.map(b=>b.ra));
-    for(const a of D.alienacao){if(!dentroBox(a.c))continue;const ba=bairroDe(a.c);if(!ba||!RAS.has(ba.ra))continue;
-      cs.push(cartaoPonto({id:"al:"+a.cod,tipo:"Imóvel municipal à venda · SMDE",titulo:a.end||"Endereço não informado",sub:(a.bairro||"")+" · valor: consultar edital da Prefeitura",c:a.c,al:a}))}
-    for(const a of meus.filter(a=>a.mod==="leilao")){const r=avaliar(a);if(!r.ok||!a.c)continue;
-      cs.push(cartaoPonto({id:"u:"+a.id,tipo:"Seu leilão",titulo:a.titulo||a.bairro,sub:(r.val||a.bairro)+" · lance "+brl(a.preco),c:a.c,a,r}))}
-  }
-  for(const c of cs)c.total=total(c.notas);
-  return cs.filter(c=>!votos[c.id]).sort((x,y)=>(y.total??-1)-(x.total??-1));
+function blocoSeguranca(m){
+  if(!m.crime)return"";const u=m.crime.u,a=m.crime.a,N=D.crime.nomes;
+  const lin=k=>{const d=a[k]?(u[k]-a[k])/a[k]:null;return`<div><span>${N[k]}</span><span>${fmt(u[k])} <span class="${d>0?"up":"down"}">${d==null?"":(d>0?"▲":"▼")+pct(Math.abs(d),0)}</span> · ${m.crime.p[k]}º pct</span></div>`};
+  return`<div class="sec">Segurança · área da ${m.cisp}ª DP (ISP-RJ, 12 meses até ${D.crime.ate})</div><div class="kv">${["roubo_rua","total_furtos","roubo_residencia","letalidade_violenta"].map(lin).join("")}</div>
+  <div class="note">Registros de ocorrência na área inteira da delegacia, comparados com os 12 meses anteriores. "pct" = posição entre as delegacias da capital (0 = menos registros). Não mede o risco do quarteirão.</div>`;
 }
-function dentroBox(c){const b=D.bbox;return c[0]>=b[0]&&c[0]<=b[2]&&c[1]>=b[1]&&c[1]<=b[3]}
-function linhasMetricas(c){
-  const m=c.m,v=(k,txt)=>`<div class="m"><span><i class="dot ${corNota(c.notas[k])}"></i>${txt[0]}</span><span>${txt[1]}</span></div>`;
-  const mt=x=>typeof x==="number"?(x===Infinity?"—":fmt(x)+" m"):x;
-  let h=v("transporte",["Transporte",mt(m.transporte)])+v("silencio",["Via principal",mt(m.silencio)])+v("verde",["Praça",mt(m.verde)])
-   +v("saude",["Saúde",mt(m.saude)])+v("cultura",["Cultura em "+perfil.cultura.R/1000+" km",m.cultura])+v("escolas",["Escola",mt(m.escolas)])
-   +v("ciclovia",["Ciclovia",mt(m.ciclovia)])+v("inundacao",["Inundação",typeof m.inundacao==="string"&&m.inundacao.length<6?m.inundacao:"ver nota"]);
+function blocoPatrimonio(m){
+  const it=[];
+  if(m.mundial.length)it.push("Dentro de área de Patrimônio Mundial: "+esc(m.mundial.join(", ")));
+  if(m.apac.length)it.push("Dentro de "+esc(m.apac.join(", "))+". Obras de fachada e acréscimos dependem de aprovação do patrimônio municipal");
+  if(m.pres.length)it.push(`Há imóvel preservado ou tutelado a até 25 m (grau ${esc(m.pres.map(p=>p.g).filter(Boolean).join(", ")||"não informado")}). Confirme na Prefeitura se é este prédio`);
+  if(m.tomb.length)it.push(`${m.tomb.length} bem(ns) tombado(s) a até 100 m: ${esc(m.tomb.slice(0,2).map(t=>t.n+(t.e?" ("+t.e+")":"")).join("; "))}`);
+  return it.length?`<div class="sec">Patrimônio (IPHAN, INEPAC, Prefeitura)</div><div class="note">${it.join(". ")}.</div>`:"";
+}
+function blocoInvestir(c){
+  const m=c.m;let h="";
+  if(m&&m.air){const rec=m.air.diaria*m.air.ocup*30;
+    h+=`<div class="sec">Temporada a 1 km (Inside Airbnb)</div><div class="kv"><div><span>Anúncios ativos</span><span>${fmt(m.air.n)}</span></div><div><span>Diária média</span><span>${brl(m.air.diaria)}</span></div><div><span>Ocupação estimada</span><span>${pct(m.air.ocup,0)}</span></div><div><span>Receita bruta/mês</span><span>${brl(rec)}</span></div>${c.bruto!=null?`<div><span>Rendimento bruto/ano</span><span>${pct(c.bruto)}</span></div>`:""}</div>
+    <div class="note">Média de apartamentos inteiros próximos, sem descontar condomínio, IPTU, taxas, limpeza e vacância real. Ocupação estimada pelas avaliações (modelo do Inside Airbnb). Confira a convenção do condomínio.</div>`}
+  if(m&&m.fii.length)h+=`<div class="sec">Fundos imobiliários a 1 km (CVM)</div><div class="note">${m.fii.slice(0,3).map(f=>`${esc(f.nome)} · ${fmt(+f.area)} m²${f.vacancia!==""&&f.vacancia!=null?" · vacância "+pct(+f.vacancia,0):""}`).join("<br>")}${m.fii.length>3?`<br>+${m.fii.length-3}`:""}</div>`;
+  const v=vendas[c.id],f=v?flip(c.preco,v,c.area,{leilao:c.leilao,reforma:0}):null;
+  h+=`<div class="sec">Revenda</div><div class="inl"><label for="vd">Venda estimada</label><input id="vd" type="number" min="0" inputmode="numeric" value="${v||""}" placeholder="R$"><button class="btn ghost" id="vdOk" style="padding:5px 10px">Calcular</button></div>`;
+  if(f)h+=`<div class="flag">Investe ${brl(f.inv)} (com ${c.leilao?"comissão do leiloeiro, ":""}ITBI e registro), lucro líquido ${brl(f.lucro)} (${pct(f.roi)}). Para 20% líquido, pague no máximo ${brl(f.max20)}. Premissas editáveis no código; não é avaliação oficial.</div>`;
   return h;
 }
 function htmlCartao(c){
-  let ex="";
-  if(c.extra)ex=c.extra.map(([k,v])=>`<div class="m"><span>${k}</span><span>${v}</span></div>`).join("");
-  else if(c.b)ex=`<div class="m"><span>Bairro</span><span>${esc(c.b.nome)}</span></div><div class="m"><span>Densidade</span><span>${fmt(c.b.dens)}/km²</span></div>`;
-  let flags="";
-  if(c.m&&typeof c.m.inundacao==="string"&&c.m.inundacao.includes(" de "))flags+=`<div class="note">Inundação: ${c.m.inundacao}.</div>`;
-  if(c.al)flags+=`<div class="note">Área: ${+c.al.area?fmt(c.al.area)+" m²":"não informada"} · destinação: ${esc(c.al.dest||"—")} · ocupação: ${esc(c.al.ocup||"—")}. Cadastro de alienação da SMDE (Prefeitura). Preço e data só no edital oficial.</div>`;
-  if(c.b&&!c.b.aut&&modo==="revender")flags+=`<div class="flag">${esc(c.b.nome)} fica fora dos bairros escolhidos para morar. Aparece aqui só para revenda.</div>`;
-  if(c.a){const a=c.a,r=c.r;
-    if(r.pend.length)flags+=`<div class="flag">A confirmar: ${esc(r.pend.join("; "))}</div>`;
-    if(r.motivos.length)flags+=`<div class="note">${esc(r.motivos.join(". "))}</div>`;
-    if(a.mod==="leilao"){const f=flip(a);flags+=f?`<div class="flag">Revenda estimada: investe ${brl(f.inv)}, lucro líquido ${brl(f.lucro)} (${(100*f.roi).toFixed(1)}%). Estimativa com premissas editáveis, não é avaliação oficial.</div>`:`<div class="note">Informe o valor de venda estimado para calcular a revenda.</div>`}
-    flags+=`<div class="note">Contato: ${esc(a.contato||"não informado no anúncio")}${a.link?` · <a href="${esc(a.link)}" target="_blank" rel="noopener">anúncio</a>`:""}</div>`}
-  if(c.m&&c.m.favela!=null&&c.m.favela!==Infinity&&!c.extra)flags+=`<div class="note">Limite de comunidade (IPP) mais próximo: ${c.m.favela===0?"o ponto está dentro":"a "+fmt(c.m.favela)+" m"}. Informativo; não entra na nota e não indica criminalidade.</div>`;
-  const centro=c.c||(c.b._amostras?c.b._amostras[Math.floor(c.b._amostras.length/2)]:null);
-  const raio=c.c?1100:Math.max(900,Math.sqrt(c.b.km2*1e6)*0.8);
-  return `<div class="mm">${svgMapa(centro,raio,{destaque:c.b,pino:!!c.c})}<div class="stamp yes">GOSTEI</div><div class="stamp no">NÃO</div></div>
-  <div class="cbody"><div class="ttl"><div><div class="kind">${esc(c.tipo)}</div><h2>${esc(c.titulo)}</h2><p>${esc(c.sub)}</p></div>${anel(c.total)}</div>
-  <div class="grid">${linhasMetricas(c)}${ex}</div>${flags}</div>`;
+  const m=c.m,r=c.r;
+  const kind=[c.leilao?"Leilão":c.smde?"Venda pela Prefeitura":"À venda",c.fonte,c.data].filter(Boolean).join(" · ");
+  const bairro=r.val||c.bairro;
+  let sub=esc(bairro||"Bairro não validado");if(c.bairro&&r.val&&norm(c.bairro)!==norm(r.val))sub+=` (anunciado como ${esc(c.bairro)})`;
+  if(c.geoExato===false)sub+=" · local aproximado pelo número mais próximo";
+  const preco=c.preco!=null?`<b>${brl(c.preco)}</b>`:`<b style="font-size:1.05rem">Preço: ver edital</b>`;
+  const det=[c.area?fmt(c.area)+" m²":null,c.m2?brl(c.m2)+"/m²":null,c.quartos?c.quartos+" qto":null,c.vagas?c.vagas+" vaga":null,c.ocup].filter(Boolean).join(" · ");
+  let h=`<div class="mm">${c.c?svgMapa(c.c,1100,{destaque:m&&m.b}):""}<div class="stamp yes">VISITAR</div><div class="stamp no">NÃO</div></div>
+  <div class="cbody"><div class="ttl"><div><div class="kind">${esc(kind)}</div><h2>${esc(c.tipo)}${c.end?" · "+esc(c.end):""}</h2><p>${sub}</p></div>${anel(c.total,modo==="morar"?"qualidade":"potencial")}</div>
+  <div class="price">${preco}<span>${esc(det)}</span></div>`;
+  if(c.desconto!=null)h+=`<div class="flag">Desconto sobre a avaliação: ${pct(c.desconto,0)} (avaliação ${brl(c.avaliacao)}).</div>`;
+  if(r.faixa&&r.faixa.startsWith("flex"))h+=`<div class="flag">Acima do orçamento ideal (${r.faixa==="flex10"?"até +10%":"até +15%"}). ${esc(r.motivos.join(". "))}</div>`;
+  else if(r.motivos.length)h+=`<div class="note">${esc(r.motivos.join(". "))}</div>`;
+  if(r.pend.length)h+=`<div class="flag">A confirmar: ${esc(r.pend.join("; "))}</div>`;
+  if(c.eventos.some(e=>e.startsWith("reducao")))h+=`<div class="flag">Preço reduzido desde a última coleta.</div>`;
+  if(modo==="investir")h+=blocoInvestir(c);
+  if(m){
+    h+=`<div class="sec">Arredores do imóvel</div><div class="grid">${linhasArredores(m,c.notas)}</div>`;
+    h+=blocoSeguranca(m)+blocoPatrimonio(m);
+    if(m.b)h+=`<div class="note">Bairro (limite oficial): ${esc(m.b.nome)} · ${fmt(m.b.dens)} hab/km² · população ${m.b.pop22>=m.b.pop10?"+":""}${Math.round(100*(m.b.pop22-m.b.pop10)/m.b.pop10)}% desde 2010 · IDS ${m.b.ids?m.b.ids.toFixed(3):"—"} · verde ${m.b.verde_pct??"—"}%</div>`;
+    if(m.favela!==Infinity)h+=`<div class="note">Limite de comunidade (IPP) mais próximo: ${m.favela===0?"o ponto está dentro":mt(m.favela)}. Informativo; não entra em nenhuma nota.</div>`;
+  }
+  const ct=c.contato||{};const ctTxt=ct.texto||[ct.leiloeiro,ct.telefone].filter(Boolean).join(" · ");
+  h+=`<div class="note">Contato: ${esc(ctTxt||"não informado no anúncio")}${c.link?` · <a href="${esc(c.link)}" target="_blank" rel="noopener">abrir anúncio</a>`:""}</div></div>`;
+  return h;
 }
 let atual=[];
 function render(){
   atual=baralho();const deck=$("#deck");deck.innerHTML="";
-  $("#sub").textContent=modo==="morar"?`${atual.length} para avaliar · bairros com dados oficiais e seus anúncios`:`${atual.length} para avaliar · imóveis municipais à venda e seus leilões`;
-  if(!atual.length){deck.innerHTML=`<div class="empty"><div><b>Você avaliou tudo por aqui.</b><br>Adicione anúncios ou leilões em Ferramentas, ou veja seus matches.</div></div>`;return}
+  const ex=D.execucao&&D.execucao.fim?" · coleta "+new Date(D.execucao.fim).toLocaleDateString("pt-BR"):"";
+  $("#sub").textContent=`${atual.length} imóve${atual.length===1?"l":"is"} para avaliar · ${modo==="morar"?"residenciais, por qualidade do local":"todos, por potencial de retorno"}${ex}`;
+  if(!atual.length){deck.innerHTML=`<div class="empty"><div><b>Nenhum imóvel novo dentro das regras.</b><br>Cole anúncios em Ferramentas › Adicionar imóvel, ou rode a coleta de novo.</div></div>`;return}
   atual.slice(0,3).reverse().forEach((c,i,arr)=>{const el=document.createElement("article");el.className="card"+(i===arr.length-1?"":i===arr.length-2?" back1":" back2");
-    el.innerHTML=htmlCartao(c);deck.appendChild(el);if(i===arr.length-1)arrastar(el,c)});
+    el.innerHTML=htmlCartao(c);deck.appendChild(el);if(i===arr.length-1){arrastar(el,c);const b=el.querySelector("#vdOk");if(b)b.onclick=()=>{const v=+el.querySelector("#vd").value;if(v){vendas[c.id]=v}else delete vendas[c.id];store.set("vendas",vendas);render()}}});
 }
-function votar(v){const c=atual[0];if(!c)return;votos[c.id]={v,feats:c.notas,t:Date.now(),nome:c.titulo,tipo:c.tipo,total:c.total};store.set("votos",votos);
+function votar(v){const c=atual[0];if(!c)return;votos[c.id]={v,feats:c.notas,t:Date.now(),nome:c.tipo+(c.end?" · "+c.end:""),tipo:c.fonte,total:c.total,preco:c.preco,link:c.link,bairro:c.r.val};store.set("votos2",votos);
   const el=$("#deck .card:last-child");if(el){el.style.transform=`translateX(${v==="no"?-520:520}px) rotate(${v==="no"?-18:18}deg)`;el.style.opacity="0"}
   setTimeout(render,230);if(v==="fav")toast("Favorito salvo");}
-function arrastar(el,c){
+function arrastar(el){
   let x0=null,dx=0;const yes=el.querySelector(".stamp.yes"),no=el.querySelector(".stamp.no");
-  el.addEventListener("pointerdown",e=>{if(e.target.closest("a"))return;x0=e.clientX;el.setPointerCapture(e.pointerId);el.style.transition="none"});
+  el.addEventListener("pointerdown",e=>{if(e.target.closest("a,input,button,label"))return;x0=e.clientX;el.setPointerCapture(e.pointerId);el.style.transition="none"});
   el.addEventListener("pointermove",e=>{if(x0==null)return;dx=e.clientX-x0;el.style.transform=`translateX(${dx}px) rotate(${dx/22}deg)`;
     yes.style.opacity=Math.max(0,Math.min(1,dx/90));no.style.opacity=Math.max(0,Math.min(1,-dx/90))});
   const fim=()=>{if(x0==null)return;x0=null;el.style.transition="";if(Math.abs(dx)>100)votar(dx>0?"yes":"no");else{el.style.transform="";yes.style.opacity=no.style.opacity=0}dx=0};
@@ -388,25 +462,22 @@ let aba="perfil",pino=null,escolhendo=false;
 function abrir(t){aba=t||aba;$("#sheet").hidden=false;pintarAbas();}
 function fechar(){$("#sheet").hidden=true;escolhendo=false;render()}
 function pintarAbas(){document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===aba));
-  const f={perfil:abaPerfil,mapa:abaMapa,add:abaAdd,matches:abaMatches,fontes:abaFontes}[aba];$("#pbody").innerHTML="";f($("#pbody"))}
+  const f={perfil:abaPerfil,mapa:abaMapa,add:abaAdd,matches:abaMatches,mercado:abaMercado,fontes:abaFontes}[aba];$("#pbody").innerHTML="";f($("#pbody"))}
 function abaPerfil(el){
-  el.innerHTML=`<p>Diga o que deixa um endereço bom para você. Cada nota vai de 0 (não importa) a 5 (essencial). Os cartões se reorganizam na hora.</p>`+
+  el.innerHTML=`<p>O que deixa o entorno de um imóvel bom para você? De 0 (não importa) a 5 (essencial). Tudo é medido a partir do ponto do imóvel, e os cartões se reorganizam na hora.</p>`+
   ITENS.map(it=>`<div class="q"><label for="w_${it.id}">${it.label}</label><output id="o_${it.id}">${perfil[it.id].w}</output>
    <input type="range" id="w_${it.id}" min="0" max="5" step="1" value="${perfil[it.id].w}">
-   ${it.R?`<div class="rad">Raio <select id="r_${it.id}">${[100,200,300,500,800,1000,1500,2000,3000,5000].map(r=>`<option ${r===perfil[it.id].R?"selected":""} value="${r}">${r<1000?r+" m":r/1000+" km"}</option>`).join("")}</select> <span>sugerido: ${it.R<1000?it.R+" m":it.R/1000+" km"}</span></div>`:""}
+   ${it.R?`<div class="rad">Raio <select id="r_${it.id}">${[25,50,100,200,300,500,800,1000,1500,2000,3000,5000].map(r=>`<option ${r===perfil[it.id].R?"selected":""} value="${r}">${mt(r)}</option>`).join("")}</select> <span>sugerido: ${mt(it.R)}</span></div>`:""}
    <div class="why">${it.why}</div></div>`).join("")+
-  `<h4>Ainda sem dados (entram quando a fonte abrir)</h4><div class="pend">${PENDENTES.map(([t,d])=>`<div><b>${t}</b>${d}</div>`).join("")}</div>
-   <div class="row"><button class="btn ghost" id="reset">Voltar aos pesos sugeridos</button></div>`;
-  ITENS.forEach(it=>{$("#w_"+it.id).addEventListener("input",e=>{perfil[it.id].w=+e.target.value;$("#o_"+it.id).textContent=e.target.value;salvarPerfil()});
-    const s=$("#r_"+it.id);if(s)s.addEventListener("change",e=>{perfil[it.id].R=+e.target.value;limparCache();salvarPerfil()})});
-  $("#reset").onclick=()=>{perfil=JSON.parse(JSON.stringify(DEF_PERFIL));limparCache();salvarPerfil();pintarAbas()};
+  `<div class="row"><button class="btn ghost" id="reset">Voltar aos pesos sugeridos</button></div>`;
+  ITENS.forEach(it=>{$("#w_"+it.id).addEventListener("input",e=>{perfil[it.id].w=+e.target.value;$("#o_"+it.id).textContent=e.target.value;store.set("perfil",perfil)});
+    const s=$("#r_"+it.id);if(s)s.addEventListener("change",e=>{perfil[it.id].R=+e.target.value;store.set("perfil",perfil)})});
+  $("#reset").onclick=()=>{perfil=JSON.parse(JSON.stringify(DEF_PERFIL));store.set("perfil",perfil);pintarAbas()};
 }
-function limparCache(){for(const b of AUT)delete b._ms}
-function salvarPerfil(){store.set("perfil",perfil)}
 function abaMapa(el){
-  el.innerHTML=`<p>Toque no mapa para testar um endereço, ou cole as coordenadas (no Google Maps, toque e segure no local e copie os números).</p>
+  el.innerHTML=`<p>Pontos dourados: imóveis à venda no baralho. Toque num imóvel para ver o resumo, ou em qualquer lugar para testar um endereço.</p>
   <div class="row"><input class="inp" id="coord" placeholder="-22.9330, -43.1780" style="flex:1;min-width:180px"><button class="btn" id="irC">Testar</button></div>
-  <div class="row" id="camadas">${[["metro","Transporte"],["ciclo","Ciclovias"],["vias","Vias principais"],["inund","Inundação"],["praca","Praças"]].map(([k,t])=>`<label class="chip"><input type="checkbox" data-k="${k}" checked> ${t}</label>`).join("")}</div>
+  <div class="row" id="camadas">${[["metro","Transporte"],["ciclo","Ciclovias"],["vias","Vias principais"],["inund","Inundação"],["apac","APAC"]].map(([k,t])=>`<label class="chip"><input type="checkbox" data-k="${k}" checked> ${t}</label>`).join("")}</div>
   <div class="row"><button class="btn ghost" id="zIn" aria-label="Aproximar">+</button><button class="btn ghost" id="zOut" aria-label="Afastar">−</button><span class="note" style="padding:4px 8px">Arraste para mover</span></div><div class="bigmap" id="bigmap"></div><div id="resPino"></div>`;
   desenharMapaGrande();
   $("#irC").onclick=()=>{const m=$("#coord").value.match(/(-?\d+(?:\.\d+)?)\s*[,; ]\s*(-?\d+(?:\.\d+)?)/);if(!m)return toast("Use o formato -22.93, -43.17");
@@ -415,111 +486,142 @@ function abaMapa(el){
   if(pino)mostrarPino();
 }
 let vbM=null;
+function centroB(b){const r=b.r.reduce((m,x)=>x.length>m.length?x:m,b.r[0]);return[r.reduce((s,c)=>s+c[0],0)/r.length,r.reduce((s,c)=>s+c[1],0)/r.length]}
 function desenharMapaGrande(){
   const box=$("#bigmap");if(!box)return;const on=k=>{const i=document.querySelector(`#camadas input[data-k="${k}"]`);return!i||i.checked};
-  const aut=AUT.flatMap(b=>(b._amostras||(b._amostras=amostras(b))).map(P));const xs=aut.map(p=>p[0]),ys=aut.map(p=>p[1]);
-  if(!vbM){const pad=900;vbM=[Math.min(...xs)-pad,Math.min(...ys)-pad,Math.max(...xs)-Math.min(...xs)+2*pad,Math.max(...ys)-Math.min(...ys)+2*pad]}
+  const pts=AUT.flatMap(b=>b.r[0]).map(P);const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+  if(!vbM){const pad=300;vbM=[Math.min(...xs)-pad,Math.min(...ys)-pad,Math.max(...xs)-Math.min(...xs)+2*pad,Math.max(...ys)-Math.min(...ys)+2*pad]}
   const sw=vbM[2]/500,path=rs=>rs.map(r=>"M"+r.map(c=>P(c).map(v=>v.toFixed(0)).join(",")).join("L")+"Z").join(""),
     lin=ls=>ls.map(l=>"M"+l.map(c=>P(c).map(v=>v.toFixed(0)).join(",")).join("L")).join("");
-  let s=`<svg viewBox="${vbM.join(" ")}" id="svgM" role="img" aria-label="Mapa de Zona Sul e Méier">`;
+  let s=`<svg viewBox="${vbM.join(" ")}" id="svgM" role="img" aria-label="Mapa dos imóveis na Zona Sul e no Méier">`;
   for(const b of D.bairros)s+=`<path d="${path(b.r)}" fill="${b.aut?"var(--map-aut)":"var(--map-land)"}" stroke="var(--line)" stroke-width="${sw}" fill-rule="evenodd"><title>${esc(b.nome)}</title></path>`;
   if(on("inund"))s+=`<path d="${path(D.poli.inund_alta)}" fill="var(--bad)" opacity=".22"/><path d="${path(D.poli.inund_media)}" fill="var(--warn)" opacity=".15"/>`;
+  if(on("apac"))for(const a of D.apac)s+=`<path d="${path(a.r)}" fill="var(--gold)" fill-opacity=".08" stroke="var(--gold)" stroke-width="${sw}" stroke-dasharray="${sw*3} ${sw*2}"><title>${esc(a.n)}</title></path>`;
   if(on("vias"))s+=`<path d="${lin(D.linhas.vias)}" fill="none" stroke="var(--warn)" stroke-width="${sw*1.6}" opacity=".6"/>`;
   if(on("ciclo"))s+=`<path d="${lin(D.linhas.ciclovias)}" fill="none" stroke="var(--teal)" stroke-width="${sw*1.2}"/>`;
-  if(on("praca"))for(const o of D.pts.pracas){const[x,y]=P(o.c);s+=`<circle cx="${x}" cy="${y}" r="${sw*2}" fill="var(--good)"/>`}
-  if(on("metro"))for(const o of [...D.pts.metro,...D.pts.trem,...D.pts.vlt,...D.pts.brt]){const[x,y]=P(o.c);s+=`<rect x="${x-sw*3.5}" y="${y-sw*3.5}" width="${sw*7}" height="${sw*7}" fill="var(--ink)"><title>${esc(o.n)}</title></rect>`}
-  for(const b of AUT){const ps=b._amostras||(b._amostras=amostras(b)),p=P(ps[Math.floor(ps.length/2)]);s+=`<text x="${p[0]}" y="${p[1]}" font-size="${sw*11}" text-anchor="middle" fill="var(--ink)" font-family="Inter,sans-serif" font-weight="600" opacity=".8">${esc(b.nome)}</text>`}
-  if(pino){const[x,y]=P(pino);s+=`<circle cx="${x}" cy="${y}" r="${perfil.cultura.R}" fill="none" stroke="var(--ink)" stroke-dasharray="${sw*5} ${sw*4}" stroke-width="${sw}"/><circle cx="${x}" cy="${y}" r="${sw*6}" fill="var(--bad)" stroke="#fff" stroke-width="${sw*2}"/>`}
+  if(on("metro"))for(const o of TRANS){const[x,y]=P(o.c);s+=`<rect x="${x-sw*3.5}" y="${y-sw*3.5}" width="${sw*7}" height="${sw*7}" fill="var(--ink)"><title>${esc(o.n)}</title></rect>`}
+  for(const b of AUT){const p=P(centroB(b));s+=`<text x="${p[0]}" y="${p[1]}" font-size="${sw*11}" text-anchor="middle" fill="var(--ink)" font-family="Inter,sans-serif" font-weight="600" opacity=".7">${esc(b.nome)}</text>`}
+  const ims=baralhoTodos();
+  for(const c of ims){const[x,y]=P(c.c);s+=`<circle data-im="${esc(c.id)}" cx="${x}" cy="${y}" r="${sw*7}" fill="var(--gold)" stroke="var(--ink)" stroke-width="${sw*1.5}" style="cursor:pointer"><title>${esc(c.tipo+" · "+(c.end||""))}</title></circle>`}
+  if(pino){const[x,y]=P(pino);s+=`<circle cx="${x}" cy="${y}" r="1000" fill="none" stroke="var(--ink)" stroke-dasharray="${sw*5} ${sw*4}" stroke-width="${sw}"/><circle cx="${x}" cy="${y}" r="${sw*6}" fill="var(--bad)" stroke="#fff" stroke-width="${sw*2}"/>`}
   box.innerHTML=s+"</svg>";
   const svg=$("#svgM");let drag=null;
-  svg.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,vb:[...vbM],moved:false};svg.setPointerCapture(e.pointerId)});
+  svg.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,vb:[...vbM],moved:false,im:e.target.dataset&&e.target.dataset.im};svg.setPointerCapture(e.pointerId)});
   svg.addEventListener("pointermove",e=>{if(!drag)return;const k=vbM[2]/svg.clientWidth,dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>6)drag.moved=true;
     if(drag.moved){vbM[0]=drag.vb[0]-dx*k;vbM[1]=drag.vb[1]-dy*k;svg.setAttribute("viewBox",vbM.join(" "))}});
-  svg.addEventListener("pointerup",e=>{if(drag&&!drag.moved){const r=svg.getBoundingClientRect(),k=vbM[2]/r.width;
+  svg.addEventListener("pointerup",e=>{if(drag&&!drag.moved){
+    if(drag.im&&!escolhendo){const c=ims.find(x=>x.id===drag.im);pino=null;desenharMapaGrande();$("#resPino").innerHTML=`<div class="res"><div class="h"><span>${esc(c.tipo+" · "+(c.end||""))}</span><span>${c.preco!=null?brl(c.preco):"ver edital"}</span></div><div class="note">${esc([c.r.val,c.fonte,c.data].filter(Boolean).join(" · "))}${c.link?` · <a href="${esc(c.link)}" target="_blank" rel="noopener">anúncio</a>`:""}${votos[c.id]?" · já avaliado":""}</div></div>`;drag=null;return}
+    const r=svg.getBoundingClientRect(),k=vbM[2]/r.width;
     const x=vbM[0]+(e.clientX-r.left)*k,y=vbM[1]+(e.clientY-r.top)*k;pino=[x/KX,-y/KY];
     if(escolhendo){escolhendo=false;aba="add";pintarAbas();return}desenharMapaGrande();mostrarPino()}drag=null});
   svg.addEventListener("wheel",e=>{e.preventDefault();zoom(e.deltaY>0?1.2:1/1.2)},{passive:false});
 }
+function baralhoTodos(){return imoveis().filter(c=>c.c&&avaliar(c).ok).map(c=>({...c,r:avaliar(c)}))}
 function zoom(f){const cx=vbM[0]+vbM[2]/2,cy=vbM[1]+vbM[3]/2;vbM[2]*=f;vbM[3]*=f;vbM[0]=cx-vbM[2]/2;vbM[1]=cy-vbM[3]/2;desenharMapaGrande()}
 function mostrarPino(){
   const m=medir(pino),ns=notas(m),t=total(ns);
-  const lin=ITENS.map(it=>{const v=ns[it.id];return`<div class="m"><span><i class="dot ${corNota(v)}"></i>${it.label}</span><span>${v==null?"sem dado":v}</span></div>`}).join("");
-  $("#resPino").innerHTML=`<div class="res"><div class="h"><span>${m.bairro?esc(m.bairro):"Fora do município"}${m.b&&!m.b.aut?" · fora dos bairros escolhidos":""}</span><span>${t??"—"}/100</span></div>
-  <div class="grid">${linhasMetricas({m,notas:ns})}</div>
-  <div class="note">Estação mais próxima: ${esc(m.transNome||"—")} · Praça: ${esc(m.verdeNome||"—")} · Saúde: ${esc(m.saudeNome||"—")}${m.cultNomes.length?" · Cultura: "+esc(m.cultNomes.slice(0,4).join(", ")):""}</div>
-  <div class="note">Coordenadas ${pino[1].toFixed(5)}, ${pino[0].toFixed(5)} · limite de comunidade mais próximo: ${m.favela===0?"o ponto está dentro":fmt(m.favela)+" m"} (informativo, não entra na nota).</div></div>`;
+  $("#resPino").innerHTML=`<div class="res"><div class="h"><span>${m.bairro?esc(m.bairro):"Fora do município"}${m.b&&!m.b.aut?" · fora dos bairros autorizados":""}</span><span>${t??"—"}/100</span></div>
+  <div class="grid">${linhasArredores(m,ns)}</div>${blocoSeguranca(m)}${blocoPatrimonio(m)}
+  <div class="note">Estação: ${esc(m.transNome||"—")} · Praça: ${esc(m.verdeNome||"—")} · Mercado: ${esc(m.mercNome||"—")} · Polícia: ${esc(m.polNome||"—")} · Bombeiros: ${esc(m.bombNome||"—")}</div>
+  <div class="row"><button class="btn ghost" id="usarPino">Adicionar imóvel neste ponto</button></div></div>`;
+  $("#usarPino").onclick=()=>{aba="add";pintarAbas()};
 }
 function abaAdd(el){
-  const ult=store.get("rascunho",{});
-  el.innerHTML=`<p>Cole aqui um anúncio que você achou (portal, imobiliária pequena, Facebook, edital de leilão). O app confere o bairro pelo limite oficial e o orçamento, e põe o imóvel no baralho certo. Nada é preenchido por suposição.</p>
+  const ult=store.get("rascunho2",{});
+  el.innerHTML=`<p>Achou um imóvel à venda em portal, imobiliária pequena, Facebook, Instagram, YouTube ou edital de leilão? Cole os dados. O app confere o bairro pelo limite oficial e o orçamento, e calcula os arredores a partir do ponto. Nada é preenchido por suposição.</p>
   <form class="add" id="fAdd">
-   <label>Tipo<select id="a_mod"><option value="compra">Compra para morar</option><option value="aluguel">Aluguel</option><option value="leilao">Leilão ou revenda</option></select></label>
+   <label>Tipo de venda<select id="a_mod"><option value="compra">Venda direta</option><option value="leilao">Leilão</option></select></label>
+   <label>Origem<select id="a_orig"><option value="">—</option>${["Portal","Imobiliária","Corretor","Facebook","Instagram","YouTube","OLX","Caixa","Banco","Leilão judicial","Outro"].map(o=>`<option>${o}</option>`).join("")}</select></label>
+   <label>Imóvel<input id="a_tipo" placeholder="Apartamento, casa, sala…" list="lt"></label><datalist id="lt">${["Apartamento","Casa","Cobertura","Sala comercial","Loja","Terreno"].map(o=>`<option value="${o}">`).join("")}</datalist>
+   <label>Uso<select id="a_res"><option value="s">Residencial</option><option value="n">Comercial</option></select></label>
    <label>Bairro anunciado<input id="a_bairro" required list="lb"></label>
    <datalist id="lb">${D.bairros.map(b=>`<option value="${esc(b.nome)}">`).join("")}</datalist>
-   <label class="full">Título ou endereço<input id="a_tit" placeholder="Rua, número, referência"></label>
+   <label>Endereço<input id="a_tit" placeholder="Rua, número"></label>
    <label class="full">Link do anúncio<input id="a_link" type="url" placeholder="https://"></label>
    <label class="full">Local (lat, lon)<span class="row"><input id="a_c" placeholder="-22.93, -43.18" style="flex:1" value="${pino?pino[1].toFixed(5)+", "+pino[0].toFixed(5):""}"><button type="button" class="btn ghost" id="a_map">Escolher no mapa</button></span></label>
    <label><span id="l_preco">Preço (R$)</span><input id="a_preco" type="number" min="0" required></label>
+   <label>Avaliação (se houver)<input id="a_aval" type="number" min="0"></label>
    <label>Área privativa (m²)<input id="a_area" type="number" min="0"></label>
+   <label>Quartos<input id="a_q" type="number" min="0"></label>
    <label>Condomínio/mês<input id="a_cond" type="number" min="0"></label>
    <label>IPTU/mês<input id="a_iptu" type="number" min="0"></label>
-   <label>Quartos<input id="a_q" type="number" min="0"></label>
+   <label>Data do leilão<input id="a_data" placeholder="dd/mm/aa hh:mm"></label>
    <label>Dependência<select id="a_dep"><option value="">Não informado</option><option value="s">Sim</option><option value="n">Não</option></select></label>
    <label class="full">Por que vale passar do orçamento ideal? (vista, terraço, metragem…)<input id="a_just"></label>
    <label class="full">Contato como está no anúncio (imobiliária, corretor, telefone, CRECI)<input id="a_cont"></label>
-   <fieldset class="full" id="fsLeilao" style="border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px" hidden>
-     <legend style="font-size:.78rem;color:var(--muted)">Revenda</legend>
-     <label>Venda estimada (R$)<input id="a_venda" type="number" min="0"></label>
-     <label>Reforma (R$/m²)<input id="a_ref" type="number" min="0"></label>
-     <label>Dívidas (condomínio, IPTU)<input id="a_div" type="number" min="0"></label>
-     <label>Desocupação e advogado<input id="a_des" type="number" min="0"></label>
-   </fieldset>
    <div class="full row"><button class="btn" type="submit">Avaliar e adicionar</button></div>
   </form><div id="resAdd"></div>
-  <h4>Seus anúncios (${meus.length})</h4>${meus.map(a=>{const r=avaliar(a);return`<div class="res"><div class="h"><span>${esc(a.titulo||a.bairro)}</span><span style="color:var(--${r.ok?"good":"bad"})">${r.ok?"no baralho":"recusado"}</span></div><div class="note">${esc([...r.motivos,...r.pend].join(". ")||"Dentro das regras")}</div><div class="row"><button class="btn ghost" data-del="${a.id}">Remover</button></div></div>`}).join("")}
+  <h4>Seus imóveis (${meus.length})</h4>${meus.map(a=>{const r=avaliar(a);return`<div class="res"><div class="h"><span>${esc(a.titulo||a.bairro)}</span><span style="color:var(--${r.ok?"good":"bad"})">${r.ok?"no baralho":"recusado"}</span></div><div class="note">${esc([...r.motivos,...r.pend].join(". ")||"Dentro das regras")}</div><div class="row"><button class="btn ghost" data-del="${a.id}">Remover</button></div></div>`}).join("")}
   <div class="row"><button class="btn ghost" id="exp">Copiar meus dados (JSON)</button></div><p class="note">Os dados ficam só neste navegador. Use "Copiar" para levar ao banco SQLite do projeto (scripts/importar_app.py).</p>`;
-  const mod=$("#a_mod");const sync=()=>{$("#fsLeilao").hidden=mod.value!=="leilao";$("#l_preco").textContent=mod.value==="aluguel"?"Aluguel/mês (R$)":mod.value==="leilao"?"Lance (R$)":"Preço (R$)"};
-  mod.onchange=sync;
+  const mod=$("#a_mod");const sync=()=>{$("#l_preco").textContent=mod.value==="leilao"?"Lance inicial (R$)":"Preço (R$)"};mod.onchange=sync;
   for(const[k,v]of Object.entries(ult)){const i=$("#"+k);if(i&&k!=="a_c"&&!i.value)i.value=v}sync();
-  el.querySelectorAll("input,select").forEach(i=>i.addEventListener("input",()=>{const r={};el.querySelectorAll("form input,form select").forEach(x=>r[x.id]=x.value);store.set("rascunho",r)}));
+  el.querySelectorAll("input,select").forEach(i=>i.addEventListener("input",()=>{const r={};el.querySelectorAll("form input,form select").forEach(x=>r[x.id]=x.value);store.set("rascunho2",r)}));
   $("#a_map").onclick=()=>{escolhendo=true;aba="mapa";pintarAbas();toast("Toque no local do imóvel")};
-  el.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{meus=meus.filter(a=>a.id!==b.dataset.del);store.set("meus",meus);pintarAbas()});
-  $("#exp").onclick=()=>{const t=JSON.stringify({meus,votos,perfil},null,1);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Copiado"),()=>{$("#resAdd").innerHTML=`<textarea class="inp" rows="6">${esc(t)}</textarea>`})};
+  el.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{meus=meus.filter(a=>a.id!==b.dataset.del);store.set("meus2",meus);pintarAbas()});
+  $("#exp").onclick=()=>{const t=JSON.stringify({meus,votos,perfil,vendas},null,1);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Copiado"),()=>{$("#resAdd").innerHTML=`<textarea class="inp" rows="6">${esc(t)}</textarea>`})};
   $("#fAdd").onsubmit=e=>{e.preventDefault();const n=id=>{const v=$("#"+id).value;return v===""?null:+v};
     const cm=$("#a_c").value.match(/(-?\d+(?:\.\d+)?)\s*[,; ]\s*(-?\d+(?:\.\d+)?)/);let c=null;if(cm){let a=+cm[1],b=+cm[2];if(a<-40)[a,b]=[b,a];c=[b,a]}
-    const a={id:String(Date.now()),mod:mod.value,bairro:$("#a_bairro").value.trim(),titulo:$("#a_tit").value.trim(),link:$("#a_link").value.trim(),c,
-      preco:n("a_preco"),area:n("a_area"),cond:n("a_cond"),iptu:n("a_iptu"),quartos:n("a_q"),dep:$("#a_dep").value||null,just:$("#a_just").value.trim(),
-      contato:$("#a_cont").value.trim(),venda:n("a_venda"),reforma:n("a_ref"),dividas:n("a_div"),desocup:n("a_des"),custoMes:(n("a_cond")||0)+(n("a_iptu")||0),criado:new Date().toISOString()};
-    const r=avaliar(a);meus.push(a);store.set("meus",meus);store.set("rascunho",{});
-    $("#resAdd").innerHTML=`<div class="res"><div class="h"><span>${r.ok?"Adicionado ao baralho "+(a.mod==="leilao"?"Revender":"Morar"):"Recusado pelas regras"}</span></div><div class="note">${esc([...r.motivos,...r.pend].join(". ")||"Dentro do orçamento ideal")}</div></div>`;
+    const a={id:String(Date.now()),mod:mod.value,origem:$("#a_orig").value,tipoImovel:$("#a_tipo").value.trim()||null,residencial:$("#a_res").value,
+      bairro:$("#a_bairro").value.trim(),titulo:$("#a_tit").value.trim(),link:$("#a_link").value.trim(),c,
+      preco:n("a_preco"),avaliacao:n("a_aval"),area:n("a_area"),cond:n("a_cond"),iptu:n("a_iptu"),quartos:n("a_q"),data:$("#a_data").value.trim()||null,
+      dep:$("#a_dep").value||null,just:$("#a_just").value.trim(),contato:$("#a_cont").value.trim(),criado:new Date().toISOString()};
+    const r=avaliar(a);meus.push(a);store.set("meus2",meus);store.set("rascunho2",{});
+    $("#resAdd").innerHTML=`<div class="res"><div class="h"><span>${r.ok?"Adicionado ao baralho":"Recusado pelas regras"}</span></div><div class="note">${esc([...r.motivos,...r.pend].join(". ")||"Dentro do orçamento ideal")}</div></div>`;
     toast(r.ok?"Imóvel adicionado":"Imóvel recusado; motivo abaixo")};
 }
 function abaMatches(el){
   const vs=Object.entries(votos),sim=vs.filter(([,v])=>v.v!=="no"),nao=vs.filter(([,v])=>v.v==="no");
   const media=(arr,k)=>{const x=arr.map(([,v])=>v.feats[k]).filter(y=>y!=null);return x.length?x.reduce((a,c)=>a+c,0)/x.length:null};
   const dif=ITENS.map(it=>({it,d:sim.length&&nao.length?(media(sim,it.id)??0)-(media(nao,it.id)??0):null})).filter(x=>x.d!=null).sort((a,b)=>b.d-a.d);
-  el.innerHTML=`<p>${sim.length} gostei ou favorito, ${nao.length} não.</p>`+
-   (dif.length?`<h4>O que suas escolhas indicam</h4><p class="note">Diferença média de nota entre o que você aprovou e o que recusou. Barras à direita: você parece valorizar.</p>`+
+  el.innerHTML=`<p>${sim.length} para visitar ou favoritos, ${nao.length} descartados.</p>`+
+   `<h4>Para visitar</h4>${sim.sort((a,b)=>b[1].t-a[1].t).map(([id,v])=>`<div class="res"><div class="h"><span>${v.v==="fav"?"★ ":""}${esc(v.nome)}</span><span>${v.preco!=null?brl(v.preco):"edital"}</span></div><div class="note">${esc([v.bairro,v.tipo].filter(Boolean).join(" · "))}${v.link?` · <a href="${esc(v.link)}" target="_blank" rel="noopener">anúncio</a>`:""}</div></div>`).join("")||'<p class="note">Nenhum ainda.</p>'}`+
+   (dif.length?`<h4>O que suas escolhas indicam</h4><p class="note">Diferença média de nota do entorno entre o que você aprovou e o que descartou. Barras à direita: você parece valorizar.</p>`+
     dif.map(({it,d})=>`<div class="m"><span>${it.label}</span><span>${d>0?"+":""}${Math.round(d)}</span></div><div class="bar"><i style="width:${Math.min(100,Math.abs(d))}%;background:var(--${d>0?"good":"bad"});margin-left:${d>0?0:"auto"}"></i></div>`).join("")+
-    `<div class="row"><button class="btn" id="aplica">Ajustar meus pesos com isso</button></div>`:`<p class="note">Avalie pelo menos um cartão com "gostei" e um com "não" para o app aprender suas preferências.</p>`)+
-   `<h4>Aprovados</h4>${sim.sort((a,b)=>b[1].t-a[1].t).map(([id,v])=>`<div class="res"><div class="h"><span>${v.v==="fav"?"★ ":""}${esc(v.nome)}</span><span>${v.total??"—"}</span></div><div class="note">${esc(v.tipo)}</div></div>`).join("")||'<p class="note">Nenhum ainda.</p>'}
-   <div class="row"><button class="btn ghost" id="zera">Recomeçar avaliações</button></div>`;
-  const ap=$("#aplica");if(ap)ap.onclick=()=>{for(const{it,d}of dif){if(d>15)perfil[it.id].w=Math.min(5,perfil[it.id].w+1);if(d<-15)perfil[it.id].w=Math.max(0,perfil[it.id].w-1)}salvarPerfil();toast("Pesos ajustados");aba="perfil";pintarAbas()};
-  $("#zera").onclick=()=>{votos={};store.set("votos",votos);pintarAbas()};
+    `<div class="row"><button class="btn" id="aplica">Ajustar meus pesos com isso</button></div>`:`<p class="note">Avalie pelo menos um imóvel com "visitar" e um com "não" para o app aprender suas preferências.</p>`)+
+   `<div class="row"><button class="btn ghost" id="zera">Recomeçar avaliações</button></div>`;
+  const ap=$("#aplica");if(ap)ap.onclick=()=>{for(const{it,d}of dif){if(d>15)perfil[it.id].w=Math.min(5,perfil[it.id].w+1);if(d<-15)perfil[it.id].w=Math.max(0,perfil[it.id].w-1)}store.set("perfil",perfil);toast("Pesos ajustados");aba="perfil";pintarAbas()};
+  $("#zera").onclick=()=>{votos={};store.set("votos2",votos);pintarAbas()};
+}
+function graficoIVGR(){
+  const s=D.ivgr.serie,ult=s[s.length-1],ini=s.findIndex(([d])=>+d.slice(3)===+ult[0].slice(3)-20&&d.slice(0,2)===ult[0].slice(0,2));
+  const xs=s.slice(Math.max(0,ini)),W=600,H=180,pad=34,mn=Math.min(...xs.map(x=>x[1])),mx=Math.max(...xs.map(x=>x[1]));
+  const X=i=>pad+(W-pad-8)*i/(xs.length-1),Y=v=>H-22-(H-34)*(v-mn)/(mx-mn);
+  const d="M"+xs.map(([,v],i)=>X(i).toFixed(1)+","+Y(v).toFixed(1)).join("L");
+  const anos=xs.map(([d],i)=>[d,i]).filter(([d])=>d.startsWith("01/")&&+d.slice(3)%5===1);
+  const var20=ult[1]/xs[0][1]-1;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="IVG-R de ${xs[0][0]} a ${ult[0]}: alta de ${pct(var20,0)}" style="width:100%;height:auto">
+   <line x1="${pad}" x2="${W-8}" y1="${H-22}" y2="${H-22}" stroke="var(--line)"/>
+   ${anos.map(([d,i])=>`<text x="${X(i)}" y="${H-6}" font-size="11" text-anchor="middle" fill="var(--muted)">${d.slice(3)}</text>`).join("")}
+   <text x="${pad-4}" y="${Y(mx)+4}" font-size="11" text-anchor="end" fill="var(--muted)">${Math.round(mx)}</text><text x="${pad-4}" y="${Y(mn)+4}" font-size="11" text-anchor="end" fill="var(--muted)">${Math.round(mn)}</text>
+   <path d="${d}" fill="none" stroke="var(--teal)" stroke-width="2.2"/><circle cx="${X(xs.length-1)}" cy="${Y(ult[1])}" r="4" fill="var(--teal)"/></svg>
+   <p class="note">IVG-R (Banco Central): ${xs[0][0]} = ${xs[0][1].toFixed(0)} → ${ult[0]} = ${ult[1].toFixed(0)} (${pct(var20,0)} em 20 anos). Mediana das avaliações de imóveis dados em garantia de financiamento, Brasil inteiro, sem descontar inflação. Mostra tendência, não o preço de um imóvel.</p>`;
+}
+function abaMercado(el){
+  const porB={};for(const f of D.fii)(porB[f.bairro]=porB[f.bairro]||[]).push(f);
+  const mov=(k,t)=>D.fii_mov[k].length?`<h4>${t}</h4><div class="tbl"><table><thead><tr><th>Imóvel</th><th>Bairro</th><th>Área m²</th><th>Ref.</th></tr></thead><tbody>${D.fii_mov[k].map(x=>`<tr><td>${esc(x.nome)}</td><td>${esc(x.bairro)}</td><td class="num">${fmt(+x.area)}</td><td class="num">${esc(x.ref)}</td></tr>`).join("")}</tbody></table></div>`:"";
+  el.innerHTML=`<h4>Tendência de preço: 20 anos</h4>${graficoIVGR()}
+  <h4>Fundos imobiliários nos seus bairros</h4><p class="note">Imóveis declarados pelos FIIs à CVM (informe trimestral ${esc(D.fii_fonte.match(/\d{4}/)[0])}), geocodificados e conferidos pelo limite oficial do bairro. Vacância alta em escritório e loja é sinal de oferta sobrando no entorno.</p>
+  ${(()=>{const v=D.fii.filter(f=>/venda/i.test(f.classe));return v.length?`<div class="flag"><b>${v.length} unidades de fundos estão classificadas como "para venda"</b> (${esc([...new Set(v.map(f=>f.bairro))].join(", "))}). O informe não traz preço nem contato: procure a gestora do fundo.</div>`:""})()}
+  <div class="tbl"><table><thead><tr><th>Imóvel do fundo</th><th>Bairro</th><th>Área m²</th><th>Vacância</th></tr></thead><tbody>${Object.keys(porB).sort().flatMap(b=>porB[b]).sort((a,b)=>/venda/i.test(b.classe)-/venda/i.test(a.classe)).map(f=>`<tr><td>${esc(f.nome)}<br><small style="color:var(--muted)">${esc(f.classe)}</small></td><td>${esc(f.bairro)}</td><td class="num">${fmt(+f.area)}</td><td class="num">${f.vacancia===""||f.vacancia==null?"—":pct(+f.vacancia,0)}</td></tr>`).join("")}</tbody></table></div>
+  ${mov("aquisicoes","Compras recentes de fundos")}${mov("alienacoes","Vendas recentes de fundos")}
+  <h4>Onde mais garimpar</h4><div class="pend">${PENDENTES.map(([t,d])=>`<div><b>${t}</b>${d}</div>`).join("")}</div>`;
 }
 function abaFontes(el){
-  const man=D.manifesto;
-  el.innerHTML=`<h4>1 km ou 5 km?</h4><p>Nenhum raio único serve. O que você usa a pé pede um raio curto. O que vem de carro ou viatura tolera um raio maior. E o que incomoda (barulho, bloco, inundação) pede distância mínima, não máxima.</p>
+  const man=D.manifesto,ex=D.execucao||{};
+  el.innerHTML=`<h4>Última coleta de imóveis</h4><div class="tbl"><table><thead><tr><th>Fonte</th><th>Situação</th></tr></thead><tbody>${Object.entries(ex.fontes||{}).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.consultada?"consultada"+(v.anuncios!=null?" · "+v.anuncios+" imóveis":""):"não consultada"+(v.erro?" ("+esc(v.erro)+")":"")+(v.obs?" · "+esc(v.obs):"")}</td></tr>`).join("")}</tbody></table></div>
+  <p class="note">Sites com bloqueio anti-robô não são contornados. Nos sites permitidos pelo robots.txt, o coletor faz uma página por vez com pausas de 8 a 20 segundos, como uma pessoa.</p>
+  <h4>1 km ou 5 km?</h4><p>Nenhum raio único serve. O que você usa a pé pede raio curto; o que vem de viatura tolera raio maior; o que incomoda (barulho, bloco, inundação) pede distância mínima.</p>
   <div class="tbl"><table><thead><tr><th>Item</th><th>Raio sugerido</th><th>Por quê</th></tr></thead><tbody>
   <tr><td>Metrô, trem, VLT, BRT</td><td class="num">500–800 m</td><td>Até 10 min a pé. Cidade de 15 minutos [3][4].</td></tr>
   <tr><td>Praça, parque, verde</td><td class="num">300 m</td><td>Referência de 300 m em Londres [1]. Na Suécia, o efeito mais forte foi a 50 m [2]. No País de Gales, cada 360 m a mais até o verde elevou em 5% o risco de transtorno mental comum [5].</td></tr>
-  <tr><td>Cultura, restaurantes, comércio</td><td class="num">1 km</td><td>Cerca de 12–15 min a pé [3][4].</td></tr>
+  <tr><td>Mercado</td><td class="num">500 m</td><td>Compra de rotina a pé [3].</td></tr>
+  <tr><td>Cultura, restaurantes</td><td class="num">1 km</td><td>Cerca de 12–15 min a pé [3][4].</td></tr>
   <tr><td>Saúde básica, escola</td><td class="num">800 m–1 km</td><td>Serviço de rotina feito a pé [3].</td></tr>
-  <tr><td>Hospital, polícia, bombeiros</td><td class="num">3–5 km</td><td>O que importa é o tempo de resposta de viatura.</td></tr>
-  <tr><td>Via principal (ruído)</td><td class="num">mín. 100–200 m</td><td>Ruído de tráfego noturno piora o sono [6][7]. Ter um lado silencioso protege [8].</td></tr>
-  <tr><td>Blocos de Carnaval, eventos</td><td class="num">mín. 300 m</td><td>Proposta do app (bloqueio e barulho temporários). Sem estudo específico.</td></tr>
+  <tr><td>Polícia, bombeiros</td><td class="num">3–5 km</td><td>O que importa é o tempo de resposta de viatura.</td></tr>
+  <tr><td>Via principal, bares (ruído)</td><td class="num">mín. 100–200 m</td><td>Ruído noturno piora o sono [6][7]. Ter um lado silencioso protege [8].</td></tr>
+  <tr><td>Blocos de Carnaval</td><td class="num">mín. 300 m</td><td>Proposta do app. Sem estudo específico.</td></tr>
   </tbody></table></div>
-  <h4>Estudos</h4><ol class="src">
+  <h4>Estudos</h4><h4>Estudos</h4><ol class="src">
   <li><a href="https://consensus.app/papers/details/w:47d1658c-25cf-4e4d-8199-358af454b0f9/?utm_source=claude_desktop" target="_blank" rel="noopener">A spatial analysis of proximate greenspace and mental wellbeing in London</a>. Houlden et al., 2019, Applied Geography.</li>
   <li><a href="https://consensus.app/papers/details/w:4ec67d80-9e18-43ce-9ce1-4fa577738a05/?utm_source=claude_desktop" target="_blank" rel="noopener">Residential Greenspace Is Associated with Lower Levels of Depressive and Burnout Symptoms…</a>. Klein et al., 2022, IJERPH.</li>
   <li><a href="https://consensus.app/papers/details/w:7a063428-4f86-42ad-a4a9-88239e2e76d6/?utm_source=claude_desktop" target="_blank" rel="noopener">From urban planning techniques to 15-minute neighbourhoods</a>. Caselli, 2021.</li>
@@ -530,19 +632,17 @@ function abaFontes(el){
   <li><a href="https://consensus.app/papers/details/w:308c6e89-d0f5-4dba-9835-8b9364f9ca8c/?utm_source=claude_desktop" target="_blank" rel="noopener">Road traffic noise and annoyance, an increasing environmental health problem</a>. Bluhm et al., 2004, Noise & Health.</li>
   <li><a href="https://consensus.app/papers/details/w:a2ce7ddd-9262-4028-82e1-035684e6557b/?utm_source=claude_desktop" target="_blank" rel="noopener">CityTime: redefining the 15-minute city (com estudo de caso no Rio de Janeiro)</a>. Biraghi et al., 2025, Urban Science.</li>
   </ol>
-  <h4>Dados oficiais usados</h4><p class="note">Coletados em ${new Date(man.executado_em).toLocaleString("pt-BR")} no servidor de mapas da Prefeitura do Rio (IPP/SIURB).</p>
-  <div class="tbl"><table><thead><tr><th>Camada</th><th>Itens</th><th>Fonte</th></tr></thead><tbody>${Object.entries(man.camadas).map(([k,v])=>`<tr><td>${esc(v.descricao)}</td><td class="num">${v.ok?v.n:"falhou"}</td><td class="src"><a href="${esc(v.fonte)}" target="_blank" rel="noopener">${esc(v.fonte.replace("https://pgeo3.rio.rj.gov.br/arcgis/rest/services/",""))}</a></td></tr>`).join("")}</tbody></table></div>
-  <h4>Pendências e limites</h4><div class="pend">${PENDENTES.map(([t,d])=>`<div><b>${t}</b>${d}</div>`).join("")}</div>
-  <p class="note">Notas de 0 a 100 são comparações entre locais, segundo os seus pesos. Não são avaliação imobiliária nem garantia de segurança.</p>`;
+  <h4>Dados oficiais usados</h4><div class="tbl"><table><thead><tr><th>Camada</th><th>Itens</th><th>Fonte</th></tr></thead><tbody>${Object.entries(man.camadas).map(([k,v])=>`<tr><td>${esc(v.descricao)}</td><td class="num">${v.ok?v.n:"falhou"}</td><td class="src"><a href="${esc(v.fonte)}" target="_blank" rel="noopener">${esc(v.fonte.replace("https://pgeo3.rio.rj.gov.br/arcgis/rest/services/","Prefeitura: ").slice(0,70))}</a></td></tr>`).join("")}</tbody></table></div>
+  <p class="note">Notas de 0 a 100 comparam imóveis segundo os seus pesos. Não são avaliação imobiliária nem garantia de segurança.</p>`;
 }
 
 /* ---------- Início ---------- */
-function setModo(m){modo=m;store.set("modo",m);$("#mMorar").setAttribute("aria-pressed",m==="morar");$("#mRevender").setAttribute("aria-pressed",m==="revender");render()}
-$("#mMorar").onclick=()=>setModo("morar");$("#mRevender").onclick=()=>setModo("revender");
+function setModo(m){modo=m;store.set("modo2",m);$("#mMorar").setAttribute("aria-pressed",m==="morar");$("#mInvestir").setAttribute("aria-pressed",m==="investir");render()}
+$("#mMorar").onclick=()=>setModo("morar");$("#mInvestir").onclick=()=>setModo("investir");
 $("#bNo").onclick=()=>votar("no");$("#bYes").onclick=()=>votar("yes");$("#bFav").onclick=()=>votar("fav");
 $("#fab").onclick=()=>abrir();$("#close").onclick=fechar;$("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")fechar()});
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){aba=b.dataset.t;pintarAbas()}});
-document.addEventListener("keydown",e=>{if(!$("#sheet").hidden){if(e.key==="Escape")fechar();return}if(e.key==="ArrowLeft")votar("no");if(e.key==="ArrowRight")votar("yes")});
-fetch("dados.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{D=d;AUT=D.bairros.filter(b=>b.aut);rankBairro();setModo(modo)})
+document.addEventListener("keydown",e=>{if(!$("#sheet").hidden){if(e.key==="Escape")fechar();return}if(e.target.closest&&e.target.closest("input"))return;if(e.key==="ArrowLeft")votar("no");if(e.key==="ArrowRight")votar("yes")});
+fetch("dados.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{D=d;AUT=D.bairros.filter(b=>b.aut);TRANS=[...D.pts.metro,...D.pts.trem,...D.pts.vlt,...D.pts.brt];rankBairro();setModo(modo)})
  .catch(e=>{$("#sub").textContent="Não consegui carregar os dados ("+e.message+"). Recarregue a página."});
 </script>

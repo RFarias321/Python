@@ -1,0 +1,281 @@
+{
+ "execucao": {
+  "inicio": "2026-12-04T04:34:50+00:00",
+  "fontes": {
+   "Portal Zuk": {
+    "consultada": true,
+    "anuncios": 3
+   },
+   "Prefeitura (SMDE)": {
+    "consultada": true
+   },
+   "Caixa (planilha)": {
+    "consultada": false,
+    "anuncios": 0,
+    "obs": "coloque a planilha baixada em data/caixa/"
+   },
+   "YouTube": {
+    "consultada": false,
+    "erro": "HTTP Error 400: Bad Request"
+   }
+  },
+  "erros": [],
+  "fim": "2026-12-04T04:35:36+00:00",
+  "total": 7
+ },
+ "imoveis": [
+  {
+   "url": "https://www.portalzuk.com.br/imovel/rj/rio-de-janeiro/catete/rua-do-catete-214/38428-240560",
+   "fonte": "Portal Zuk",
+   "codigo": "38428-240560",
+   "titulo": "Leilão de Loja - Catete - Rio de Janeiro/RJ cod: 240560 | Zuk",
+   "bairro_anunciado": "Catete",
+   "tipo": "Loja",
+   "residencial": false,
+   "logradouro": "Rua Do Catete",
+   "numero": 214,
+   "preco": 132001.0,
+   "data_leilao": "14/12/26 13h03",
+   "area": null,
+   "tipo_area": "área privativa",
+   "quartos": null,
+   "vagas": null,
+   "ocupacao": "Desocupado",
+   "contato": {
+    "leiloeiro": "Portal Zuk",
+    "telefone": null,
+    "link": "https://www.portalzuk.com.br/imovel/rj/rio-de-janeiro/catete/rua-do-catete-214/38428-240560"
+   },
+   "modalidade": "leilao",
+   "lon": -43.177028,
+   "lat": -22.927945,
+   "geocod": {
+    "lon": -43.177028,
+    "lat": -22.927945,
+    "logradouro": "RUA DO CATETE",
+    "numero": 214,
+    "cep": 22220001,
+    "localidade": "GLORIA",
+    "exato": true,
+    "fonte": "IBGE CNEFE 2022"
+   },
+   "bairro_validado": "Catete",
+   "no_alvo": true,
+   "regras": {
+    "aceito": true,
+    "faixa": "ideal",
+    "motivos": [],
+    "pendencias": []
+   },
+   "eventos": [
+    "novo_imovel"
+   ]
+  },
+  {
+   "url": "https://www.portalzuk.com.br/imovel/rj/rio-de-janeiro/copacabana/avenida-nossa-senhora-de-copacabana-748/38365-239981",
+   "fonte": "Portal Zuk",
+   "codigo": "38365-239981",
+   "titulo": "Leilão de Apartamento - Copacabana - Rio de Janeiro/RJ cod: 239981 | Zuk",
+   "bairro_anunciado": "Copacabana",
+   "tipo": "Apartamento",
+   "residencial": true,
+   "logradouro": "Avenida Nossa Senhora De Copacabana",
+   "numero": 748,
+   "preco": 515000.0,
+   "data_leilao": "14/12/26 11h00",
+   "area": 108.0,
+   "tipo_area": "Área edificada",
+   "quartos": null,
+   "vagas": null,
+   "ocupacao": null,
+   "contato": {
+    "leiloeiro": "Portal Zuk",
+    "telefone": null,
+    "link": "https://www.portalzuk.com.br/imovel/rj/rio-de-janeiro/copacabana/avenida-nossa-senhora-de-copacabana-748/38365-239981"
+   },
+   "modalidade": "leilao",
+   "lon": -43.187306,
+   "lat": -22.971921,
+   "geocod": {
+    "lon": -43.187306,
+    "lat": -22.971921,
+    "logradouro": "AVENIDA NOSSA SENHORA DE COPACABANA",
+    "numero": 723,
+    "cep": 22050002,
+    "localidade": "COPACABANA",
+    "exato": false,
+    "fonte": "IBGE CNEFE 2022"
+   },
+   "bairro_validado": "Copacabana",
+   "no_alvo": true,
+   "regras": {
+    "aceito": true,
+    "faixa": "ideal",
+    "motivos": [],
+    "pendencias": []
+   },
+   "eventos": [
+    "novo_imovel"
+   ]
+  },
+  {
+   "url": "https://www.portalzuk.com.br/imovel/rj/rio-de-janeiro/meier/rua-silva-rabelo-57/38428-240581",
+   "fonte": "Portal Zuk",
+   "codigo": "38428-240581",
+   "titulo": "Leilão de Sala Comercial - Méier - Rio de Janeiro/RJ cod: 240581 | Zuk",
+   "bairro_anunciado": "Meier",
+   "tipo": "Sala Comercial",
+   "residencial": false,
+   "logradouro": "Rua Silva Rabelo",
+   "numero": 57,
+   "preco": 160000.0,
+   "data_leilao": "14/12/26 13h13",
+   "area": null,
+   "tipo_area": "área construída",
+   "quartos": null,
+   "vagas": null,
+   "ocupacao": null,
+   "contato": {
+    "leiloeiro": "Portal Zuk",
+    "telefone": null,
+    "link": "https://www.portalzuk.com.br/imovel/rj/rio-de-janeiro/meier/rua-silva-rabelo-57/38428-240581"
+   },
+   "modalidade": "leilao",
+   "lon": -43.28092,
+   "lat": -22.900353,
+   "geocod": {
+    "lon": -43.28092,
+    "lat": -22.900353,
+    "logradouro": "RUA SILVA RABELO",
+    "numero": 57,
+    "cep": 20735080,
+    "localidade": "MEIER",
+    "exato": true,
+    "fonte": "IBGE CNEFE 2022"
+   },
+   "bairro_validado": "Méier",
+   "no_alvo": true,
+   "regras": {
+    "aceito": true,
+    "faixa": "ideal",
+    "motivos": [],
+    "pendencias": []
+   },
+   "eventos": [
+    "novo_imovel"
+   ]
+  },
+  {
+   "fonte": "Prefeitura do Rio (SMDE)",
+   "codigo": "SMDE-1",
+   "url": null,
+   "titulo": "Rua Voluntários da Pátria, nº 169",
+   "bairro_anunciado": "Botafogo",
+   "lon": -43.187209869006125,
+   "lat": -22.952594600204687,
+   "preco": null,
+   "area": null,
+   "tipo": "especial",
+   "residencial": null,
+   "ocupacao": "NI",
+   "contato": {
+    "orgao": "Secretaria Municipal de Desenvolvimento Econômico (SMDE)"
+   },
+   "modalidade": "alienacao",
+   "bairro_validado": "Botafogo",
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "Prefeitura do Rio (SMDE)",
+   "codigo": "SMDE-9",
+   "url": null,
+   "titulo": "Rua Pinheiro Machado, nº 30",
+   "bairro_anunciado": "Laranjeiras",
+   "lon": -43.18469021321178,
+   "lat": -22.934437631831166,
+   "preco": null,
+   "area": null,
+   "tipo": "execução de p.a.",
+   "residencial": null,
+   "ocupacao": "sim",
+   "contato": {
+    "orgao": "Secretaria Municipal de Desenvolvimento Econômico (SMDE)"
+   },
+   "modalidade": "alienacao",
+   "bairro_validado": "Laranjeiras",
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "Prefeitura do Rio (SMDE)",
+   "codigo": "SMDE-19",
+   "url": null,
+   "titulo": "Rua Dona Mariana, nº 48",
+   "bairro_anunciado": "Botafogo",
+   "lon": -43.18942349303766,
+   "lat": -22.951148661188473,
+   "preco": null,
+   "area": null,
+   "tipo": "especial",
+   "residencial": null,
+   "ocupacao": "NI",
+   "contato": {
+    "orgao": "Secretaria Municipal de Desenvolvimento Econômico (SMDE)"
+   },
+   "modalidade": "alienacao",
+   "bairro_validado": "Botafogo",
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  },
+  {
+   "fonte": "Prefeitura do Rio (SMDE)",
+   "codigo": "SMDE-12",
+   "url": null,
+   "titulo": "Rua Jardim Botânico, nº 51",
+   "bairro_anunciado": "Jardim Botânico",
+   "lon": -43.20440730214525,
+   "lat": -22.960288701494033,
+   "preco": null,
+   "area": 244.82,
+   "tipo": "Nao Informado",
+   "residencial": null,
+   "ocupacao": "sim",
+   "contato": {
+    "orgao": "Secretaria Municipal de Desenvolvimento Econômico (SMDE)"
+   },
+   "modalidade": "alienacao",
+   "bairro_validado": "Jardim Botânico",
+   "no_alvo": true,
+   "regras": {
+    "aceito": null,
+    "faixa": null,
+    "motivos": [
+     "preço não publicado na fonte"
+    ],
+    "pendencias": []
+   }
+  }
+ ]
+}

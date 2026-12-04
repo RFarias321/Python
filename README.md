@@ -1,8 +1,11 @@
 # Garimpo Imobiliário
 
-App de "match" para achar o endereço certo para **morar** ou para **revender**, na Zona Sul do Rio e no Méier.
-Você arrasta cartões (gostei / não / favorito), o app pontua cada local pela sua definição de qualidade de vida
-e aprende com as suas escolhas.
+App de "match" para **garimpar imóveis para comprar** na Zona Sul do Rio e no Méier, para morar ou para investir.
+Cada cartão é um imóvel à venda (leilão, venda da Prefeitura ou anúncio que você colou). O bairro e todos os
+serviços (transporte, silêncio, segurança, patrimônio, temporada, fundos imobiliários) são calculados a partir
+do ponto do imóvel. Você arrasta (visitar / não / favorito) e o app aprende com as suas escolhas.
+
+Fontes, estado de cada uma e o que não é contornado: [docs/FONTES.md](docs/FONTES.md).
 
 ## O que já funciona (testado)
 
@@ -17,11 +20,17 @@ e aprende com as suas escolhas.
 | App de swipe (celular e computador): modos Morar e Revender, botão flutuante com questionário de qualidade de vida, teste de endereço no mapa, inclusão de anúncios e leilões, matches, fontes e estudos | `app/index.html` + `app/dados.json` |
 | 12 testes de aceitação da especificação | `pytest` |
 
+| Imóveis à venda: Portal Zuk (robots.txt respeitado, pausas de 8–20 s), Prefeitura (SMDE), planilha da Caixa baixada por você, YouTube (falta chave) | `scripts/coletar_imoveis.py` → `data/imoveis.json` + SQLite |
+| Geocodificação por endereço (IBGE CNEFE 2022) e bairro pelo limite oficial | `garimpo/geocode.py` |
+| Segurança por área de delegacia (ISP-RJ, desde 2003), patrimônio (IPHAN/INEPAC/município, APAC), polícia, bombeiros, restaurantes, hotéis, mercados (CNEFE) | `scripts/coletar_dados_rio.py`, `scripts/coletar_contexto.py` |
+| Investir: temporada a 1 km (Inside Airbnb), fundos imobiliários (CVM), IVG-R 20 anos (Banco Central), revenda com lance máximo para 20% | `garimpo/airbnb.py`, `garimpo/mercado.py` |
+
 ## Ainda não funciona (e por quê)
 
-- **Polícia, bombeiros, restaurantes, hotéis, atrativos turísticos**: a fonte prevista é o OpenStreetMap (Overpass). A conexão foi recusada neste ambiente de nuvem. O código entra assim que a fonte responder.
-- **Leilões da Caixa**: o site bloqueia acesso automatizado (anti-robô). O bloqueio não é contornado. Leilões entram pela aba "Adicionar imóvel".
-- **Histórico de 20 anos de vendas e anúncios**: não existe base aberta com esse histórico por imóvel no Rio. A camada de ITBI da Prefeitura está vazia para consulta pública. O banco já guarda histórico a partir de agora.
+- **Caixa**: o site bloqueia acesso automatizado (anti-robô) e isso não é contornado. Baixe a planilha do RJ e coloque em `data/caixa/`.
+- **Facebook, Instagram, OLX**: sem acesso automatizado permitido. Importação assistida pela aba "Adicionar imóvel".
+- **Zuk**: só a primeira página da listagem; o "carregar mais" é proibido pelo robots.txt do site.
+- **Histórico de 20 anos de vendas por imóvel**: o ITBI do Rio não é aberto (caminho: pedido pela Lei de Acesso à Informação). Há o IVG-R nacional e o banco do app acumula preços a partir de agora.
 - **Blocos de Carnaval e eventos**: a Riotur publica a lista anualmente, sem mapa em dados abertos. A ideia é importar a lista a cada ano.
 - **Idade do bairro e dos prédios**: ainda sem fonte aberta.
 - **Descoberta mensal de imobiliárias novas e fechadas**: depende de busca na web automatizada. Ainda não está agendada.
@@ -30,7 +39,9 @@ e aprende com as suas escolhas.
 
 ```bash
 pip install -r requirements.txt
-python scripts/coletar_dados_rio.py   # baixa/atualiza as camadas oficiais (data/)
+python scripts/coletar_dados_rio.py   # camadas oficiais da Prefeitura e do CNEFE (data/)
+python scripts/coletar_contexto.py    # ISP-RJ, Inside Airbnb, CVM (FII), Banco Central (IVG-R)
+python scripts/coletar_imoveis.py     # imóveis à venda (Zuk, SMDE, data/caixa/*.csv, YouTube)
 python scripts/construir_app.py       # gera app/dados.json
 python -m pytest -q                   # testes de aceitação
 cd app && python -m http.server       # abre o app em http://localhost:8000

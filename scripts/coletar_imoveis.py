@@ -57,6 +57,20 @@ for arq in sorted((DATA / "caixa").glob("*.csv")) if (DATA / "caixa").exists() e
 log["fontes"]["Caixa (planilha)"] = {"consultada": n_caixa > 0, "anuncios": n_caixa,
                                      "obs": None if n_caixa else "coloque a planilha baixada em data/caixa/"}
 
+# 3b) Anúncios trazidos por você (Facebook, Instagram, grupos, imobiliárias) — data/manuais/*.json
+#     Cada arquivo: lista de {"fonte": "Facebook", "url", "titulo", "texto", "preco", "area", "quartos",
+#     "logradouro", "numero", "bairro_anunciado", "contato": {...}}. Campos ausentes ficam ausentes.
+n_man = 0
+for arq in sorted((DATA / "manuais").glob("*.json")) if (DATA / "manuais").exists() else []:
+    for r in json.loads(arq.read_text()):
+        if r.get("texto") and not r.get("preco"):
+            r["preco"] = youtube._preco(r["texto"])
+        r.setdefault("modalidade", "compra")
+        r.setdefault("fonte", "Anúncio trazido por você")
+        imoveis.append(r)
+        n_man += 1
+log["fontes"]["Facebook, Instagram e outros (data/manuais)"] = {"consultada": n_man > 0, "anuncios": n_man}
+
 # 4) YouTube (API oficial) — só com chave configurada
 try:
     yt, vistos = [], set()
@@ -85,6 +99,7 @@ for im in imoveis:
             im.update(lon=g["lon"], lat=g["lat"], geocod=g)
     im["bairro_validado"] = bairro_oficial(im["lon"], im["lat"]) if im.get("lon") is not None else None
     b = im["bairro_validado"] or im.get("bairro_anunciado") or ""
+    im.setdefault("fonte", "Anúncio")
     im["no_alvo"] = normalizar(b) in {normalizar(x) for x in config.AUTORIZADOS}
     if not im["no_alvo"] and im["fonte"] in ("Prefeitura do Rio (SMDE)", "YouTube"):
         continue  # imóveis municipais fora da região de interesse ficam de fora

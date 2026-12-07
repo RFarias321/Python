@@ -35,7 +35,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 .seg button{border:0;background:transparent;color:var(--muted);font:600 .85rem var(--f-body);padding:7px 14px;border-radius:999px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
 .sub{color:var(--muted);font-size:.82rem;margin-top:-6px}
-.deck{position:relative;height:min(640px,calc(100vh - 210px));min-height:470px}
+.deck{position:relative;height:min(640px,calc(100dvh - 270px));min-height:420px}
 .card{position:absolute;inset:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
   box-shadow:0 10px 30px -12px rgb(0 0 0/.25);display:flex;flex-direction:column;overflow:hidden;touch-action:pan-y;user-select:none;
   transition:transform .28s ease, opacity .28s ease}
@@ -131,8 +131,84 @@ form.add input,form.add select,form.add textarea,.inp{font:inherit;font-size:.9r
 .inl{display:flex;gap:6px;align-items:center;font-size:.8rem}
 .inl input{width:130px;font:inherit;background:var(--sunk);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
 .up{color:var(--bad)} .down{color:var(--good)}
-@media (max-width:520px){.fab{width:56px;padding:0;justify-content:center}.fab .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.actions{padding-right:64px}}
+@media (max-width:520px){.fab{width:56px;padding:0;justify-content:center}.fab .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 @media (max-width:380px){.grid{grid-template-columns:1fr}form.add{grid-template-columns:1fr}}
+/* ---------- Novo fluxo: perfil em etapas, baralho tipo Tinder, selecionados ---------- */
+.app{padding-block:12px 92px}
+.actions{padding-bottom:4px}
+.card{cursor:pointer}
+.card .ph{position:absolute;inset:0;background:var(--map-water)}
+.card .ph svg{width:100%;height:100%;display:block}
+.card .shade{position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(to top,rgb(8 18 16/.94) 0%,rgb(8 18 16/.78) 55%,transparent 100%)}
+.card .front{position:absolute;left:0;right:0;bottom:0;padding:16px 18px 18px;color:#F2F7F5;display:flex;flex-direction:column;gap:8px}
+.card .front .kind{color:#9FE0D3}
+.card .front h2{margin:0;font:700 1.7rem/1.05 var(--f-disp);letter-spacing:-.01em}
+.card .front .where{font-size:.92rem;opacity:.88}
+.card .front .pr{font:700 1.6rem var(--f-num);letter-spacing:-.02em}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips span{font-size:.76rem;padding:4px 9px;border-radius:999px;background:rgb(255 255 255/.14);border:1px solid rgb(255 255 255/.18)}
+.chips span.hot{background:var(--gold);color:#1B1200;border-color:transparent;font-weight:600}
+.card .match{position:absolute;top:14px;right:14px;background:var(--surface);border-radius:999px;padding:4px 4px 4px 12px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 18px -8px rgb(0 0 0/.5);font:600 .78rem var(--f-body);color:var(--ink)}
+.card .match b{font:700 1rem var(--f-num);background:var(--teal);color:#fff;border-radius:999px;padding:4px 9px}
+.card .tapinfo{font-size:.72rem;opacity:.7}
+.stamp{z-index:2}
+.act.info svg{width:22px;height:22px}
+.act.big{width:66px;height:66px}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px))}
+nav.bottom div{display:flex;gap:4px;max-width:460px;width:100%;justify-content:space-around}
+nav.bottom button{flex:1;border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;font:600 .7rem var(--f-body);padding:6px 0;border-radius:10px;cursor:pointer;position:relative}
+nav.bottom button svg{width:22px;height:22px}
+nav.bottom button[aria-current="page"]{color:var(--teal)}
+nav.bottom .badge{position:absolute;top:2px;left:calc(50% + 6px);background:var(--bad);color:#fff;font:700 .62rem var(--f-num);border-radius:999px;padding:1px 5px}
+.view{display:flex;flex-direction:column;gap:12px}
+.lst{display:flex;flex-direction:column;gap:10px}
+.item{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:12px;display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:start}
+.item .thumb{width:64px;height:64px;border-radius:10px;overflow:hidden;background:var(--map-water)}
+.item .thumb svg{width:100%;height:100%}
+.item h4{margin:0;font:700 .98rem var(--f-disp)}
+.item .meta{font-size:.78rem;color:var(--muted)}
+.item .row{margin-top:6px}
+.item select{font:inherit;font-size:.78rem;background:var(--sunk);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 6px}
+.btn.sm{padding:6px 10px;font-size:.78rem;border-radius:9px}
+/* etapas do perfil */
+.onb{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 110px}
+.onb .in{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.dots{display:flex;gap:6px}
+.dots i{flex:1;height:4px;border-radius:2px;background:var(--line)}
+.dots i.on{background:var(--teal)}
+.onb h2{font:700 1.65rem/1.1 var(--f-disp);margin:6px 0 0;text-wrap:balance}
+.onb p.lead{margin:0;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.tile{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:16px;padding:14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;font:600 .95rem var(--f-body);min-height:84px}
+.tile small{font-weight:400;color:var(--muted);font-size:.76rem}
+.tile .ic{font-size:1.5rem;line-height:1}
+.tile[aria-pressed="true"]{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--surface));box-shadow:inset 0 0 0 1px var(--teal)}
+.tile:disabled{opacity:.5;cursor:not-allowed}
+.zona{border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+.zona>button{width:100%;display:flex;justify-content:space-between;align-items:center;border:0;background:transparent;color:var(--ink);padding:14px;font:700 1rem var(--f-disp);cursor:pointer}
+.zona .bs{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 14px}
+.pill{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 12px;font:500 .85rem var(--f-body);cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.vrow{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.vrow .h{display:flex;gap:10px;align-items:center;font-weight:600}
+.vrow .h .ic{font-size:1.3rem}
+.vrow small{color:var(--muted)}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);background:var(--sunk);border-radius:10px;padding:3px;gap:3px}
+.seg3 button{border:0;background:transparent;color:var(--muted);font:600 .8rem var(--f-body);padding:8px 4px;border-radius:8px;cursor:pointer}
+.seg3 button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.15)}
+.onb .foot{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px max(16px,env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px))}
+.onb .foot div{max-width:520px;margin:0 auto;display:flex;gap:10px}
+.onb .foot .btn{flex:1;padding:14px;font-size:1rem}
+.big{font:700 2rem var(--f-num)}
+input[type=range].full{width:100%;accent-color:var(--teal)}
+.ficha .hero{height:220px;border-radius:14px;overflow:hidden;background:var(--map-water);flex:none}
+.ficha .hero svg{width:100%;height:100%;display:block}
+.score{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px}
+.score div{background:var(--sunk);border-radius:10px;padding:6px 8px;font-size:.76rem;display:flex;justify-content:space-between;gap:6px}
+.score b{font-family:var(--f-num)}
+.msg{white-space:pre-wrap;font-size:.84rem;background:var(--sunk);border-radius:10px;padding:10px}
+@media (max-width:380px){.tiles{grid-template-columns:1fr 1fr}}
+
 </style>
 
 <div class="app">
@@ -143,28 +219,33 @@ form.add input,form.add select,form.add textarea,.inp{font:inherit;font-size:.9r
       <button id="mInvestir" aria-pressed="false">Investir</button>
     </div>
   </header>
-  <div class="sub" id="sub">Carregando imóveis…</div>
-  <div class="deck" id="deck"></div>
-  <div class="actions">
-    <button class="act" id="bNo" aria-label="Descartar"><svg viewBox="0 0 24 24" fill="none" stroke="var(--bad)" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <button class="act" id="bFav" aria-label="Favorito"><svg viewBox="0 0 24 24" fill="var(--gold)"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></button>
-    <button class="act" id="bYes" aria-label="Quero visitar"><svg viewBox="0 0 24 24" fill="var(--good)"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3.2 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 2.9 1.5-1.8 3-2.9 5.1-2.9 3.7 0 6 3.7 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg></button>
-  </div>
+  <section class="view" id="vDescobrir">
+    <div class="sub" id="sub">Carregando imóveis…</div>
+    <div class="deck" id="deck"></div>
+    <div class="actions">
+      <button class="act big" id="bNo" aria-label="Não, descartar"><svg viewBox="0 0 24 24" fill="none" stroke="var(--bad)" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button class="act info" id="bInfo" aria-label="Mais informações"><svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
+      <button class="act big" id="bYes" aria-label="Sim, guardar"><svg viewBox="0 0 24 24" fill="var(--good)"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3.2 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 2.9 1.5-1.8 3-2.9 5.1-2.9 3.7 0 6 3.7 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg></button>
+    </div>
+  </section>
+  <section class="view" id="vSel" hidden></section>
+  <section class="view" id="vPerfil" hidden></section>
+  <section class="view" id="vMais" hidden></section>
 </div>
 
-<button class="fab" id="fab" aria-haspopup="dialog" aria-label="Ferramentas: endereço ideal, mapa, adicionar imóvel, matches, mercado e fontes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h10M4 17h6M18 7h2M14 17h6"/><circle cx="16" cy="7" r="2.2"/><circle cx="12" cy="17" r="2.2"/></svg><span class="lbl">Ferramentas</span></button>
+<nav class="bottom" aria-label="Navegação"><div>
+  <button data-v="vDescobrir" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6"/></svg>Descobrir</button>
+  <button data-v="vSel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.3-8.8-8.6C2 8.3 4 5 7.2 5c1.9 0 3.3 1 4.8 2.7C13.5 6 14.9 5 16.8 5 20 5 22 8.3 20.8 11.4 19 15.7 12 20 12 20z"/></svg>Selecionados<span class="badge" id="nSel" hidden></span></button>
+  <button data-v="vPerfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M4 17h6M18 7h2M14 17h6"/><circle cx="16" cy="7" r="2.2"/><circle cx="12" cy="17" r="2.2"/></svg>Meu perfil</button>
+  <button data-v="vMais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Mais</button>
+</div></nav>
+
+<div class="onb" id="onb" hidden role="dialog" aria-modal="true" aria-label="Montar meu perfil"><div class="in" id="onbIn"></div><div class="foot"><div><button class="btn ghost" id="oBack">Voltar</button><button class="btn" id="oNext">Continuar</button></div></div></div>
 
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetT">
   <div class="panel">
-    <div class="ptop"><h3 id="sheetT">Ferramentas</h3><button class="x" id="close" aria-label="Fechar">✕</button></div>
-    <div class="tabs" role="tablist" id="tabs">
-      <button role="tab" data-t="perfil" aria-selected="true">Meu endereço ideal</button>
-      <button role="tab" data-t="mapa">Mapa</button>
-      <button role="tab" data-t="add">Adicionar imóvel</button>
-      <button role="tab" data-t="matches">Meus matches</button>
-      <button role="tab" data-t="mercado">Mercado</button>
-      <button role="tab" data-t="fontes">Fontes</button>
-    </div>
+    <div class="ptop"><h3 id="sheetT">Ficha do imóvel</h3><button class="x" id="close" aria-label="Fechar">✕</button></div>
+    <div class="tabs" role="tablist" id="tabs" hidden></div>
     <div class="pbody" id="pbody"></div>
   </div>
 </div>
@@ -313,46 +394,6 @@ function flip(preco,venda,area,x={}){
 }
 
 /* ---------- Imóveis do baralho ---------- */
-function imoveis(){
-  const out=[];
-  for(const i of D.imoveis){
-    const smde=i.fonte&&i.fonte.includes("SMDE");
-    out.push({id:"i:"+(i.codigo||i.url),fonte:i.fonte,leilao:i.modalidade==="leilao",smde,tipo:i.tipo||(smde?"Imóvel municipal":"Imóvel"),residencial:i.residencial,
-      end:[tit(i.logradouro),i.numero].filter(Boolean).join(", "),bairro:i.bairro_anunciado,c:i.c,geoExato:i.geo_exato,
-      preco:i.preco,area:i.area,yt:i.fonte==="YouTube",pub:i.publicado,quartos:i.quartos,vagas:i.vagas,data:i.data_leilao,ocup:i.ocupacao,link:i.url,contato:i.contato,
-      avaliacao:i.avaliacao,desconto:i.desconto,eventos:i.eventos||[]});
-  }
-  for(const a of meus)out.push({id:"u:"+a.id,fonte:"Seu anúncio"+(a.origem?" · "+a.origem:""),leilao:a.mod==="leilao",tipo:a.tipoImovel||"Imóvel",residencial:a.residencial!=="n",
-    end:a.titulo,bairro:a.bairro,c:a.c,preco:a.preco,area:a.area,quartos:a.quartos,data:a.data,link:a.link,contato:a.contato?{texto:a.contato}:null,
-    just:a.just,cond:a.cond,iptu:a.iptu,avaliacao:a.avaliacao,desconto:a.avaliacao&&a.preco?1-a.preco/a.avaliacao:null,meu:a,eventos:[]});
-  return out;
-}
-function baralho(){
-  const cs=[];
-  for(const im of imoveis()){
-    if(im.preco==null&&!im.c&&!im.smde)continue; // sem preço e sem endereço: nada a avaliar
-    const r=avaliar(im);if(!r.ok)continue;
-    if(modo==="morar"&&im.residencial===false)continue;
-    const m=im.c?medir(im.c):null,ns=m?notas(m):{};
-    const c={...im,r,m,notas:ns,qual:m?total(ns):null};
-    c.m2=im.preco&&im.area?im.preco/im.area:null;
-    if(m&&m.air&&im.preco){c.bruto=m.air.diaria*m.air.ocup*365/im.preco}
-    cs.push(c);
-  }
-  // Investir: potencial = qualidade do local + desconto conhecido + rendimento bruto de temporada + preço/m² relativo
-  const m2s=cs.map(c=>c.m2).filter(Boolean).sort((a,b)=>a-b),med=m2s[Math.floor(m2s.length/2)];
-  for(const c of cs){
-    const parts=[[c.qual,2]];
-    if(c.desconto!=null)parts.push([Math.min(100,Math.max(0,c.desconto/.5*100)),2]);
-    if(c.bruto!=null)parts.push([Math.min(100,c.bruto/.12*100),1]);
-    if(c.m2&&med&&m2s.length>2)parts.push([Math.max(0,Math.min(100,50+50*(med-c.m2)/med)),1]);
-    const v=parts.filter(([x])=>x!=null);c.pot=v.length?Math.round(v.reduce((s,[x,w])=>s+x*w,0)/v.reduce((s,[,w])=>s+w,0)):null;
-    c.total=modo==="morar"?c.qual:c.pot;
-  }
-  return cs.filter(c=>!votos[c.id]).sort((x,y)=>(y.total??-1)-(x.total??-1));
-}
-
-/* ---------- Mini mapa em SVG (sem mosaico externo) ---------- */
 function svgMapa(centro,raioM,opts={}){
   const [cx,cy]=P(centro),R=raioM*1.25,vb=`${cx-R} ${cy-R*.62} ${2*R} ${R*1.24}`;
   const path=rs=>rs.map(r=>"M"+r.map(c=>P(c).map(v=>v.toFixed(0)).join(",")).join("L")+"Z").join("");
@@ -367,8 +408,8 @@ function svgMapa(centro,raioM,opts={}){
   for(const o of near(D.pts.pracas)){const[x,y]=P(o.c);s+=`<circle cx="${x}" cy="${y}" r="${sw*3}" fill="var(--good)" opacity=".75"/>`}
   for(const o of near(TRANS)){const[x,y]=P(o.c);s+=`<rect x="${x-sw*5}" y="${y-sw*5}" width="${sw*10}" height="${sw*10}" rx="${sw*2}" fill="var(--ink)"/>`}
   for(const o of near(D.pts.cultura)){const[x,y]=P(o.c);s+=`<circle cx="${x}" cy="${y}" r="${sw*4}" fill="var(--gold)" stroke="var(--surface)" stroke-width="${sw}"/>`}
-  s+=`<circle cx="${cx}" cy="${cy}" r="1000" fill="none" stroke="var(--ink)" stroke-width="${sw}" stroke-dasharray="${sw*5} ${sw*4}" opacity=".5"/>`;
-  s+=`<circle cx="${cx}" cy="${cy}" r="${sw*8}" fill="var(--bad)" stroke="#fff" stroke-width="${sw*2.5}"/>`;
+  if(!opts.semPino)s+=`<circle cx="${cx}" cy="${cy}" r="1000" fill="none" stroke="var(--ink)" stroke-width="${sw}" stroke-dasharray="${sw*5} ${sw*4}" opacity=".5"/>`;
+  if(!opts.semPino)s+=`<circle cx="${cx}" cy="${cy}" r="${sw*8}" fill="var(--bad)" stroke="#fff" stroke-width="${sw*2.5}"/>`;
   return s+"</svg>";
 }
 const corNota=v=>v==null?"n":v>=70?"g":v>=40?"w":"b";
@@ -419,8 +460,7 @@ function htmlCartao(c){
   if(!c.c)sub+=" · sem endereço no anúncio: bairro lido no texto, não validado";
   const preco=c.preco!=null?`<b>${brl(c.preco)}</b>`:`<b style="font-size:1.05rem">Preço: ver edital</b>`;
   const det=[c.area?fmt(c.area)+" m²":null,c.m2?brl(c.m2)+"/m²":null,c.quartos?c.quartos+" qto":null,c.vagas?c.vagas+" vaga":null,c.ocup].filter(Boolean).join(" · ");
-  let h=`<div class="mm">${c.c?svgMapa(c.c,1100,{destaque:m&&m.b}):""}<div class="stamp yes">VISITAR</div><div class="stamp no">NÃO</div></div>
-  <div class="cbody"><div class="ttl"><div><div class="kind">${esc(kind)}</div><h2>${esc(c.tipo)}${c.end?" · "+esc(c.end):""}</h2><p>${sub}</p></div>${anel(c.total,modo==="morar"?"qualidade":"potencial")}</div>
+  let h=`<div class="cbody"><div class="ttl"><div><div class="kind">${esc(kind)}</div><h2>${esc(c.tipo)}${c.end?" · "+esc(c.end):""}</h2><p>${sub}</p></div>${anel(c.total,modo==="morar"?"qualidade":"potencial")}</div>
   <div class="price">${preco}<span>${esc(det)}</span></div>`;
   if(c.yt)h+=`<div class="note">Dados lidos da descrição do vídeo. Confirme preço, área e endereço com o anunciante.</div>`;
   if(c.desconto!=null)h+=`<div class="flag">Desconto sobre a avaliação: ${pct(c.desconto,0)} (avaliação ${brl(c.avaliacao)}).</div>`;
@@ -439,44 +479,276 @@ function htmlCartao(c){
   h+=`<div class="note">Contato: ${esc(ctTxt||"não informado no anúncio")}${c.link?` · <a href="${esc(c.link)}" target="_blank" rel="noopener">abrir anúncio</a>`:""}</div></div>`;
   return h;
 }
-let atual=[];
-function render(){
-  atual=baralho();const deck=$("#deck");deck.innerHTML="";
-  const ex=D.execucao&&D.execucao.fim?" · coleta "+new Date(D.execucao.fim).toLocaleDateString("pt-BR"):"";
-  $("#sub").textContent=`${atual.length} imóve${atual.length===1?"l":"is"} para avaliar · ${modo==="morar"?"residenciais, por qualidade do local":"todos, por potencial de retorno"}${ex}`;
-  if(!atual.length){deck.innerHTML=`<div class="empty"><div><b>Nenhum imóvel novo dentro das regras.</b><br>Cole anúncios em Ferramentas › Adicionar imóvel, ou rode a coleta de novo.</div></div>`;return}
-  atual.slice(0,3).reverse().forEach((c,i,arr)=>{const el=document.createElement("article");el.className="card"+(i===arr.length-1?"":i===arr.length-2?" back1":" back2");
-    el.innerHTML=htmlCartao(c);deck.appendChild(el);if(i===arr.length-1){arrastar(el,c);const b=el.querySelector("#vdOk");if(b)b.onclick=()=>{const v=+el.querySelector("#vd").value;if(v){vendas[c.id]=v}else delete vendas[c.id];store.set("vendas",vendas);render()}}});
+/* ---------- Meu perfil: escolhas da primeira vez (editáveis depois) ---------- */
+const TIPOS=[["apartamento","🏢","Apartamento"],["casa","🏡","Casa"],["vila","🏘️","Casa de vila"],["cobertura","🌇","Cobertura"],["garden","🌿","Garden, duplex ou triplex"]];
+const ZONAS=[{n:"Zona Sul",bs:ZS},{n:"Zona Norte",bs:["Méier"]}];
+const UFS=["Acre","Alagoas","Amapá","Amazonas","Bahia","Ceará","Distrito Federal","Espírito Santo","Goiás","Maranhão","Mato Grosso","Mato Grosso do Sul","Minas Gerais","Pará","Paraíba","Paraná","Pernambuco","Piauí","Rio de Janeiro","Rio Grande do Norte","Rio Grande do Sul","Rondônia","Roraima","Santa Catarina","São Paulo","Sergipe","Tocantins"];
+const CONTINENTES={"América do Sul":["Argentina","Chile","Colômbia","Paraguai","Peru","Uruguai"],"América do Norte":["Canadá","Estados Unidos","México"],
+  "Europa":["Alemanha","Espanha","França","Itália","Portugal","Reino Unido"],"África":["Angola","Cabo Verde","Moçambique","África do Sul"],"Ásia":["Emirados Árabes","Japão","Tailândia"],"Oceania":["Austrália","Nova Zelândia"]};
+const VALORES=[
+ {id:"seguranca",ic:"🛡️",t:"Segurança",d:"Roubos registrados na área da delegacia (ISP-RJ)",itens:["roubos"]},
+ {id:"transporte",ic:"🚇",t:"Metrô e transporte",d:"Estação a pé e ciclovia",itens:["transporte","ciclovia"]},
+ {id:"silencio",ic:"🤫",t:"Silêncio",d:"Longe de via movimentada e de bares",itens:["silencio","bares"]},
+ {id:"verde",ic:"🌳",t:"Praças e verde",d:"Praça ou parque a poucos minutos",itens:["verde"]},
+ {id:"dia",ic:"🛒",t:"Mercado, saúde e escola",d:"O dia a dia resolvido a pé",itens:["mercado","saude","escolas"]},
+ {id:"cultura",ic:"🎭",t:"Cultura e restaurantes",d:"Teatro, museu, cafés e restaurantes perto",itens:["cultura","restaurantes"]},
+ {id:"social",ic:"📈",t:"Desenvolvimento do bairro",d:"Índice de Desenvolvimento Social e densidade",itens:["ids","densidade"]},
+ {id:"emerg",ic:"🚒",t:"Polícia e bombeiros perto",d:"Tempo de resposta de viatura",itens:["policia","bombeiros"]},
+ {id:"politica",ic:"🗳️",t:"Perfil político do bairro",d:"Em breve: resultados eleitorais por local de votação (TSE)",itens:[],off:true},
+];
+const PESO_NIVEL=[0,2,5];
+const PF0={feito:false,objetivo:"morar",tipos:[],lugar:"rio",bairros:[...ZS,"Méier"],orc:800000,quartos:0,area:0,
+  valores:Object.fromEntries(VALORES.map(v=>[v.id,1])),desejos:[]};
+let pf=Object.assign({},PF0,store.get("pf",{}));
+function aplicarPerfil(){
+  for(const v of VALORES)for(const k of v.itens)if(perfil[k])perfil[k].w=PESO_NIVEL[pf.valores[v.id]??1];
+  perfil.inundacao.w=4;store.set("perfil",perfil);store.set("pf",pf);modo=pf.objetivo;store.set("modo2",modo);
 }
-function votar(v){const c=atual[0];if(!c)return;votos[c.id]={v,feats:c.notas,t:Date.now(),nome:c.tipo+(c.end?" · "+c.end:""),tipo:c.fonte,total:c.total,preco:c.preco,link:c.link,bairro:c.r.val};store.set("votos2",votos);
-  const el=$("#deck .card:last-child");if(el){el.style.transform=`translateX(${v==="no"?-520:520}px) rotate(${v==="no"?-18:18}deg)`;el.style.opacity="0"}
-  setTimeout(render,230);if(v==="fav")toast("Favorito salvo");}
-function arrastar(el){
-  let x0=null,dx=0;const yes=el.querySelector(".stamp.yes"),no=el.querySelector(".stamp.no");
-  el.addEventListener("pointerdown",e=>{if(e.target.closest("a,input,button,label"))return;x0=e.clientX;el.setPointerCapture(e.pointerId);el.style.transition="none"});
-  el.addEventListener("pointermove",e=>{if(x0==null)return;dx=e.clientX-x0;el.style.transform=`translateX(${dx}px) rotate(${dx/22}deg)`;
-    yes.style.opacity=Math.max(0,Math.min(1,dx/90));no.style.opacity=Math.max(0,Math.min(1,-dx/90))});
-  const fim=()=>{if(x0==null)return;x0=null;el.style.transition="";if(Math.abs(dx)>100)votar(dx>0?"yes":"no");else{el.style.transform="";yes.style.opacity=no.style.opacity=0}dx=0};
-  el.addEventListener("pointerup",fim);el.addEventListener("pointercancel",fim);
+let passo=0,sub={uf:null,cont:null,pais:null,zonaAberta:"Zona Sul"};
+const PASSOS=[
+ {titulo:"O que você procura?",lead:"Dá para trocar depois, no topo da tela.",html:()=>`<div class="tiles">${[["morar","🏠","Um lugar para morar","Pontua o entorno e o imóvel para a sua família"],["investir","📈","Um bom investimento","Leilões, desconto, revenda e temporada"]].map(([k,ic,t,d])=>`<button class="tile" data-obj="${k}" aria-pressed="${pf.objetivo===k}"><span class="ic">${ic}</span>${t}<small>${d}</small></button>`).join("")}</div>`,
+  ligar:el=>el.querySelectorAll("[data-obj]").forEach(b=>b.onclick=()=>{pf.objetivo=b.dataset.obj;pintarPasso()}),ok:()=>true},
+ {titulo:"Que tipo de imóvel?",lead:"Escolha quantos quiser. Nenhum marcado = tanto faz.",html:()=>`<div class="tiles">${TIPOS.map(([k,ic,t])=>`<button class="tile" data-tp="${k}" aria-pressed="${pf.tipos.includes(k)}"><span class="ic">${ic}</span>${t}</button>`).join("")}<button class="tile" data-tp="" aria-pressed="${!pf.tipos.length}"><span class="ic">✨</span>Tanto faz</button></div>`,
+  ligar:el=>el.querySelectorAll("[data-tp]").forEach(b=>b.onclick=()=>{const k=b.dataset.tp;if(!k)pf.tipos=[];else pf.tipos=pf.tipos.includes(k)?pf.tipos.filter(x=>x!==k):[...pf.tipos,k];pintarPasso()}),ok:()=>true},
+ {titulo:"Onde?",lead:"Comece pelo lugar. Você pode abrir cada zona e marcar os bairros.",html:()=>{
+   let h=`<div class="tiles">${[["rio","📍","Na minha cidade","Rio de Janeiro"],["cidade","🗺️","Em outra cidade","Escolha o estado"],["pais","🌎","Em outro país","Escolha o continente"]].map(([k,ic,t,d])=>`<button class="tile" data-lg="${k}" aria-pressed="${pf.lugar===k}"><span class="ic">${ic}</span>${t}<small>${d}</small></button>`).join("")}</div>`;
+   if(pf.lugar==="rio")h+=ZONAS.map(z=>{const on=z.bs.filter(b=>pf.bairros.includes(b)).length;return`<div class="zona"><button data-zona="${z.n}" aria-expanded="${sub.zonaAberta===z.n}"><span>${z.n}</span><span class="note" style="padding:3px 8px">${on} de ${z.bs.length}</span></button>${sub.zonaAberta===z.n?`<div class="bs"><button class="pill" data-todos="${z.n}">${on===z.bs.length?"Desmarcar todos":"Marcar todos"}</button>${z.bs.map(b=>`<button class="pill" data-b="${esc(b)}" aria-pressed="${pf.bairros.includes(b)}">${esc(b)}</button>`).join("")}</div>`:""}</div>`}).join("")+`<p class="note">Centro, Zona Oeste e outros bairros da Zona Norte entram quando houver dados conferidos para eles.</p>`;
+   if(pf.lugar==="cidade")h+=`<div class="bs" style="display:flex;flex-wrap:wrap;gap:6px">${UFS.map(u=>`<button class="pill" data-uf="${u}" aria-pressed="${sub.uf===u}">${u}</button>`).join("")}</div>`+(sub.uf?`<div class="flag">Cidades de ${esc(sub.uf)}: em breve. Hoje o garimpo tem dados completos só da cidade do Rio. <button class="btn sm ghost" data-desejo="${esc(sub.uf)}">Quero quando chegar</button></div>`:"");
+   if(pf.lugar==="pais")h+=`<div class="bs" style="display:flex;flex-wrap:wrap;gap:6px">${Object.keys(CONTINENTES).map(c=>`<button class="pill" data-cont="${c}" aria-pressed="${sub.cont===c}">${c}</button>`).join("")}</div>`+(sub.cont?`<div class="bs" style="display:flex;flex-wrap:wrap;gap:6px">${CONTINENTES[sub.cont].map(p=>`<button class="pill" data-pais="${p}" aria-pressed="${sub.pais===p}">${p}</button>`).join("")}</div>`:"")+(sub.pais?`<div class="flag">${esc(sub.pais)}: em breve. <button class="btn sm ghost" data-desejo="${esc(sub.pais)}">Quero quando chegar</button></div>`:"");
+   return h},
+  ligar:el=>{el.querySelectorAll("[data-lg]").forEach(b=>b.onclick=()=>{pf.lugar=b.dataset.lg;pintarPasso()});
+   el.querySelectorAll("[data-zona]").forEach(b=>b.onclick=()=>{sub.zonaAberta=sub.zonaAberta===b.dataset.zona?null:b.dataset.zona;pintarPasso()});
+   el.querySelectorAll("[data-todos]").forEach(b=>b.onclick=()=>{const z=ZONAS.find(z=>z.n===b.dataset.todos),todos=z.bs.every(x=>pf.bairros.includes(x));pf.bairros=todos?pf.bairros.filter(x=>!z.bs.includes(x)):[...new Set([...pf.bairros,...z.bs])];pintarPasso()});
+   el.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;pf.bairros=pf.bairros.includes(k)?pf.bairros.filter(x=>x!==k):[...pf.bairros,k];pintarPasso()});
+   el.querySelectorAll("[data-uf]").forEach(b=>b.onclick=()=>{sub.uf=b.dataset.uf;pintarPasso()});
+   el.querySelectorAll("[data-cont]").forEach(b=>b.onclick=()=>{sub.cont=b.dataset.cont;sub.pais=null;pintarPasso()});
+   el.querySelectorAll("[data-pais]").forEach(b=>b.onclick=()=>{sub.pais=b.dataset.pais;pintarPasso()});
+   el.querySelectorAll("[data-desejo]").forEach(b=>b.onclick=()=>{pf.desejos=[...new Set([...(pf.desejos||[]),b.dataset.desejo])];store.set("pf",pf);toast("Anotado: "+b.dataset.desejo)});},
+  ok:()=>pf.lugar==="rio"&&pf.bairros.length>0,erro:"Por enquanto, escolha pelo menos um bairro do Rio."},
+ {titulo:"Quanto e qual tamanho?",lead:"Imóvel sem a informação continua aparecendo, marcado como 'a confirmar'.",html:()=>`
+   <div class="vrow"><div class="h">Até quanto?</div><div class="big" id="oOrcV">${brl(pf.orc)}</div><input class="full" type="range" id="oOrc" min="200000" max="920000" step="10000" value="${pf.orc}" aria-label="Orçamento máximo"><small>Zona Sul aceita até R$ 920 mil só com justificativa (vista, terraço, metragem…). Méier: até R$ 800 mil, sem exceção.</small></div>
+   <div class="vrow"><div class="h">Quartos</div><div class="bs" style="display:flex;flex-wrap:wrap;gap:6px;padding:0">${[[0,"Tanto faz"],[1,"1+"],[2,"2+"],[3,"3+ (aceito 3 com dependência)"],[4,"4+"]].map(([k,t])=>`<button class="pill" data-q="${k}" aria-pressed="${pf.quartos===k}">${t}</button>`).join("")}</div></div>
+   <div class="vrow"><div class="h">Área mínima</div><div class="bs" style="display:flex;flex-wrap:wrap;gap:6px;padding:0">${[0,60,80,100,120,150,200].map(k=>`<button class="pill" data-ar="${k}" aria-pressed="${pf.area===k}">${k?k+" m²":"Tanto faz"}</button>`).join("")}</div></div>`,
+  ligar:el=>{const r=el.querySelector("#oOrc");r.oninput=()=>{pf.orc=+r.value;el.querySelector("#oOrcV").textContent=brl(pf.orc)};
+   el.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{pf.quartos=+b.dataset.q;pintarPasso()});
+   el.querySelectorAll("[data-ar]").forEach(b=>b.onclick=()=>{pf.area=+b.dataset.ar;pintarPasso()})},ok:()=>true},
+ {titulo:"O que importa no lugar?",lead:"Responda rápido. O app também aprende com o que você curte e descarta.",html:()=>VALORES.map(v=>`<div class="vrow"${v.off?' style="opacity:.55"':""}><div class="h"><span class="ic">${v.ic}</span><span>${v.t}</span></div><small>${v.d}</small>${v.off?"":`<div class="seg3" role="group" aria-label="${v.t}">${["Não importa","Importa","Essencial"].map((t,i)=>`<button data-val="${v.id}" data-n="${i}" aria-pressed="${(pf.valores[v.id]??1)===i}">${t}</button>`).join("")}</div>`}</div>`).join(""),
+  ligar:el=>el.querySelectorAll("[data-val]").forEach(b=>b.onclick=()=>{pf.valores[b.dataset.val]=+b.dataset.n;pintarPasso()}),ok:()=>true},
+ {titulo:"Pronto!",lead:"",html:()=>{aplicarPerfil();const n=baralho().length;return`<div class="vrow"><div class="big">${n}</div><div>imóve${n===1?"l combina":"is combinam"} com você agora.</div><small>${pf.objetivo==="morar"?"Morar":"Investir"} · ${pf.tipos.length?pf.tipos.map(t=>TIPOS.find(x=>x[0]===t)[2]).join(", "):"qualquer tipo"} · ${pf.bairros.length} bairro${pf.bairros.length>1?"s":""} · até ${brl(pf.orc)}${pf.quartos?" · "+pf.quartos+"+ quartos":""}${pf.area?" · "+pf.area+"+ m²":""}</small></div>
+   <div class="note">Arraste o cartão para a <b>direita</b> para guardar e para a <b>esquerda</b> para descartar. <b>Toque</b> no cartão para ver tudo: preço, entorno, segurança, contato e mensagem pronta. Os guardados ficam em <b>Selecionados</b>.</div>`},ligar:()=>{},ok:()=>true},
+];
+function abrirPerfil(){passo=0;$("#onb").hidden=false;pintarPasso()}
+function pintarPasso(){
+  const p=PASSOS[passo],el=$("#onbIn");
+  el.innerHTML=`<div class="dots">${PASSOS.map((_,i)=>`<i class="${i<=passo?"on":""}"></i>`).join("")}</div><h2>${p.titulo}</h2>${p.lead?`<p class="lead">${p.lead}</p>`:""}${p.html()}`;
+  p.ligar(el);$("#oBack").textContent=passo?"Voltar":(pf.feito?"Fechar":"Pular");$("#oNext").textContent=passo===PASSOS.length-1?"Começar a garimpar":"Continuar";
+}
+$("#oBack").onclick=()=>{if(passo){passo--;pintarPasso()}else{pf.feito=true;aplicarPerfil();$("#onb").hidden=true;setModo(modo)}};
+$("#oNext").onclick=()=>{const p=PASSOS[passo];if(!p.ok())return toast(p.erro||"Falta escolher");if(passo<PASSOS.length-1){passo++;pintarPasso();$("#onb").scrollTop=0}else{pf.feito=true;aplicarPerfil();$("#onb").hidden=true;ir("vDescobrir");setModo(modo)}};
+
+/* ---------- Filtro do perfil ---------- */
+function grupoTipo(t){t=norm(t);return/cobertura/.test(t)?"cobertura":/vila/.test(t)?"vila":/garden|duplex|triplex/.test(t)?"garden":/casa|sobrado/.test(t)?"casa":/apart|apto|conjugado|loft|studio|kitnet|quarto e sala/.test(t)?"apartamento":null}
+function passaPerfil(im,r){
+  const b=r.val||im.bairro;if(pf.bairros.length&&!pf.bairros.map(norm).includes(norm(b)))return false;
+  const g=grupoTipo(im.tipo);if(pf.tipos.length&&g&&!pf.tipos.includes(g))return false;
+  if(im.preco!=null&&im.preco>pf.orc&&!(r.faixa&&r.faixa.startsWith("flex")))return false;
+  if(pf.quartos&&im.quartos!=null&&im.quartos<pf.quartos&&!(pf.quartos===4&&im.quartos===3&&im.dependencia)&&!(pf.quartos===3&&im.quartos===2&&im.dependencia))return false;
+  if(pf.area&&im.area!=null&&im.area<pf.area)return false;
+  return true;
 }
 
-/* ---------- Painel de ferramentas ---------- */
-let aba="perfil",pino=null,escolhendo=false;
-function abrir(t){aba=t||aba;$("#sheet").hidden=false;pintarAbas();}
-function fechar(){$("#sheet").hidden=true;escolhendo=false;render()}
-function pintarAbas(){document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===aba));
-  const f={perfil:abaPerfil,mapa:abaMapa,add:abaAdd,matches:abaMatches,mercado:abaMercado,fontes:abaFontes}[aba];$("#pbody").innerHTML="";f($("#pbody"))}
+/* ---------- Imóveis do baralho ---------- */
+function imoveis(){
+  const out=[];
+  for(const i of D.imoveis){
+    const smde=i.fonte&&i.fonte.includes("SMDE");
+    out.push({id:"i:"+(i.codigo||i.url),fonte:i.fonte,leilao:i.modalidade==="leilao",smde,tipo:i.tipo||(smde?"Imóvel municipal":"Imóvel"),residencial:i.residencial,
+      end:[tit(i.logradouro),i.numero].filter(Boolean).join(", "),bairro:i.bairro_anunciado,c:i.c,geoExato:i.geo_exato,
+      preco:i.preco,area:i.area,yt:i.fonte==="YouTube",pub:i.publicado,quartos:i.quartos,dependencia:i.dependencia,suites:i.suites,vagas:i.vagas,
+      cond:i.condominio,iptu:i.iptu,especiais:i.especiais||[],sinais:i.sinais||[],conservacao:i.conservacao,perola:i.perola_premium,
+      data:i.data_leilao,ocup:i.ocupacao,link:i.url,contato:i.contato,avaliacao:i.avaliacao,desconto:i.desconto,eventos:i.eventos||[],analise:i.analise,titulo:i.titulo,codigo:i.codigo});
+  }
+  for(const a of meus)out.push({id:"u:"+a.id,fonte:"Seu anúncio"+(a.origem?" · "+a.origem:""),leilao:a.mod==="leilao",tipo:a.tipoImovel||"Imóvel",residencial:a.residencial!=="n",
+    end:a.titulo,bairro:a.bairro,c:a.c,preco:a.preco,area:a.area,quartos:a.quartos,dependencia:a.dep==="s",data:a.data,link:a.link,contato:a.contato?{texto:a.contato}:null,
+    just:a.just,cond:a.cond,iptu:a.iptu,avaliacao:a.avaliacao,desconto:a.avaliacao&&a.preco?1-a.preco/a.avaliacao:null,meu:a,eventos:[],especiais:[],sinais:[]});
+  return out;
+}
+function montar(im){
+  const r=avaliar(im);const m=im.c?medir(im.c):null,ns=m?notas(m):{};
+  const c={...im,r,m,notas:ns,qual:m?total(ns):null};
+  c.m2=im.preco&&im.area?im.preco/im.area:null;
+  if(m&&m.air&&im.preco)c.bruto=m.air.diaria*m.air.ocup*365/im.preco;
+  return c;
+}
+function baralho(){
+  const cs=[];
+  for(const im of imoveis()){
+    if(im.preco==null&&!im.c&&!im.smde)continue;
+    const r=avaliar(im);if(!r.ok||!passaPerfil(im,r))continue;
+    if(modo==="morar"&&im.residencial===false)continue;
+    cs.push(montar(im));
+  }
+  const m2s=cs.map(c=>c.m2).filter(Boolean).sort((a,b)=>a-b),med=m2s[Math.floor(m2s.length/2)];
+  for(const c of cs){
+    const nota=c.analise&&c.analise.nota;
+    if(modo==="morar"){const v=[c.qual,nota].filter(x=>x!=null);c.match=v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null}
+    else{const parts=[[c.qual,2]];
+      if(c.desconto!=null)parts.push([Math.min(100,Math.max(0,c.desconto/.5*100)),2]);
+      else if(c.analise&&c.analise.desconto!=null)parts.push([Math.min(100,Math.max(0,40+c.analise.desconto*200)),2]);
+      if(c.bruto!=null)parts.push([Math.min(100,c.bruto/.12*100),1]);
+      if(c.m2&&med&&m2s.length>2)parts.push([Math.max(0,Math.min(100,50+50*(med-c.m2)/med)),1]);
+      const v=parts.filter(([x])=>x!=null);c.match=v.length?Math.round(v.reduce((s,[x,w])=>s+x*w,0)/v.reduce((s,[,w])=>s+w,0)):null}
+    c.total=c.match;
+  }
+  return cs.filter(c=>!votos[c.id]).sort((x,y)=>(y.perola?1:0)-(x.perola?1:0)||(y.total??-1)-(x.total??-1));
+}
+
+/* ---------- Cartão (frente) e ficha (tocar) ---------- */
+function centroDe(c){if(c.c)return c.c;const b=D.bairros.find(b=>norm(b.nome)===norm(c.r?c.r.val||c.bairro:c.bairro));return b?centroB(b):null}
+function frente(c){
+  const a=c.analise||{},bairro=c.r.val||c.bairro||"Bairro a confirmar",ctr=centroDe(c);
+  const ch=[];
+  if(c.perola)ch.push(`<span class="hot">Pérola Premium</span>`);
+  if(c.area)ch.push(`<span>${fmt(c.area)} m²</span>`);
+  if(c.quartos)ch.push(`<span>${c.quartos} quarto${c.quartos>1?"s":""}${c.dependencia?" + dep.":""}</span>`);
+  if(c.m2)ch.push(`<span>${brl(c.m2)}/m²</span>`);
+  if(c.leilao&&c.data)ch.push(`<span class="hot">Leilão ${esc(c.data)}</span>`);
+  if(c.especiais&&c.especiais.length)ch.push(`<span>${esc(c.especiais.slice(0,2).join(" · "))}</span>`);
+  if(c.sinais&&c.sinais.includes("proprietário direto"))ch.push(`<span class="hot">Proprietário direto</span>`);
+  if(!c.c||(a.confianca!=null&&a.confianca<.5))ch.push(`<span>dados a confirmar</span>`);
+  return `<div class="ph">${ctr?svgMapa(ctr,650,{destaque:c.m&&c.m.b,semPino:!c.c}):""}</div><div class="shade"></div>
+   <div class="match" title="Quanto combina com o seu perfil">combina <b>${c.match??"—"}</b></div>
+   <div class="stamp yes">SIM</div><div class="stamp no">NÃO</div>
+   <div class="front"><div class="kind">${esc([c.leilao?"Leilão":c.smde?"Prefeitura":"À venda",c.fonte].filter(Boolean).join(" · "))}</div>
+   <h2>${esc(tit(c.tipo))}</h2><div class="where">${esc(bairro)}${c.end?" · "+esc(c.end):""}</div>
+   <div class="pr">${c.preco!=null?brl(c.preco):"Preço no edital"}</div><div class="chips">${ch.join("")}</div><div class="tapinfo">Toque para ver tudo</div></div>`;
+}
+function msgJS(c){const end=c.end||c.r&&c.r.val||c.bairro||"";
+  return c.leilao?`Olá! Tenho interesse no imóvel em leilão${end?" na "+end:""}. Poderia confirmar a data, o lance mínimo, a situação de ocupação, débitos de condomínio e IPTU e se é possível visitar? Obrigado!`
+   :`Olá! Tudo bem? Tenho interesse no imóvel anunciado${end?" na "+end:""}. Gostaria de confirmar se continua disponível, o valor atualizado, a metragem privativa, a quantidade de quartos e dependências, os valores de condomínio e IPTU e a possibilidade de financiamento bancário. Existe margem para negociação? Podemos agendar uma visita?`}
+function blocoAnalise(c){
+  const a=c.analise;if(!a||a.nota==null)return"";
+  const N={preco_mercado:"Preço × mercado",localizacao:"Localização",metragem:"Metragem",quartos:"Quartos",conservacao:"Conservação",custos:"Condomínio",especiais:"Diferenciais"};
+  return`<div class="sec">Pontuação: ${a.nota}/100 · ${esc(a.classe)}</div><div class="score">${Object.entries(a.partes).map(([k,v])=>`<div><span>${N[k]}</span><b>${v??"?"}</b></div>`).join("")}</div>
+   <div class="note">Confiança dos dados: ${pct(a.confianca,0)}. "?" = não informado no anúncio, não ganha ponto.${a.pendente_verificacao?" Pode ser bom, mas falta informação: pendente de verificação.":""}${a.desconto!=null&&a.ref?` Desconto estimado: ${pct(a.desconto,0)} frente a ${a.ref.n} anúncios parecidos no bairro (mediana ${brl(a.ref.mediana_m2)}/m²). Preço anunciado, não negociado.`:""}</div>
+   ${a.fraude&&a.fraude.length?`<div class="flag bad">Sinais de alerta (verificar antes de qualquer passo; não é acusação): ${esc(a.fraude.join("; "))}</div>`:""}`;
+}
+let fichaAtual=null;
+function abrirFicha(c,deDeck){
+  fichaAtual=c;$("#sheetT").textContent=tit(c.tipo)+" · "+(c.r.val||c.bairro||"");$("#tabs").hidden=true;
+  const ctr=centroDe(c),msg=(c.analise&&c.analise.mensagem)||msgJS(c),v=votos[c.id];
+  $("#pbody").innerHTML=`<div class="ficha">${ctr?`<div class="hero">${svgMapa(ctr,900,{destaque:c.m&&c.m.b,semPino:!c.c})}</div>`:""}</div>${htmlCartao(c)}${blocoAnalise(c)}
+   ${c.sinais&&c.sinais.length?`<div class="note">O anúncio diz: ${esc(c.sinais.join(", "))}.</div>`:""}
+   <div class="sec">Mensagem pronta (você envia, se quiser)</div><div class="msg" id="msgTxt">${esc(msg)}</div>
+   <div class="row"><button class="btn ghost sm" id="cpMsg">Copiar mensagem</button>${c.link?`<a class="btn ghost sm" href="${esc(c.link)}" target="_blank" rel="noopener" style="text-decoration:none">Abrir anúncio</a>`:""}</div>
+   ${deDeck?`<div class="row"><button class="btn ghost" id="fNo" style="flex:1">✕ Não</button><button class="btn" id="fYes" style="flex:1">♥ Guardar</button></div>`
+     :`<div class="row"><label class="note" style="flex:1">Situação <select id="fSt">${STATUS.map(s=>`<option ${v&&v.status===s?"selected":""}>${s}</option>`).join("")}</select></label></div>`}`;
+  $("#cpMsg").onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(msg):Promise.reject()).then(()=>toast("Mensagem copiada"),()=>toast("Selecione o texto e copie"))};
+  const b=$("#pbody").querySelector("#vdOk");if(b)b.onclick=()=>{const x=+$("#pbody").querySelector("#vd").value;if(x)vendas[c.id]=x;else delete vendas[c.id];store.set("vendas",vendas);abrirFicha(montar(c),deDeck)};
+  if(deDeck){$("#fNo").onclick=()=>{$("#sheet").hidden=true;votar("no")};$("#fYes").onclick=()=>{$("#sheet").hidden=true;votar("yes")}}
+  else $("#fSt").onchange=e=>{votos[c.id].status=e.target.value;store.set("votos2",votos);pintarSel()};
+  $("#sheet").hidden=false;$("#pbody").scrollTop=0;
+}
+let atual=[];
+function render(){
+  if(!D)return;atual=baralho();const deck=$("#deck");deck.innerHTML="";contarSel();
+  $("#sub").textContent=`${atual.length} imóve${atual.length===1?"l":"is"} para ver · ${modo==="morar"?"por quanto combinam com você":"por potencial de retorno"}`;
+  if(!atual.length){deck.innerHTML=`<div class="empty"><div><b>Você viu todos os imóveis do seu perfil.</b><br>Veja os guardados em Selecionados, amplie o perfil em Meu perfil, ou cole anúncios em Mais › Adicionar imóvel.</div></div>`;return}
+  atual.slice(0,3).reverse().forEach((c,i,arr)=>{const el=document.createElement("article");el.className="card"+(i===arr.length-1?"":i===arr.length-2?" back1":" back2");
+    el.innerHTML=frente(c);deck.appendChild(el);if(i===arr.length-1)arrastar(el,c)});
+}
+function snap(c){return{tipo:tit(c.tipo),bairro:c.r.val||c.bairro,end:c.end,preco:c.preco,area:c.area,quartos:c.quartos,link:c.link,c:c.c,fonte:c.fonte,data:c.data,
+  contato:c.contato,mensagem:(c.analise&&c.analise.mensagem)||msgJS(c),nota:c.analise&&c.analise.nota,classe:c.analise&&c.analise.classe}}
+function votar(v){const c=atual[0];if(!c)return;votos[c.id]={v,feats:c.notas,t:Date.now(),total:c.total,status:v==="no"?"Descartado":"Quero ver",s:snap(c)};store.set("votos2",votos);
+  const el=$("#deck .card:last-child");if(el){el.style.transform=`translateX(${v==="no"?-560:560}px) rotate(${v==="no"?-18:18}deg)`;el.style.opacity="0"}
+  setTimeout(render,230);if(v==="yes")toast("Guardado em Selecionados");}
+function arrastar(el,c){
+  let x0=null,y0=0,dx=0,mov=false;const yes=el.querySelector(".stamp.yes"),no=el.querySelector(".stamp.no");
+  el.addEventListener("pointerdown",e=>{if(e.target.closest("a,input,button,label"))return;x0=e.clientX;y0=e.clientY;mov=false;el.setPointerCapture(e.pointerId);el.style.transition="none"});
+  el.addEventListener("pointermove",e=>{if(x0==null)return;dx=e.clientX-x0;if(Math.abs(dx)>6||Math.abs(e.clientY-y0)>6)mov=true;el.style.transform=`translateX(${dx}px) rotate(${dx/22}deg)`;
+    yes.style.opacity=Math.max(0,Math.min(1,dx/90));no.style.opacity=Math.max(0,Math.min(1,-dx/90))});
+  const fim=()=>{if(x0==null)return;x0=null;el.style.transition="";if(Math.abs(dx)>100)votar(dx>0?"yes":"no");else{el.style.transform="";yes.style.opacity=no.style.opacity=0;if(!mov)abrirFicha(c,true)}dx=0};
+  el.addEventListener("pointerup",fim);el.addEventListener("pointercancel",()=>{x0=null;el.style.transition="";el.style.transform="";dx=0});
+}
+
+/* ---------- Selecionados ---------- */
+const STATUS=["Quero ver","Excelente","Interessante","Favorito","Já visitei","Em negociação","Muito pequeno","Muito caro","Localização inadequada","Condomínio elevado","Necessita de muita reforma","Não gostei","Descartado"];
+let selAba="sim";
+function contarSel(){const n=Object.values(votos).filter(v=>v.v!=="no").length,b=$("#nSel");b.hidden=!n;b.textContent=n}
+function pintarSel(){
+  const el=$("#vSel"),lista=Object.entries(votos).filter(([,v])=>selAba==="sim"?v.v!=="no":v.v==="no").sort((a,b)=>b[1].t-a[1].t);
+  const nS=Object.values(votos).filter(v=>v.v!=="no").length,nN=Object.values(votos).length-nS;
+  el.innerHTML=`<div class="seg" role="group" aria-label="Lista"><button data-sa="sim" aria-pressed="${selAba==="sim"}">Guardados (${nS})</button><button data-sa="nao" aria-pressed="${selAba==="nao"}">Descartados (${nN})</button></div>
+   <div class="lst">${lista.map(([id,v])=>{const s=v.s||{};return`<div class="item"><div class="thumb">${s.c?svgMapa(s.c,350,{}):""}</div><div>
+     <h4>${esc(s.tipo||"Imóvel")} · ${esc(s.bairro||"")}</h4><div class="meta">${s.preco!=null?brl(s.preco):"preço no edital"}${s.area?" · "+fmt(s.area)+" m²":""}${s.quartos?" · "+s.quartos+" qto":""}${s.nota!=null?" · nota "+s.nota:""}${s.data?" · leilão "+esc(s.data):""}</div>
+     <div class="row"><select data-st="${esc(id)}" aria-label="Situação">${STATUS.map(x=>`<option ${v.status===x?"selected":""}>${x}</option>`).join("")}</select>
+     <button class="btn ghost sm" data-fi="${esc(id)}">Ficha</button><button class="btn ghost sm" data-cp="${esc(id)}">Copiar mensagem</button>${s.link?`<a class="btn ghost sm" style="text-decoration:none" href="${esc(s.link)}" target="_blank" rel="noopener">Anúncio</a>`:""}
+     ${selAba==="nao"?`<button class="btn ghost sm" data-volta="${esc(id)}">Voltar ao baralho</button>`:""}</div></div></div>`}).join("")||`<p class="note">${selAba==="sim"?"Arraste um cartão para a direita para guardar aqui.":"Nada descartado ainda."}</p>`}</div>
+   ${nS?`<div class="row"><button class="btn ghost sm" id="exCsv">Exportar CSV</button><button class="btn ghost sm" id="exJson">Exportar JSON</button></div>`:""}`;
+  el.querySelectorAll("[data-sa]").forEach(b=>b.onclick=()=>{selAba=b.dataset.sa;pintarSel()});
+  el.querySelectorAll("[data-st]").forEach(s=>s.onchange=()=>{votos[s.dataset.st].status=s.value;store.set("votos2",votos)});
+  el.querySelectorAll("[data-cp]").forEach(b=>b.onclick=()=>{const m=votos[b.dataset.cp].s.mensagem;(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(()=>toast("Mensagem copiada"),()=>toast("Não consegui copiar"))});
+  el.querySelectorAll("[data-volta]").forEach(b=>b.onclick=()=>{delete votos[b.dataset.volta];store.set("votos2",votos);pintarSel();render()});
+  el.querySelectorAll("[data-fi]").forEach(b=>b.onclick=()=>{const im=imoveis().find(x=>x.id===b.dataset.fi);if(im)abrirFicha(montar(im),false);else toast("Este anúncio saiu da coleta; ficou o resumo salvo.")});
+  const dl=async(nome,txt,tipo)=>{const dw=window.claude&&window.claude.use?await window.claude.use("downloads").catch(()=>null):null;
+    if(dw){try{await dw.save({filename:nome,data:new Blob([txt],{type:tipo})});toast("Arquivo salvo")}catch(e){toast(e&&e.code==="declined"?"Download cancelado":"Não foi possível salvar aqui")}return}
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:tipo}));a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+  const ex=()=>Object.entries(votos).filter(([,v])=>v.v!=="no").map(([id,v])=>({id,situacao:v.status,...v.s,contato:v.s&&v.s.contato?Object.values(v.s.contato).filter(Boolean).join(" | "):"",c:undefined}));
+  const c1=$("#exCsv");if(c1)c1.onclick=()=>{const r=ex(),cols=["situacao","tipo","bairro","end","preco","area","quartos","nota","classe","fonte","data","contato","link","mensagem"];
+    dl("garimpo_selecionados.csv",[cols.join(";"),...r.map(x=>cols.map(k=>`"${String(x[k]??"").replace(/"/g,'""')}"`).join(";"))].join("\n"),"text/csv")};
+  const c2=$("#exJson");if(c2)c2.onclick=()=>dl("garimpo_selecionados.json",JSON.stringify(ex(),null,1),"application/json");
+}
+
+/* ---------- Meu perfil (resumo, ajuste fino e o que o app aprendeu) ---------- */
+function pintarPerfil(){
+  const el=$("#vPerfil"),vs=Object.values(votos),sim=vs.filter(v=>v.v!=="no"),nao=vs.filter(v=>v.v==="no");
+  const media=(arr,k)=>{const x=arr.map(v=>v.feats&&v.feats[k]).filter(y=>y!=null);return x.length?x.reduce((a,c)=>a+c,0)/x.length:null};
+  const dif=ITENS.map(it=>({it,d:sim.length>=5&&nao.length>=5?(media(sim,it.id)??0)-(media(nao,it.id)??0):null})).filter(x=>x.d!=null&&Math.abs(x.d)>=5).sort((a,b)=>b.d-a.d);
+  el.innerHTML=`<div class="vrow"><div class="h">Seu perfil</div><small>${pf.objetivo==="morar"?"Morar":"Investir"} · ${pf.tipos.length?pf.tipos.map(t=>TIPOS.find(x=>x[0]===t)[2]).join(", "):"qualquer tipo"} · ${pf.bairros.length} bairros · até ${brl(pf.orc)}${pf.quartos?" · "+pf.quartos+"+ quartos":""}${pf.area?" · "+pf.area+"+ m²":""}</small>
+   <div class="row"><button class="btn" id="refaz">Refazer perfil</button></div></div>
+   ${dif.length?`<h4>O que suas escolhas indicam</h4><p class="note">Diferença média entre o que você guardou (${sim.length}) e o que descartou (${nao.length}). À direita: você parece valorizar.</p>${dif.map(({it,d})=>`<div class="m"><span>${it.label}</span><span>${d>0?"+":""}${Math.round(d)}</span></div><div class="bar"><i style="width:${Math.min(100,Math.abs(d))}%;background:var(--${d>0?"good":"bad"});margin-left:${d>0?0:"auto"}"></i></div>`).join("")}<div class="row"><button class="btn ghost" id="aplica">Ajustar meus pesos com isso</button></div>`
+     :`<p class="note">Guarde e descarte pelo menos 5 imóveis de cada lado para o app aprender o que você prefere (agora: ${sim.length} guardados, ${nao.length} descartados).</p>`}
+   <h4>Ajuste fino do entorno</h4><div id="fino"></div>`;
+  $("#refaz").onclick=abrirPerfil;
+  const ap=$("#aplica");if(ap)ap.onclick=()=>{for(const{it,d}of dif){if(d>15)perfil[it.id].w=Math.min(5,perfil[it.id].w+1);if(d<-15)perfil[it.id].w=Math.max(0,perfil[it.id].w-1)}store.set("perfil",perfil);toast("Pesos ajustados");pintarPerfil()};
+  abaPerfil($("#fino"));
+}
 function abaPerfil(el){
-  el.innerHTML=`<p>O que deixa o entorno de um imóvel bom para você? De 0 (não importa) a 5 (essencial). Tudo é medido a partir do ponto do imóvel, e os cartões se reorganizam na hora.</p>`+
-  ITENS.map(it=>`<div class="q"><label for="w_${it.id}">${it.label}</label><output id="o_${it.id}">${perfil[it.id].w}</output>
+  el.innerHTML=ITENS.map(it=>`<div class="q"><label for="w_${it.id}">${it.label}</label><output id="o_${it.id}">${perfil[it.id].w}</output>
    <input type="range" id="w_${it.id}" min="0" max="5" step="1" value="${perfil[it.id].w}">
    ${it.R?`<div class="rad">Raio <select id="r_${it.id}">${[25,50,100,200,300,500,800,1000,1500,2000,3000,5000].map(r=>`<option ${r===perfil[it.id].R?"selected":""} value="${r}">${mt(r)}</option>`).join("")}</select> <span>sugerido: ${mt(it.R)}</span></div>`:""}
-   <div class="why">${it.why}</div></div>`).join("")+
-  `<div class="row"><button class="btn ghost" id="reset">Voltar aos pesos sugeridos</button></div>`;
+   <div class="why">${it.why}</div></div>`).join("");
   ITENS.forEach(it=>{$("#w_"+it.id).addEventListener("input",e=>{perfil[it.id].w=+e.target.value;$("#o_"+it.id).textContent=e.target.value;store.set("perfil",perfil)});
     const s=$("#r_"+it.id);if(s)s.addEventListener("change",e=>{perfil[it.id].R=+e.target.value;store.set("perfil",perfil)})});
-  $("#reset").onclick=()=>{perfil=JSON.parse(JSON.stringify(DEF_PERFIL));store.set("perfil",perfil);pintarAbas()};
 }
+
+/* ---------- Mais: ferramentas ---------- */
+let aba="mapa",pino=null,escolhendo=false;
+const FERR={mapa:["Mapa dos imóveis","🗺️","Veja tudo no mapa e teste qualquer endereço",()=>abaMapa],add:["Adicionar imóvel","➕","Cole um anúncio do Facebook, Instagram, imobiliária ou leilão",()=>abaAdd],
+  imob:["Imobiliárias","🏢","Corretoras dos seus bairros, abertas e fechadas (Receita Federal)",()=>abaImob],mercado:["Mercado","📈","Tendência de preços e fundos imobiliários",()=>abaMercado],
+  fontes:["Fontes e estudos","📚","De onde vêm os dados e por que cada raio",()=>abaFontes]};
+function pintarAbas(){const[t,,,f]=FERR[aba];$("#sheetT").textContent=t;$("#tabs").hidden=true;$("#pbody").innerHTML="";f()($("#pbody"))}
+function abrir(t){aba=t||aba;$("#sheet").hidden=false;pintarAbas()}
+function fechar(){$("#sheet").hidden=true;escolhendo=false;render();if(!$("#vSel").hidden)pintarSel()}
+function pintarMais(){$("#vMais").innerHTML=`<div class="tiles">${Object.entries(FERR).map(([k,[t,ic,d]])=>`<button class="tile" data-f="${k}"><span class="ic">${ic}</span>${t}<small>${d}</small></button>`).join("")}</div>`;
+  $("#vMais").querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>abrir(b.dataset.f))}
+function abaImob(el){
+  const I=D.imob;if(!I){el.innerHTML=`<p class="note">O cadastro de imobiliárias ainda está sendo montado a partir da base aberta de CNPJ da Receita Federal.</p>`;return}
+  const at=I.registros.filter(r=>r.situacao==="ativa"),porB={};for(const r of at)porB[r.bairro]=(porB[r.bairro]||0)+1;
+  const ano=String(new Date().getFullYear()-1)+String(new Date().getMonth()+1).padStart(2,"0");
+  el.innerHTML=`<p>${fmt(at.length)} corretoras, administradoras e corretores com CNPJ ativo nos seus bairros (Receita Federal, base de ${esc(I.mes_base)}). ${fmt(I.registros.length-at.length)} fechadas ou inativas.</p>
+   <div class="row">${Object.entries(porB).sort((a,b)=>b[1]-a[1]).map(([b,n])=>`<button class="pill" data-ib="${esc(b)}">${esc(b)} ${n}</button>`).join("")}</div>
+   <div class="row"><input class="inp" id="iq" placeholder="Buscar nome ou rua" style="flex:1"><label class="chip"><input type="checkbox" id="iNovas"> Abertas no último ano</label></div><div id="iLst"></div>
+   <p class="note">Telefone e e-mail vêm do cadastro público da Receita e podem estar desatualizados: confirme no site do anunciante. Nenhum contato é feito automaticamente.</p>`;
+  let fb=null;const pintar=()=>{const q=norm($("#iq").value),nv=$("#iNovas").checked;
+    const l=at.filter(r=>(!fb||r.bairro===fb)&&(!q||norm([r.nome_fantasia,r.razao_social,r.endereco].join(" ")).includes(q))&&(!nv||r.inicio>=ano+"01")).slice(0,200);
+    $("#iLst").innerHTML=l.map(r=>`<div class="res"><div class="h"><span>${esc(r.nome_fantasia||r.razao_social||"—")}</span><span class="note" style="padding:2px 8px">${esc(r.bairro)}</span></div>
+      <div class="note">${esc(r.endereco)} · desde ${esc(r.inicio.slice(6,8)+"/"+r.inicio.slice(4,6)+"/"+r.inicio.slice(0,4))} · ${esc(r.atividades.join(", "))}${r.tipo==="corretor autônomo"?" · corretor autônomo":""}</div>
+      <div class="note">${r.telefones.map(esc).join(" · ")||"sem telefone no cadastro"}${r.site_provavel?` · <a href="${esc(r.site_provavel)}" target="_blank" rel="noopener">${esc(r.site_provavel.replace("https://",""))}</a> (site provável, pelo e-mail)`:""}</div></div>`).join("")||`<p class="note">Nada encontrado.</p>`};
+  el.querySelectorAll("[data-ib]").forEach(b=>b.onclick=()=>{fb=fb===b.dataset.ib?null:b.dataset.ib;el.querySelectorAll("[data-ib]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.ib===fb));pintar()});
+  $("#iq").oninput=pintar;$("#iNovas").onchange=pintar;pintar();
+}
+
 function abaMapa(el){
   el.innerHTML=`<p>Pontos dourados: imóveis à venda no baralho. Toque num imóvel para ver o resumo, ou em qualquer lugar para testar um endereço.</p>
   <div class="row"><input class="inp" id="coord" placeholder="-22.9330, -43.1780" style="flex:1;min-width:180px"><button class="btn" id="irC">Testar</button></div>
@@ -572,19 +844,6 @@ function abaAdd(el){
     $("#resAdd").innerHTML=`<div class="res"><div class="h"><span>${r.ok?"Adicionado ao baralho":"Recusado pelas regras"}</span></div><div class="note">${esc([...r.motivos,...r.pend].join(". ")||"Dentro do orçamento ideal")}</div></div>`;
     toast(r.ok?"Imóvel adicionado":"Imóvel recusado; motivo abaixo")};
 }
-function abaMatches(el){
-  const vs=Object.entries(votos),sim=vs.filter(([,v])=>v.v!=="no"),nao=vs.filter(([,v])=>v.v==="no");
-  const media=(arr,k)=>{const x=arr.map(([,v])=>v.feats[k]).filter(y=>y!=null);return x.length?x.reduce((a,c)=>a+c,0)/x.length:null};
-  const dif=ITENS.map(it=>({it,d:sim.length&&nao.length?(media(sim,it.id)??0)-(media(nao,it.id)??0):null})).filter(x=>x.d!=null).sort((a,b)=>b.d-a.d);
-  el.innerHTML=`<p>${sim.length} para visitar ou favoritos, ${nao.length} descartados.</p>`+
-   `<h4>Para visitar</h4>${sim.sort((a,b)=>b[1].t-a[1].t).map(([id,v])=>`<div class="res"><div class="h"><span>${v.v==="fav"?"★ ":""}${esc(v.nome)}</span><span>${v.preco!=null?brl(v.preco):"edital"}</span></div><div class="note">${esc([v.bairro,v.tipo].filter(Boolean).join(" · "))}${v.link?` · <a href="${esc(v.link)}" target="_blank" rel="noopener">anúncio</a>`:""}</div></div>`).join("")||'<p class="note">Nenhum ainda.</p>'}`+
-   (dif.length?`<h4>O que suas escolhas indicam</h4><p class="note">Diferença média de nota do entorno entre o que você aprovou e o que descartou. Barras à direita: você parece valorizar.</p>`+
-    dif.map(({it,d})=>`<div class="m"><span>${it.label}</span><span>${d>0?"+":""}${Math.round(d)}</span></div><div class="bar"><i style="width:${Math.min(100,Math.abs(d))}%;background:var(--${d>0?"good":"bad"});margin-left:${d>0?0:"auto"}"></i></div>`).join("")+
-    `<div class="row"><button class="btn" id="aplica">Ajustar meus pesos com isso</button></div>`:`<p class="note">Avalie pelo menos um imóvel com "visitar" e um com "não" para o app aprender suas preferências.</p>`)+
-   `<div class="row"><button class="btn ghost" id="zera">Recomeçar avaliações</button></div>`;
-  const ap=$("#aplica");if(ap)ap.onclick=()=>{for(const{it,d}of dif){if(d>15)perfil[it.id].w=Math.min(5,perfil[it.id].w+1);if(d<-15)perfil[it.id].w=Math.max(0,perfil[it.id].w-1)}store.set("perfil",perfil);toast("Pesos ajustados");aba="perfil";pintarAbas()};
-  $("#zera").onclick=()=>{votos={};store.set("votos2",votos);pintarAbas()};
-}
 function graficoIVGR(){
   const s=D.ivgr.serie,ult=s[s.length-1],ini=s.findIndex(([d])=>+d.slice(3)===+ult[0].slice(3)-20&&d.slice(0,2)===ult[0].slice(0,2));
   const xs=s.slice(Math.max(0,ini)),W=600,H=180,pad=34,mn=Math.min(...xs.map(x=>x[1])),mx=Math.max(...xs.map(x=>x[1]));
@@ -640,12 +899,17 @@ function abaFontes(el){
 }
 
 /* ---------- Início ---------- */
+function ir(v){for(const s of ["vDescobrir","vSel","vPerfil","vMais"])$("#"+s).hidden=s!==v;
+  document.querySelectorAll("nav.bottom button").forEach(b=>b.dataset.v===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+  if(v==="vSel")pintarSel();else if(v==="vPerfil")pintarPerfil();else if(v==="vMais")pintarMais();else render();window.scrollTo(0,0)}
 function setModo(m){modo=m;store.set("modo2",m);$("#mMorar").setAttribute("aria-pressed",m==="morar");$("#mInvestir").setAttribute("aria-pressed",m==="investir");render()}
 $("#mMorar").onclick=()=>setModo("morar");$("#mInvestir").onclick=()=>setModo("investir");
-$("#bNo").onclick=()=>votar("no");$("#bYes").onclick=()=>votar("yes");$("#bFav").onclick=()=>votar("fav");
-$("#fab").onclick=()=>abrir();$("#close").onclick=fechar;$("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")fechar()});
-$("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){aba=b.dataset.t;pintarAbas()}});
-document.addEventListener("keydown",e=>{if(!$("#sheet").hidden){if(e.key==="Escape")fechar();return}if(e.target.closest&&e.target.closest("input"))return;if(e.key==="ArrowLeft")votar("no");if(e.key==="ArrowRight")votar("yes")});
-fetch("dados.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{D=d;AUT=D.bairros.filter(b=>b.aut);TRANS=[...D.pts.metro,...D.pts.trem,...D.pts.vlt,...D.pts.brt];rankBairro();setModo(modo)})
+$("#bNo").onclick=()=>votar("no");$("#bYes").onclick=()=>votar("yes");$("#bInfo").onclick=()=>{if(atual[0])abrirFicha(atual[0],true)};
+document.querySelectorAll("nav.bottom button").forEach(b=>b.onclick=()=>ir(b.dataset.v));
+$("#close").onclick=fechar;$("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")fechar()});
+document.addEventListener("keydown",e=>{if(!$("#sheet").hidden){if(e.key==="Escape")fechar();return}if(!$("#onb").hidden||$("#vDescobrir").hidden)return;
+  if(e.target.closest&&e.target.closest("input,select,textarea"))return;if(e.key==="ArrowLeft")votar("no");if(e.key==="ArrowRight")votar("yes");if(e.key==="ArrowUp"&&atual[0])abrirFicha(atual[0],true)});
+fetch("dados.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{D=d;AUT=D.bairros.filter(b=>b.aut);TRANS=[...D.pts.metro,...D.pts.trem,...D.pts.vlt,...D.pts.brt];rankBairro();
+  contarSel();if(!pf.feito)abrirPerfil();else{aplicarPerfil();setModo(modo)}})
  .catch(e=>{$("#sub").textContent="Não consegui carregar os dados ("+e.message+"). Recarregue a página."});
 </script>

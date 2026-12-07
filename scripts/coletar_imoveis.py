@@ -13,6 +13,7 @@ RAIZ = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
 from garimpo import config  # noqa: E402
 from garimpo.coletores import caixa_csv, youtube, zuk  # noqa: E402
+from garimpo import analise, entorno  # noqa: E402
 from garimpo.db import conectar, registrar  # noqa: E402
 from garimpo.geo import bairro_oficial, normalizar  # noqa: E402
 from garimpo.geocode import geocodificar  # noqa: E402
@@ -88,7 +89,16 @@ except Exception as e:  # noqa: BLE001
 # Localização, bairro oficial e regras
 con = conectar(str(DATA / "garimpo.sqlite"))
 saida = []
+agora = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
 for im in imoveis:
+    # o que o texto do anúncio diz (não sobrescreve campos estruturados da fonte)
+    lido = analise.ler_texto(" ".join(str(im.get(k) or "") for k in ("texto", "descricao")), im.get("titulo") or "")
+    for k, v in lido.items():
+        if im.get(k) in (None, [], ""):
+            im[k] = v
+    if not im.get("area"):
+        im["area"] = lido.get("area_privativa") or lido.get("area_util") or lido.get("area_anunciada")
+    im.setdefault("descoberto_em", agora)
     if im.get("lon") is None and im.get("logradouro"):
         try:
             g = geocodificar(im["logradouro"], im.get("numero"))
@@ -118,6 +128,36 @@ for im in imoveis:
         im["eventos"] = ev["eventos"]
     saida.append(im)
 
+# Inteligência de preços, pontuação, fraude, Pérola Premium e mensagem pronta
+merc = analise.mercado(saida)
+alertas_arq = DATA / "alertas.json"
+alertas = json.loads(alertas_arq.read_text()) if alertas_arq.exists() else {}
+novos_alertas = []
+for im in saida:
+    ent = entorno.medir(im["lon"], im["lat"]) if im.get("lon") is not None else None
+    loc = analise.nota_localizacao(ent)
+    desc, ref = analise.desconto(im, merc)
+    fraude = analise.sinais_fraude(" ".join(str(im.get(k) or "") for k in ("titulo", "texto")), im.get("preco"),
+                                   (ref or {}).get("mediana_m2"), im.get("area"), im.get("modalidade") in ("leilao", "alienacao"))
+    sc = analise.pontuar(im, loc, desc)
+    pend = []
+    if ent is None:
+        pend.append("endereço não localizado: localização não pontuada")
+    if desc is None:
+        pend.append("sem comparáveis suficientes para estimar desconto")
+    im["entorno"] = ent
+    im["analise"] = {**sc, "localizacao": loc, "desconto": round(desc, 3) if desc is not None else None, "ref": ref,
+                     "fraude": fraude, "pendencias": pend, "mensagem": analise.mensagem(im)}
+    im["perola_premium"] = analise.perola_premium(im, loc, desc, fraude) and (im.get("regras") or {}).get("aceito")
+    if im["perola_premium"]:
+        chave = im.get("url") or im.get("codigo")
+        if alertas.get(chave) != im.get("preco"):  # não repete alerta de anúncio inalterado
+            alertas[chave] = im.get("preco")
+            novos_alertas.append(analise.alerta_perola(im))
+alertas_arq.write_text(json.dumps(alertas, ensure_ascii=False, indent=1))
+(DATA / "alertas_novos.txt").write_text("\n\n".join(novos_alertas))
+log["mercado"] = merc
+log["alertas_perola"] = len(novos_alertas)
 log["fim"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
 log["total"] = len(saida)
 (DATA / "imoveis.json").write_text(json.dumps({"execucao": log, "imoveis": saida}, ensure_ascii=False, indent=1))

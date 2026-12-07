@@ -151,7 +151,10 @@ def imoveis():
         out.append({k: i.get(k) for k in ("codigo", "fonte", "modalidade", "tipo", "residencial", "titulo", "logradouro", "numero",
                                            "bairro_anunciado", "bairro_validado", "no_alvo", "preco", "area", "quartos", "vagas",
                                            "data_leilao", "ocupacao", "url", "contato", "regras", "eventos", "avaliacao", "desconto",
-                                           "canal", "publicado")}
+                                           "canal", "publicado", "dependencia", "suites", "banheiros", "condominio", "iptu",
+                                           "especiais", "sinais", "conservacao", "perola_premium", "descoberto_em", "area_terreno")}
+                   | {"analise": {k: (i.get("analise") or {}).get(k) for k in ("nota", "confianca", "classe", "pendente_verificacao",
+                                                                               "partes", "desconto", "ref", "fraude", "pendencias", "mensagem")}}
                    | {"c": r5([i["lon"], i["lat"]]) if i.get("lon") is not None else None,
                       "geo_exato": (i.get("geocod") or {}).get("exato")})
     return out, d.get("execucao", {})

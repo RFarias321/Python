@@ -97,5 +97,5 @@ def buscar(bairro: str, dias: int = 30, maximo: int = 25, autorizados=None, todo
                     "logradouro": tri["logradouro"], "numero": tri["numero"], "preco": _preco(t),
                     "area": float(area.group(1)) if area else None, "quartos": int(quartos.group(1)) if quartos else None,
                     "contato": {"canal": sn["channelTitle"], "telefone": ", ".join(sorted(set(tel))) or None},
-                    "modalidade": "compra", "pendente": "dados extraídos da descrição; confirmar com o anunciante"})
+                    "modalidade": "compra", "texto": t[:3000], "pendente": "dados extraídos da descrição; confirmar com o anunciante"})
     return out

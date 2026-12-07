@@ -33,3 +33,17 @@ def test_triagem_youtube_outras_cidades_e_aluguel():
     assert triagem("Barra da Tijuca | Casa à venda no Condomínio Nova Ipanema", "", aut, todos) is None
     assert triagem("Apartamento para alugar na Gávea", "venda não", aut, todos) is None
     assert _preco("R$ 12 mil") is None and _preco("GÁVEA - R$ 1.300.00062 m²") is None
+
+
+def test_leitura_e_pontuacao():
+    from garimpo.analise import ler_texto, pontuar, sinais_fraude
+    r = ler_texto("Vendo cobertura 3 quartos + dependência, 2 suítes, 180m², terraço com vista mar, condomínio R$ 1.500, aceito proposta")
+    assert r["quartos"] == 3 and r["dependencia"] and r["tipo"] == "cobertura" and r["area_anunciada"] == 180
+    assert "terraço" in r["especiais"] and "vista" in r["especiais"] and r["condominio"] == 1500
+    assert "aceita proposta" in r["sinais"]
+    assert ler_texto("casa com terreno de 500 m2").get("area_terreno") == 500
+    assert "area_anunciada" not in ler_texto("casa com terreno de 500 m2")
+    # desconhecido não pontua: só a área conhecida
+    s = pontuar({"area": 210}, None, None)
+    assert s["nota"] == 20 and s["confianca"] == 0.2
+    assert "pede pagamento antes da visita" in sinais_fraude("faça um pix antecipado para reservar", None, None, None)

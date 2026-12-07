@@ -74,16 +74,32 @@ def _preco_bruto(t: str):
     return float(re.sub(r"[.,]", "", m.group(1))) if m else None
 
 
-def buscar(bairro: str, dias: int = 30, maximo: int = 25, autorizados=None, todos_bairros=None) -> list[dict]:
+ESTAT = {"examinados": 0, "canais": set()}
+
+
+def buscar(bairro: str, dias: int = 90, paginas: int = 2, autorizados=None, todos_bairros=None) -> list[dict]:
+    """Até 50 vídeos por página da API (cota: 100 unidades por página de busca)."""
     import datetime as dt
     depois = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=dias)).strftime("%Y-%m-%dT%H:%M:%SZ")
     q = f'"{bairro}" apartamento OR casa OR cobertura à venda Rio de Janeiro'
-    ids = [i["id"]["videoId"] for i in _get("search", part="snippet", q=q, type="video", maxResults=maximo,
-                                             publishedAfter=depois, regionCode="BR", relevanceLanguage="pt")["items"]]
+    ids, token = [], None
+    for _ in range(paginas):
+        extra = {"pageToken": token} if token else {}
+        r = _get("search", part="snippet", q=q, type="video", maxResults=50, publishedAfter=depois,
+                 regionCode="BR", relevanceLanguage="pt", **extra)
+        ids += [i["id"]["videoId"] for i in r["items"]]
+        token = r.get("nextPageToken")
+        if not token:
+            break
     if not ids:
         return []
+    itens = []
+    for k in range(0, len(ids), 50):
+        itens += _get("videos", part="snippet", id=",".join(ids[k:k + 50]))["items"]
+    ESTAT["examinados"] += len(itens)
+    ESTAT["canais"].update(v["snippet"]["channelTitle"] for v in itens)
     out = []
-    for v in _get("videos", part="snippet", id=",".join(ids))["items"]:
+    for v in itens:
         sn = v["snippet"]
         t = sn["title"] + "\n" + sn["description"]
         tri = triagem(sn["title"], sn["description"], autorizados or [bairro], todos_bairros or [bairro])

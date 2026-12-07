@@ -82,7 +82,9 @@ try:
                 vistos.add(v["url"])
                 yt.append(v)
     imoveis += yt
-    log["fontes"]["YouTube"] = {"consultada": True, "anuncios": len(yt)}
+    log["fontes"]["YouTube"] = {"consultada": True, "anuncios": len(yt), "videos_examinados": youtube.ESTAT["examinados"],
+                                "canais_examinados": len(youtube.ESTAT["canais"]),
+                                "canais_com_imovel": len({v["canal"] for v in yt})}
 except Exception as e:  # noqa: BLE001
     log["fontes"]["YouTube"] = {"consultada": False, "erro": str(e)[:160]}
 

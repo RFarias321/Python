@@ -61,7 +61,7 @@ def _baixar(url: str, destino: pathlib.Path):
     import subprocess
     import time
     for tentativa in range(30):
-        r = subprocess.run(["curl", "-sSL", "--fail", "-C", "-", "--retry", "5", "--retry-all-errors", "-A", UA["User-Agent"],
+        r = subprocess.run(["curl", "-sSL", "--fail", "-C", "-", "--speed-limit", "1000", "--speed-time", "60", "-A", UA["User-Agent"],
                             "-o", str(destino), url], capture_output=True, text=True)
         if r.returncode == 0:
             try:
